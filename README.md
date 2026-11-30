@@ -22,6 +22,29 @@ Manual import: download the `.mpp` from [Releases](https://github.com/XBadFellaX
 
 **Before replacing an existing installation:** verify your task backup or sync. Apps signed with different keys cannot update each other; uninstalling removes local data.
 
+## Browser (Android TV) development preview
+
+Three patches for **Browser (Android TV) 2.18.3, build 523** (`com.internet.tvbrowser`):
+
+| Patch | Changes |
+| --- | --- |
+| Browser TV local premium | Enables the shared local premium state on startup and after billing refresh. |
+| Browser TV remove ads | Disables custom-ad requests, home banners and Whale video ads. |
+| Browser TV disable tracking | Disables first-party usage sessions/events, Firebase Analytics collection, Crashlytics reporting and telemetry background components. |
+
+All three are selected by default. ARMv7 (`armeabi-v7a`) and ARM64 (`arm64-v8a`)
+use the same bytecode patches; native libraries are preserved. Use a stock XAPK
+or APKM containing the native and resource splits for your TV. Enable pre-releases for this source in Morphe Manager,
+refresh it, and patch the stock input. Install the output on an Android TV device.
+Keep the same Manager signing key for updates.
+
+The patches check the reviewed method bodies and reject changed code. They do
+not grant server subscriptions or VPN service entitlements. Website ads remain
+under the browser's own ad-blocker settings. Browser downloads, file sharing,
+remote control, playback libraries, billing infrastructure and Firebase
+configuration remain in the app. APK size and removal of unused files are not
+targets of these patches. TV runtime behavior has not yet been verified.
+
 ## Ultimea dev.6 development preview
 
 Adds **Accent color**, **Disable tracking**, **Remove distractions** and

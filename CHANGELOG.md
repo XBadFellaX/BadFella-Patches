@@ -1,3 +1,7 @@
+## 1.7.0-dev.1 (2026-11-29)
+
+- **Browser (Android TV):** Add local premium, custom/banner/video ad removal, and first-party/Firebase tracking controls for 2.18.3 build 523.
+
 ## 1.8.0-dev.9 (2026-11-26)
 
 - **TickTick:** Add support for 8.3.1.1 (build 8311) across all four patches. Keep support for 8.3.0.2.

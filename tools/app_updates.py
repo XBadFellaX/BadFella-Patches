@@ -14,6 +14,7 @@ import xml.etree.ElementTree as ET
 MARKER = '<!-- badfella-app-update-state\n'
 USER_AGENT = 'BadFella-App-Updates/1.0'
 FEEDS = {
+    'com.internet.tvbrowser': 'browser-app-com/browser-android-tv-2',
     'com.linkedin.android': 'linkedin/linkedin-linkedin',
     'com.openai.chatgpt': 'openai/chatgpt',
     'com.mb.android': 'emby-media/emby-for-android',
