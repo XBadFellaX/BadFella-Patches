@@ -1,3 +1,7 @@
+## 1.8.0-dev.10 (2026-11-29)
+
+- **Browser (Android TV):** Add local premium, custom/banner/video ad removal, and first-party/Firebase tracking controls for 2.18.3 build 523.
+
 ## 1.7.0-dev.1 (2026-11-29)
 
 - **Browser (Android TV):** Add local premium, custom/banner/video ad removal, and first-party/Firebase tracking controls for 2.18.3 build 523.
