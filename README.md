@@ -22,6 +22,16 @@ Manual import: download the `.mpp` from [Releases](https://github.com/XBadFellaX
 
 **Before replacing an existing installation:** verify your task backup or sync. Apps signed with different keys cannot update each other; uninstalling removes local data.
 
+## YouCaster development preview
+
+One patch for **YouCaster 1.10.1, build 11001** (`com.plusw.youcaster`):
+
+| Patch | Behavior |
+| --- | --- |
+| YouCaster unlock Pro | Sets the local subscription status to active `PRO` and removes local play and livestream limits. |
+
+Does not create a server-side subscription. Native libraries and unrelated app code are preserved.
+
 ## Browser (Android TV) development preview
 
 Three patches for **Browser (Android TV) 2.18.3, build 523** (`com.internet.tvbrowser`):
