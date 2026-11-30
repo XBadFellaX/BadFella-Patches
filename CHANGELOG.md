@@ -1,3 +1,7 @@
+## 1.8.0-dev.12 (2026-11-30)
+
+- **LinkedIn:** Rewrite c2dm REGISTRATION intent for microG RE push registration in GmsCore support.
+
 ## 1.8.0-dev.11 (2026-11-30)
 
 - **YouCaster:** Add local Pro unlock patch for 1.10.1 build 11001.

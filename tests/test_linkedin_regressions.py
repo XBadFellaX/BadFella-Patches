@@ -177,3 +177,7 @@ public class ExpandCheck {
         self.assertIn('boolean onMorePage = MoreMenu.MORE_SCREEN.equals(screen) || screen.contains("flagshipnav.more");', sdui_src)
         self.assertIn('if (Settings.hideGames() && !onMorePage && isGameView(viewName))', sdui_src)
         self.assertIn('if (Settings.hideGames() && !onMorePage && viewName.isEmpty() && isPuzzleHeading(component))', sdui_src)
+
+    def test_gmscore_rewrites_c2dm_registration_intent(self):
+        gmscore_src = (ROOT / 'patches/src/main/kotlin/app/badfella/patches/linkedin/misc/GmsCoreSupportPatch.kt').read_text(encoding='utf-8')
+        self.assertIn('"com.google.android.c2dm.intent.REGISTRATION"', gmscore_src)
