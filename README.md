@@ -14,7 +14,6 @@
 
 - [Get started](#get-started)
 - [Patches](#patches)
-- [Notes](#notes)
 - [App update alerts](#app-update-alerts)
 
 ## Get started
@@ -48,19 +47,6 @@ Manual import: download the `.mpp` from [Releases](https://github.com/XBadFellaX
 | 10 | [**Ultimea**](PATCHES.md#ultimea-comdynanicultimea) | 6 | `1.4.4` | [`com.dynanic.ultimea`](https://play.google.com/store/apps/details?id=com.dynanic.ultimea) |
 | 11 | [**Wanderlog**](PATCHES.md#wanderlog-comwanderlogandroid) | 1 | `2.227–2.229` | [`com.wanderlog.android`](https://play.google.com/store/apps/details?id=com.wanderlog.android) |
 <!-- PATCHES_END -->
-
-## Notes
-
-<details>
-<summary>App-specific notes (TickTick, Emby, Remote for Android TV, LinkedIn)</summary>
-
-- **TickTick:** Local lists and backups and the BadFella Settings entry were removed in `1.6.0-dev.6`. Export any local organization before updating.
-- **Emby:** Supports both ARM64 and ARMv7 stock APKs. Firebase/DataTransport removal disables Firebase push; client unlock does not grant server Premiere entitlements.
-- **Remote for Android TV:** The ad-free patch supports 6.1.0 build 45 APKM (ARMv7, ARM64, x86-64) and works with Morphe's unused-library stripping enabled.
-- **LinkedIn notifications:** Restores original Firebase package and certificate headers on re-signed builds. Keep **GmsCore support** disabled to retain Google Play services; if selected, microG RE must be installed and allowed to run in the background.
-- **LinkedIn diagnostics:** Open **BadFella Patches → Diagnostics** to record a 20-second performance capture (numeric timings, versions, device model, included patches; excludes account identity, text, URLs, cookies, and tokens).
-
-</details>
 
 ## App update alerts
 
