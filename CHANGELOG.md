@@ -2,11 +2,7 @@
 
 ### 🐛 Bug Fixes
 
-* **boldvoice:** complete local license state for 5.3.6 0d6789b
 * **boldvoice:** continue startup after skipping the update prompt b360fae
-* **boldvoice:** harden 5.3.6 PairIP license and signature neutralization 34ec529
-* **boldvoice:** read versionCode from manifest root element f9a7b53
-* **boldvoice:** size neutralized bodies by incoming registers 3d4a765
 * **boldvoice:** use the Hermes 99 jump opcode 410d318
 * **boldvoice:** withdraw 5.3.6 and ship upgrade-nudge bypass a7c8fb3
 * exclude prerelease app listings from update checks [skip ci] 7b3c9ff
@@ -17,7 +13,6 @@
 
 ### ✨ New Features
 
-* **boldvoice:** add 5.3.6 build 499 with force-update bypass ddda64a
 * **linkedin:** add 4.1.1278 support, More-page games guard, Expand posts hook, sidebar pill, and Patch status filters eefdbe8
 * **quinn:** add local premium, listening, download and screen-record patches 6986979
 * **tvbrowser:** add premium, ads and tracking patches cbe66d2
@@ -27,66 +22,6 @@
 
 * **emby:** verify compatibility with Android 3.5.79 e871ffb
 * **ticktick:** support Android 8.3.1.1 c27c8a8
-
-## 1.8.0-dev.16 (2026-11-30)
-
-- **Quinn:** Add local Premium entitlement patch (login required) for unlimited listening and downloads, and remove screen-recording and capture-protection restrictions on 4.5.12 (build 799).
-
-## 1.8.0-dev.14 (2026-11-30)
-
-- **Wanderlog:** Support 2.230 (build 2026112404), retaining 2.227, 2.228 and 2.229.
-
-## 1.8.0-dev.13 (2026-11-30)
-
-- **Ultimea:** Support 1.4.5 (build 520, ARM64) across all six patches, retaining 1.4.4 (build 495).
-
-## 1.8.0-dev.12 (2026-11-30)
-
-- **LinkedIn:** Rewrite c2dm REGISTRATION intent for microG RE push registration in GmsCore support.
-
-## 1.8.0-dev.11 (2026-11-30)
-
-- **YouCaster:** Add local Pro unlock patch for 1.10.1 build 11001.
-
-## 1.8.0-dev.10 (2026-11-29)
-
-- **Browser (Android TV):** Add local premium, custom/banner/video ad removal, and first-party/Firebase tracking controls for 2.18.3 build 523.
-
-## 1.7.0-dev.1 (2026-11-29)
-
-- **Browser (Android TV):** Add local premium, custom/banner/video ad removal, and first-party/Firebase tracking controls for 2.18.3 build 523.
-
-## 1.8.0-dev.9 (2026-11-26)
-
-- **TickTick:** Add support for 8.3.1.1 (build 8311) across all four patches. Keep support for 8.3.0.2.
-
-## 1.8.0-dev.8 (2026-11-26)
-
-- **BoldVoice:** Fix a startup error on 5.1.3 (build 470) when Disable upgrade nudges is enabled.
-
-## 1.8.0-dev.7 (2026-11-26)
-
-- **Emby:** Verify both existing patches with Emby for Android 3.5.79 (build 300005793) on ARM64 and ARMv7.
-
-## 1.8.0-dev.6 (2026-11-26)
-
-- **BoldVoice:** Restrict support to 5.1.3 build 470 (ARM64 APKS) and drop the 5.3.6 build 499 target from both patches. 5.3.6 keeps the PairIP native VM running for its hoisted strings, so the license and Play Store screen cannot be neutralized from Java alone; it now reports as incompatible instead of producing a build that crashes on launch. Add a new `Disable upgrade nudges` patch (enabled by default) that bypasses the `RootContainer` force-update gate so 5.1.3 installs keep working without the forced-update lockout screen.
-
-## 1.8.0-dev.5 (2026-11-26)
-
-- **BoldVoice:** Harden 5.3.6 PairIP license and signature neutralization (ARM64 APKS): also make SignatureCheck.verifySignatureMatches return true and void the remaining LicenseClient Play Store binding/response/trial-end/retry/lambda entry points and LicenseActivity paywall/error methods so sideloaded installs cannot trigger the Play Store screen or ActivityNotFoundException crashes. Keeps the 5.1.3 build 470 devirtualization path unchanged.
-
-## 1.8.0-dev.4 (2026-11-26)
-
-- **BoldVoice:** Fix the 5.3.6 launch crash in the license neutralization (ARM64 APKS): replacement bodies for the voided license, paywall, and error entry points now size their register counts from each method's incoming arguments, so the patched dex passes ART verification and the app starts. Keeps the completed local license state from 1.8.0-dev.3; the PairIP VM remains active for hoisted strings and the 5.1.3 build 470 devirtualization path is unchanged.
-
-## 1.8.0-dev.3 (2026-11-26)
-
-- **BoldVoice:** Complete the local PairIP license state on 5.3.6 build 499 (ARM64 APKS). Void the remaining license, paywall, and error entry points the VM program can reach directly (checkLicenseInternal, startPaywallActivity, handleError), force the installer and local-check predicates to report success, and start LicenseClient at FULL_CHECK_OK so sideloaded installs no longer reach the "get this app from Play Store" screen. PairIP VM remains active for hoisted strings until full devirtualization assets land; the 5.1.3 build 470 devirtualization path is unchanged.
-
-## 1.8.0-dev.2 (2026-11-25)
-
-- **BoldVoice:** Add support for 5.3.6 build 499 (ARM64 APKS). Hermes 99 gates unlock client subscriber state, bypass the in-app force-update screen, restore native ARM64 libraries via the existing BFP payloads, and disable Expo OTA. PairIP VM remains active for hoisted strings on 5.3.6 until full devirtualization assets land; 5.1.3 build 470 retains the previous startup, callback, and fields.tsv restoration path.
 
 ## 1.6.0 (2026-11-20)
 
