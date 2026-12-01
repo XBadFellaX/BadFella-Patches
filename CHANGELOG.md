@@ -1,3 +1,7 @@
+## 1.8.0-dev.13 (2026-11-30)
+
+- **Ultimea:** Support 1.4.5 (build 520, ARM64) across all six patches, retaining 1.4.4 (build 495).
+
 ## 1.8.0-dev.12 (2026-11-30)
 
 - **LinkedIn:** Rewrite c2dm REGISTRATION intent for microG RE push registration in GmsCore support.

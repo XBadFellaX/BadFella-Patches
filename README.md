@@ -55,36 +55,23 @@ remote control, playback libraries, billing infrastructure and Firebase
 configuration remain in the app. APK size and removal of unused files are not
 targets of these patches. TV runtime behavior has not yet been verified.
 
-## Ultimea dev.6 development preview
-
-Adds **Accent color**, **Disable tracking**, **Remove distractions** and
-**Remove popups** from hxreborn for Ultimea 1.4.4 build 495 (ARM64).
-The accent picker is in **BadFella Patches** in Profile (the former Contact Us
-entry). It offers presets, a custom color and Material You. Reopen the app to
-refresh all screens after a color change; wallpaper colors refresh on app launch.
-
-Tracking, distraction and popup removal are selected when patching. Repatch to
-change them. Remove distractions includes the existing Explorer-tab removal.
-The original Bluetooth/device-control code, Flutter engine and native library
-loading are preserved. Device behavior and the accent picker remain unverified;
-the existing Feedback contrast issue is unchanged. Enable pre-releases in Morphe
-Manager and refresh Sources to use this preview.
-
 ## Ultimea development preview
 
-The `1.6.0-dev.4` preview contains exactly two Ultimea patches:
-**Ultimea Black Mode** (fixed AMOLED appearance) and **Ultimea Hide Explorer Tab**.
-They adapt hxreborn's theme and navigation code for **1.4.4, build 495, ARM64 only**.
-The input must include `lib/arm64-v8a/libapp.so`; a base-only APK is insufficient.
+The `1.8.0-dev.13` preview supports **Ultimea 1.4.5 build 520** and retains
+**1.4.4 build 495**, both **ARM64 only**, across all six Ultimea patches.
+Select the complete original ARM64 APK/XAPK, including `lib/arm64-v8a/libapp.so`.
 
-Bluetooth discovery, pairing, permissions, device connections, equalizer controls,
-signature handling and the Flutter engine remain outside this port. The Explorer
-patch adjusts the tab bodies, selection callbacks and tab controller indexes;
-it does not intentionally change device connection behavior. Physical startup,
-appearance and soundbar connection/reconnection checks are still required.
+The accent picker is in **BadFella Patches** in Profile (the former Contact Us
+entry). Reopen screens after changing colors. Tracking, distraction and popup
+removal are selected when patching; repatch to change them. Remove distractions
+includes Explorer-tab removal. Upstream attribution is in `NOTICE`.
+
+The existing Bluetooth/device-control code, Flutter engine and native-library
+loading are preserved. Physical startup, appearance and soundbar reconnection
+on 1.4.5 remain unverified. The existing Feedback contrast issue remains.
 Enable pre-releases in the source settings in Morphe Manager, refresh Sources,
-and repatch the original ARM64 app. Keep your existing signing key to preserve
-app data. Upstream attribution is in `NOTICE`.
+and repatch the original app. Install with your existing Manager signing key
+to preserve app data.
 
 ## Patches
 
