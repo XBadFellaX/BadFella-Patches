@@ -2,7 +2,7 @@
 
 [← Back to README](README.md)
 
-> **[v1.7.0](https://github.com/XBadFellaX/BadFella-Patches/releases/tag/v1.7.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**64 patches** across **14 apps**
+> **[v1.7.1-dev.1](https://github.com/XBadFellaX/BadFella-Patches/releases/tag/v1.7.1-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**64 patches** across **14 apps**
 
 ## BoldVoice (`com.wellocution.androidapp`)
 

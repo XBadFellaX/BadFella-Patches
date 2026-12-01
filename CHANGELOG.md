@@ -1,3 +1,7 @@
+## 1.7.1-dev.1 (2026-12-01)
+
+- **LinkedIn:** Fix a crash when opening BadFella Patches settings from a root-mounted install. The same settings open inside LinkedIn when Android cannot launch the separate settings screen.
+
 ## 1.7.0 (2026-12-01)
 
 ### 🐛 Bug Fixes
