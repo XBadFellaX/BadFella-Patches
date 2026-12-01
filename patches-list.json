@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "1.8.0-dev.13",
+  "version": "1.8.0-dev.14",
   "patches": [
     {
       "name": "Accent color",
@@ -4483,6 +4483,18 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 2.229, build 2026111701 (universal)."
+            },
+            {
+              "version": "2.230",
+              "versionCodes": {
+                "ARM64_V8A": 2026112404,
+                "ARMEABI_V7A": 2026112404,
+                "X86_64": 2026112404,
+                "X86": 2026112404
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "Version 2.230, build 2026112404 (universal)."
             }
           ]
         }

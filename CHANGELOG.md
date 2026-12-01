@@ -1,3 +1,7 @@
+## 1.8.0-dev.14 (2026-11-30)
+
+- **Wanderlog:** Support 2.230 (build 2026112404), retaining 2.227, 2.228 and 2.229.
+
 ## 1.8.0-dev.13 (2026-11-30)
 
 - **Ultimea:** Support 1.4.5 (build 520, ARM64) across all six patches, retaining 1.4.4 (build 495).

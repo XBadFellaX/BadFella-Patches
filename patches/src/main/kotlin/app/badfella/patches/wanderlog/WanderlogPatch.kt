@@ -34,6 +34,11 @@ val wanderlogProPatch = resourcePatch(
                 versionCode = 2026111701,
                 description = "Version 2.229, build 2026111701 (universal).",
             ),
+            AppTarget(
+                version = "2.230",
+                versionCode = 2026112404,
+                description = "Version 2.230, build 2026112404 (universal).",
+            ),
         ),
     ))
     execute {
