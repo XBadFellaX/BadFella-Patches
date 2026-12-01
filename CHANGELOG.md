@@ -1,3 +1,7 @@
+## 1.8.0-dev.16 (2026-11-30)
+
+- **Quinn:** Add local Premium entitlement patch (login required) for unlimited listening and downloads, and remove screen-recording and capture-protection restrictions on 4.5.12 (build 799).
+
 ## 1.8.0-dev.14 (2026-11-30)
 
 - **Wanderlog:** Support 2.230 (build 2026112404), retaining 2.227, 2.228 and 2.229.
