@@ -1,3 +1,33 @@
+## 1.7.0 (2026-12-01)
+
+### 🐛 Bug Fixes
+
+* **boldvoice:** complete local license state for 5.3.6 0d6789b
+* **boldvoice:** continue startup after skipping the update prompt b360fae
+* **boldvoice:** harden 5.3.6 PairIP license and signature neutralization 34ec529
+* **boldvoice:** read versionCode from manifest root element f9a7b53
+* **boldvoice:** size neutralized bodies by incoming registers 3d4a765
+* **boldvoice:** use the Hermes 99 jump opcode 410d318
+* **boldvoice:** withdraw 5.3.6 and ship upgrade-nudge bypass a7c8fb3
+* exclude prerelease app listings from update checks [skip ci] 7b3c9ff
+* link each source version to its listing [skip ci] 886d56a
+* **linkedin:** rewrite c2dm REGISTRATION intent in GmsCore support 20de690
+* **ultimea:** support 1.4.5 build 520 on ARM64 eaec9e8
+* **wanderlog:** support 2.230 build 2026112404 44c659d
+
+### ✨ New Features
+
+* **boldvoice:** add 5.3.6 build 499 with force-update bypass ddda64a
+* **linkedin:** add 4.1.1278 support, More-page games guard, Expand posts hook, sidebar pill, and Patch status filters eefdbe8
+* **quinn:** add local premium, listening, download and screen-record patches 6986979
+* **tvbrowser:** add premium, ads and tracking patches cbe66d2
+* **youcaster:** add unlock Pro patch for 1.10.1 7be578c
+
+### 🚀 Updated App Support
+
+* **emby:** verify compatibility with Android 3.5.79 e871ffb
+* **ticktick:** support Android 8.3.1.1 c27c8a8
+
 ## 1.8.0-dev.16 (2026-11-30)
 
 - **Quinn:** Add local Premium entitlement patch (login required) for unlimited listening and downloads, and remove screen-recording and capture-protection restrictions on 4.5.12 (build 799).
