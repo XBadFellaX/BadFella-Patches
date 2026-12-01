@@ -3,9 +3,12 @@ package app.badfella.extension.linkedin;
 import android.app.ActionBar;
 import android.app.Activity;
 import android.app.AlertDialog;
+import android.app.Dialog;
+import android.content.ActivityNotFoundException;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
+import android.content.ContextWrapper;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.res.ColorStateList;
@@ -22,6 +25,7 @@ import android.text.Editable;
 import android.text.InputType;
 import android.text.TextWatcher;
 import android.util.TypedValue;
+import android.view.ContextThemeWrapper;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
@@ -40,6 +44,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
+import static app.badfella.extension.linkedin.SettingsActivity.ACCENT_DARK;
+import static app.badfella.extension.linkedin.SettingsActivity.ACCENT_LIGHT;
+import static app.badfella.extension.linkedin.SettingsActivity.BRAND;
+
 /**
  * BadFella Patches settings screen, styled like the settings of other Morphe patches: a list of categories with icons,
  * one sub screen per category, search across all settings, and an "About" card.
@@ -47,10 +55,89 @@ import java.util.Locale;
  */
 @SuppressWarnings("unused")
 public final class SettingsActivity extends Activity {
-    static final String AUTHOR = "Lokesh Sparrow";
     static final String BRAND = "BadFella Patches";
     static final int ACCENT_DARK = 0xFF2DBCB1;
     static final int ACCENT_LIGHT = 0xFF00897B;
+    private SettingsScreen screen;
+
+    static void open(Context context) {
+        Intent intent = new Intent(context, SettingsActivity.class);
+        if (!(context instanceof Activity)) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+        try {
+            context.startActivity(intent);
+        } catch (ActivityNotFoundException missingActivity) {
+            // A root mount can run patched code while Android retains the stock manifest.
+            while (context instanceof ContextWrapper && !(context instanceof Activity)) {
+                context = ((ContextWrapper) context).getBaseContext();
+            }
+            if (context instanceof Activity) {
+                Activity activity = (Activity) context;
+                if (!activity.isFinishing() && !activity.isDestroyed()) new SettingsDialog(activity).show();
+            }
+        }
+    }
+
+    static void tintButtons(AlertDialog dialog, Context context) {
+        SettingsScreen.tintButtons(dialog, context);
+    }
+
+    static Object[][] patches() {
+        return SettingsScreen.patches();
+    }
+
+    @Override
+    protected void onCreate(Bundle state) {
+        super.onCreate(state);
+        ActionBar actionBar = getActionBar();
+        if (actionBar != null) actionBar.hide();
+        screen = new SettingsScreen(this, null);
+        screen.build();
+    }
+
+    @Override
+    public void onBackPressed() {
+        if (!screen.goBack()) super.onBackPressed();
+    }
+
+    @Override
+    protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        screen.onActivityResult(request, result, data);
+    }
+
+    private static final class SettingsDialog extends Dialog {
+        private final SettingsScreen screen;
+
+        SettingsDialog(Activity activity) {
+            super(activity, android.R.style.Theme_DeviceDefault_NoActionBar);
+            screen = new SettingsScreen(activity, this);
+        }
+
+        @Override
+        protected void onCreate(Bundle state) {
+            super.onCreate(state);
+            screen.build();
+            getWindow().setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
+        }
+
+        @Override
+        public void onBackPressed() {
+            if (!screen.goBack()) super.onBackPressed();
+        }
+    }
+}
+
+final class SettingsScreen extends ContextThemeWrapper {
+    private static final String AUTHOR = "Lokesh Sparrow";
+    private final Activity activity;
+    private final Dialog dialog;
+
+    SettingsScreen(Activity activity, Dialog dialog) {
+        super(dialog == null ? activity : dialog.getContext(), 0);
+        this.activity = activity;
+        this.dialog = dialog;
+    }
+
     private static final String MORPHE_WEBSITE = "https://morphe.software";
 
     // region Settings model
@@ -245,7 +332,7 @@ public final class SettingsActivity extends Activity {
                         }
 
                         public Runnable onClick() {
-                            return SettingsActivity.this::editMutedWords;
+                            return SettingsScreen.this::editMutedWords;
                         }
 
                         public boolean enabled() {
@@ -327,7 +414,7 @@ public final class SettingsActivity extends Activity {
                                 + "apply. Older screens keep the colors chosen when patching.");
                 appearance.value("Accent color", new ValueRow() {
                     public String currentValue() { return accentName(Settings.accentColor()); }
-                    public Runnable onClick() { return SettingsActivity.this::chooseAccent; }
+                    public Runnable onClick() { return SettingsScreen.this::chooseAccent; }
                     public boolean enabled() { return Settings.materialYou(); }
                 });
             }
@@ -367,7 +454,7 @@ public final class SettingsActivity extends Activity {
                         }
 
                         public Runnable onClick() {
-                            return SettingsActivity.this::chooseBaseDir;
+                            return SettingsScreen.this::chooseBaseDir;
                         }
 
                         public boolean enabled() {
@@ -381,7 +468,7 @@ public final class SettingsActivity extends Activity {
                         }
 
                         public Runnable onClick() {
-                            return SettingsActivity.this::editFolder;
+                            return SettingsScreen.this::editFolder;
                         }
 
                         public boolean enabled() {
@@ -425,23 +512,25 @@ public final class SettingsActivity extends Activity {
             categories.add(privacy);
         }
 
-        categories.add(new Category("Other", IconDrawable.MORE)
+        Category other = new Category("Other", IconDrawable.MORE)
                 .value("Language", new ValueRow() {
                     public String currentValue() {
                         return languageNames()[languageIndex()];
                     }
 
                     public Runnable onClick() {
-                        return SettingsActivity.this::chooseLanguage;
+                        return SettingsScreen.this::chooseLanguage;
                     }
 
                     public boolean enabled() {
                         return true;
                     }
-                })
-                .action("Save settings backup", "Export settings to a JSON file.", () -> pickSettingsFile(true))
-                .action("Restore settings backup", "Import settings from a JSON file.", () -> pickSettingsFile(false))
-                .action("Copy settings", "Copy a settings backup to the clipboard.", this::exportSettings)
+                });
+        if (dialog == null) {
+            other.action("Save settings backup", "Export settings to a JSON file.", () -> pickSettingsFile(true))
+                    .action("Restore settings backup", "Import settings from a JSON file.", () -> pickSettingsFile(false));
+        }
+        categories.add(other.action("Copy settings", "Copy a settings backup to the clipboard.", this::exportSettings)
                 .action("Paste settings backup", "Import settings from the clipboard.", this::importSettings)
                 .action("Reset to defaults", "Reset all BadFella Patches settings.", this::resetSettings));
         if (Settings.isGmsCoreSupportIncluded()) {
@@ -450,14 +539,16 @@ public final class SettingsActivity extends Activity {
                             "Show a reminder when Android limits microG RE in the background."));
         }
 
-        categories.add(new Category("Diagnostics", IconDrawable.MORE)
+        Category diagnostics = new Category("Diagnostics", IconDrawable.MORE)
                 .toggle(Settings.DEBUG_LOGGING, false, "Diagnostic logging",
                         "Counts fixed event categories only. Account details and content are not recorded.")
                 .action("Start performance capture", "Returns to LinkedIn for a 20-second capture. Scroll where it feels slow, then reopen Diagnostics. Only frame and hook timings are collected.", this::startPerformanceCapture)
                 .action("Stop performance capture", "Stops the current capture and keeps its numeric results.", PerformanceCapture::stop)
-                .action("Copy diagnostic report", "Copies versions, device, boolean choices, event counts and performance results. No account identity or content.", this::copyDiagnosticReport)
-                .action("Save diagnostic report", "Saves the same privacy-safe report as a text file you can attach to a GitHub issue. Review it before sharing.", this::saveDiagnosticReport)
-                .action("Clear diagnostic data", "Clears event counts, extension errors and the last performance capture. Other app data is kept.", this::clearDiagnosticLog));
+                .action("Copy diagnostic report", "Copies versions, device, boolean choices, event counts and performance results. No account identity or content.", this::copyDiagnosticReport);
+        if (dialog == null) {
+            diagnostics.action("Save diagnostic report", "Saves the same privacy-safe report as a text file you can attach to a GitHub issue. Review it before sharing.", this::saveDiagnosticReport);
+        }
+        categories.add(diagnostics.action("Clear diagnostic data", "Clears event counts, extension errors and the last performance capture. Other app data is kept.", this::clearDiagnosticLog));
         return categories;
     }
 
@@ -537,18 +628,8 @@ public final class SettingsActivity extends Activity {
         return dialog;
     }
 
-    static void open(Context context) {
-        Intent intent = new Intent(context, SettingsActivity.class);
-        if (!(context instanceof Activity)) intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        context.startActivity(intent);
-    }
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        Diagnostics.discardLegacyLog(this);
-        ActionBar actionBar = getActionBar();
-        if (actionBar != null) actionBar.hide();
+    void build() {
+        Diagnostics.discardLegacyLog(activity);
 
         dark = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
                 == Configuration.UI_MODE_NIGHT_YES;
@@ -571,7 +652,7 @@ public final class SettingsActivity extends Activity {
             surface = 0xFF0D0D0D;
         }
 
-        Window window = getWindow();
+        Window window = dialog == null ? activity.getWindow() : dialog.getWindow();
         window.setStatusBarColor(background);
         window.setNavigationBarColor(background);
         if (!dark) {
@@ -598,14 +679,12 @@ public final class SettingsActivity extends Activity {
         root.addView(column);
         restartBanner = restartBanner();
         root.addView(restartBanner);
-        setContentView(root);
-
+        if (dialog == null) activity.setContentView(root);
+        else dialog.setContentView(root);
         render();
     }
 
-    @Override
-    @SuppressWarnings("deprecation")
-    public void onBackPressed() {
+    boolean goBack() {
         if (searching) {
             setSearching(false);
         } else if (openCategory != null) {
@@ -613,8 +692,18 @@ public final class SettingsActivity extends Activity {
             render();
             scroll.post(() -> scroll.scrollTo(0, mainScrollY));
         } else {
-            super.onBackPressed();
+            return false;
         }
+        return true;
+    }
+
+    private void close() {
+        if (dialog == null) activity.finish();
+        else dialog.dismiss();
+    }
+
+    private boolean screenActive() {
+        return !activity.isFinishing() && !activity.isDestroyed() && (dialog == null || dialog.isShowing());
     }
 
     // region Screens
@@ -699,7 +788,7 @@ public final class SettingsActivity extends Activity {
         bar.setPadding(dp(4), dp(6), dp(4), dp(6));
 
         ImageButton back = iconButton(IconDrawable.ARROW_BACK, "Back");
-        back.setOnClickListener(v -> onBackPressed());
+        back.setOnClickListener(v -> { if (!goBack()) close(); });
         bar.addView(back);
 
         titleView = text(BRAND, 22, textPrimary, true);
@@ -1324,7 +1413,13 @@ public final class SettingsActivity extends Activity {
                     Settings.setString(Settings.LANGUAGE, codes[which]);
                     dialog.dismiss();
                     // Rebuild the screen so every text uses the new language.
-                    recreate();
+                    if (this.dialog == null) activity.recreate();
+                    else {
+                        searching = false;
+                        openCategory = null;
+                        mainScrollY = 0;
+                        build();
+                    }
                 })
                 .setNegativeButton(I18n.tr("Cancel"), null)
                 .show());
@@ -1350,13 +1445,13 @@ public final class SettingsActivity extends Activity {
                         Downloads.toast(this, "Couldn't open LinkedIn. Capture not started.");
                         return;
                     }
-                    if (!PerformanceCapture.start(getApplication())) {
+                    if (!PerformanceCapture.start(activity.getApplication())) {
                         Downloads.toast(this, "A capture is already running, or could not start.");
                         return;
                     }
                     try {
                         startActivity(launch);
-                        finish();
+                        close();
                     } catch (RuntimeException failure) {
                         PerformanceCapture.stop();
                         Downloads.toast(this, "Couldn't open LinkedIn. Capture stopped.");
@@ -1373,16 +1468,14 @@ public final class SettingsActivity extends Activity {
         Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
                 .setType("text/plain").putExtra(Intent.EXTRA_TITLE, "badfella-linkedin-diagnostics.txt");
         try {
-            startActivityForResult(intent, SAVE_DIAGNOSTICS);
+            activity.startActivityForResult(intent, SAVE_DIAGNOSTICS);
         } catch (RuntimeException failure) {
             Downloads.toast(this, "Couldn't open the file picker. Copy the report instead.");
         }
     }
 
-    @Override
-    protected void onActivityResult(int request, int result, Intent data) {
-        super.onActivityResult(request, result, data);
-        if (result != RESULT_OK || data == null || data.getData() == null) return;
+    void onActivityResult(int request, int result, Intent data) {
+        if (result != Activity.RESULT_OK || data == null || data.getData() == null) return;
         if (request == SAVE_DIAGNOSTICS) exportDiagnosticReport(data.getData());
         else if (request == SAVE_SETTINGS || request == OPEN_SETTINGS) {
             transferSettings(data.getData(), request == SAVE_SETTINGS);
@@ -1404,9 +1497,9 @@ public final class SettingsActivity extends Activity {
                         output.write(report.getBytes(java.nio.charset.StandardCharsets.UTF_8));
                     }
                 }
-                runOnUiThread(() -> {
+                activity.runOnUiThread(() -> {
                     diagnosticExportRunning = false;
-                    if (isFinishing() || isDestroyed()) return;
+                    if (!screenActive()) return;
                     try {
                         if (destination == null) {
                             ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
@@ -1418,9 +1511,9 @@ public final class SettingsActivity extends Activity {
                     }
                 });
             } catch (Exception failure) {
-                runOnUiThread(() -> {
+                activity.runOnUiThread(() -> {
                     diagnosticExportRunning = false;
-                    if (!isFinishing() && !isDestroyed()) Downloads.toast(this, "Couldn't export diagnostics. Try again.");
+                    if (screenActive()) Downloads.toast(this, "Couldn't export diagnostics. Try again.");
                 });
             }
         }, "badfella-diagnostic-export").start();
@@ -1502,7 +1595,7 @@ public final class SettingsActivity extends Activity {
                 .addCategory(Intent.CATEGORY_OPENABLE).setType(save ? "application/json" : "*/*");
         if (save) intent.putExtra(Intent.EXTRA_TITLE, "badfella-linkedin-settings.json");
         try {
-            startActivityForResult(intent, save ? SAVE_SETTINGS : OPEN_SETTINGS);
+            activity.startActivityForResult(intent, save ? SAVE_SETTINGS : OPEN_SETTINGS);
         } catch (RuntimeException failure) {
             Downloads.toast(this, "Couldn't open the file picker");
         }
@@ -1518,7 +1611,7 @@ public final class SettingsActivity extends Activity {
                         if (output == null) throw new java.io.IOException("No output stream");
                         output.write(settings);
                     }
-                    runOnUiThread(() -> Downloads.toast(this, "Settings backup saved"));
+                    activity.runOnUiThread(() -> Downloads.toast(this, "Settings backup saved"));
                 } else {
                     java.io.ByteArrayOutputStream settings = new java.io.ByteArrayOutputStream();
                     try (java.io.InputStream input = getContentResolver().openInputStream(file)) {
@@ -1530,8 +1623,8 @@ public final class SettingsActivity extends Activity {
                         }
                     }
                     String json = new String(settings.toByteArray(), java.nio.charset.StandardCharsets.UTF_8);
-                    runOnUiThread(() -> {
-                        if (isFinishing() || isDestroyed()) return;
+                    activity.runOnUiThread(() -> {
+                        if (!screenActive()) return;
                         tint(new AlertDialog.Builder(this, dialogTheme())
                                 .setTitle(I18n.tr("Restore settings backup"))
                                 .setMessage(I18n.tr("Replace the settings included in this backup?"))
@@ -1540,7 +1633,7 @@ public final class SettingsActivity extends Activity {
                     });
                 }
             } catch (Exception failure) {
-                runOnUiThread(() -> Downloads.toast(this, save ? "Couldn't save settings backup" : "Couldn't read settings backup"));
+                activity.runOnUiThread(() -> Downloads.toast(this, save ? "Couldn't save settings backup" : "Couldn't read settings backup"));
             }
         }, "badfella-settings-backup").start();
     }
@@ -1857,7 +1950,7 @@ public final class SettingsActivity extends Activity {
             launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TASK);
             startActivity(launch);
         }
-        finishAffinity();
+        activity.finishAffinity();
         Process.killProcess(Process.myPid());
     }
 
