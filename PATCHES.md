@@ -16,7 +16,7 @@
 
 | Patch | Description | Options |
 |---|---|---|
-| **BoldVoice subscription features** | Enables client-side subscriber features and lessons in BoldVoice 5.1.3. Restores devirtualized startup lifecycle methods, hoisted strings, and notification callbacks; neutralizes PairIP VM and licensing checks; restores pristine ARM64 native libraries; disables Expo OTA bundle replacement. Server-controlled features retain their existing requirements. |  |
+| **BoldVoice subscription features** | Enables client-side subscriber lessons and features in BoldVoice 5.1.3 and bypasses PairIP licensing. Server-controlled features are unchanged. |  |
 | **Disable upgrade nudges** | Disables the BoldVoice in-app force-update screen in 5.1.3 so the current installed version keeps working. |  |
 
 ## Browser (Android TV) (`com.internet.tvbrowser`)
@@ -27,8 +27,8 @@
 
 | Patch | Description | Options |
 |---|---|---|
-| **Browser TV disable tracking** | Disables first-party usage sessions, event uploads, Firebase Analytics collection and Crashlytics reporting. Disables measurement, session and transport background components. Retains Firebase configuration and core browser services. |  |
-| **Browser TV local premium** | Enables the shared local premium state, including on startup and after billing refresh. Reviewed on 2.18.3 build 523; changed methods require review. Does not grant remote subscriptions or VPN service entitlements. |  |
+| **Browser TV disable tracking** | Disables first-party usage uploads, Firebase Analytics, and Crashlytics reporting while keeping core browser services. |  |
+| **Browser TV local premium** | Enables the local premium state on startup and billing refresh. Does not grant remote subscriptions or VPN access. |  |
 | **Browser TV remove ads** | Disables custom-ad requests, home-banner loading and Whale video-ad eligibility. Reviewed on 2.18.3 build 523. Website ads are controlled by the browser's own ad blocker. |  |
 
 ## ChatGPT (`com.openai.chatgpt`)
@@ -43,7 +43,7 @@
 
 | Patch | Description | Options |
 |---|---|---|
-| **Install next to ChatGPT** | Installs this build as a second ChatGPT beside your normal one, with its own data and sign-in. Pick its package name and app name in the patch's options. Sign-in uses the original OAuth callback; if Android asks which app to open, choose the copy. | • Package name<br>• App name |
+| **Install next to ChatGPT** | Installs a second ChatGPT alongside the original with separate data and sign-in. Choose the copy if Android prompts for OAuth. | • Package name<br>• App name |
 
 ## Emby (`com.mb.android`)
 
@@ -73,15 +73,15 @@
 | **Block tracking** | Adds an option (on by default) to stop sending most LinkedIn analytics events. |  |
 | **Copy post text** | Long pressing a post's text copies all of it, including the part behind "...more". |  |
 | **Copy text** | Long press a post, comment or any other text to select and copy it in place, like on Reddit. |  |
-| **Customize navigation bar** | Takes the bottom navigation buttons you pick off the bar, such as My Network, Post, Notifications, Jobs, Video or News. Each page still opens from the Menu and from links. Restart LinkedIn after changing the selection. | • Hide My Network<br>• Hide Post<br>• Hide Notifications<br>• Hide Jobs<br>• Hide Video<br>• Hide News |
+| **Customize navigation bar** | Hides selected bottom navigation tabs (My Network, Post, Notifications, Jobs, Video, News). Restart LinkedIn after changing. | • Hide My Network<br>• Hide Post<br>• Hide Notifications<br>• Hide Jobs<br>• Hide Video<br>• Hide News |
 | **Dark app icon** | Black launcher icon with the white "in", instead of LinkedIn's blue. Chosen when patching: a launcher icon cannot switch with dark mode on its own. |  |
 | **Disable double-tap like** | Stops double tapping a post or photo from liking it. |  |
 | **Disable screenshot share sheet** | Stops LinkedIn from opening its share sheet when you take a screenshot of a post. |  |
 | **Download media** | Adds a download button to the full screen photo, video and document viewer. Documents (PDFs and carousels) are saved as one PDF. |  |
 | **Expand posts** | Adds an option (off by default, turned on in BadFella Patches) to show posts expanded by default. Tapping the text collapses them. |  |
-| **Feed filters** | Adds optional filters (off by default, turned on in BadFella Patches): focus mode, celebrations, job cards, reposts, posts from others' activity, "Recommended for you", video posts, games, the "New posts" pill and "See translation". |  |
+| **Feed filters** | Adds optional feed filters (focus mode, celebrations, job cards, reposts, games, recommended posts, and more) in BadFella Patches. |  |
 | **Glass navigation bar** | Draws the navigation bar as a floating, translucent capsule with a spring selection pill and no press ripple. |  |
-| **GmsCore support** | Routes Google sign-in and push notifications through microG RE instead of Google Play services. Needs microG RE installed and allowed to run in the background. Google sign-in also needs a Google account. Leave disabled to keep Google Play services. |  |
+| **GmsCore support** | Routes Google sign-in and push notifications through microG RE instead of Google Play services. Requires microG RE installed. |  |
 | **Hide ads** | Removes promoted, boosted and sponsored posts from the feed. |  |
 | **Hide bottom tabs** | Adds switches to take My Network and Jobs out of the bottom bar. |  |
 | **Hide Premium upsells** | Removes Premium and AI upsell cards and banners, including on profiles and the Me panel. |  |
@@ -89,15 +89,15 @@
 | **Hide suggested posts** | Removes "Suggested" posts from outside your network from the feed. |  |
 | **Hide top bar buttons** | Lets you hide Post and Messaging in the Home top bar. |  |
 | **Icon-only post actions** | Adds a switch in BadFella Patches to show the Like, Comment, Repost and Send buttons under posts without their labels. |  |
-| **Install next to LinkedIn** | Installs this build as a second LinkedIn beside your normal one, with its own data and sign-in. Pick its package name and app name in the patch's options. Works as soon as you patch it in. | • Package name<br>• App name |
+| **Install next to LinkedIn** | Installs a second LinkedIn alongside the original with separate data and sign-in. Pick its package and app name in options. | • Package name<br>• App name |
 | **Keep feed on reopen** | Keeps your place in the feed when you come back to LinkedIn, instead of reloading it. Off by default. Pull down or tap the "New posts" button to load new posts. |  |
 | **Material icons in the bottom bar** | Replaces LinkedIn's Home, My Network, Notifications, Jobs and Video tab icons with Material icons (filled when selected, outlined otherwise). Chosen when patching. | • Material icons |
-| **Material You** | Uses wallpaper colors (Android 12+) or a preset/custom accent color (Android 10+) instead of LinkedIn blue and the green of selected filters, and Material 3 surface colors for backgrounds, cards, bars and borders. Some screens drawn by LinkedIn's servers may keep their own colors. |  |
+| **Material You** | Applies wallpaper colors (Android 12+) or a custom accent color (Android 10+) and Material 3 surfaces instead of LinkedIn's default theme. |  |
 | **Messaging** | Hides sponsored messages, and adds an optional ghost mode that does not send typing indicators or read status. |  |
 | **More tab** | Lets you hide items of the More tab (Puzzle games, Groups, Events, Newsletters), or list them at the bottom of the profile menu. |  |
 | **Navigation bar** | Reorders tabs with Home first and lets you hide tabs, labels and badges. |  |
 | **Open links directly** | Opens external links without LinkedIn's safety/go warning page. |  |
-| **Pitch black** | Replaces the gray backgrounds of dark mode with black, and cards with a slightly lighter black, across the entire app. Takes effect when the system is in dark mode. Works with or without Material You. |  |
+| **Pitch black** | Replaces dark mode's gray backgrounds with pure black across the app when system dark mode is active. |  |
 | **Post menu items** | Adds Copy text, Download photos and videos, and Save document as PDF to the ⋯ menu of posts, each with its own icon. |  |
 | **Remove gaps and dividers** | Removes the gray gaps between posts and the dividers between list items, so the feed and lists are one flat surface. |  |
 | **Sanitize share links** | Removes tracking parameters from LinkedIn links when they are copied or shared. |  |
@@ -114,7 +114,7 @@
 
 | Patch | Description | Options |
 |---|---|---|
-| **Pep Talk Elite features** | Enables local Elite features, labels the profile status and silences unavailable-purchase warnings from background product lookup. Keeps authentication and purchase handling; does not grant server-side access or a subscription. |  |
+| **Pep Talk Elite features** | Enables local Elite features and silences unavailable-purchase warnings. Does not grant a server subscription. |  |
 
 ## Quinn (`com.quinn.android`)
 
@@ -143,7 +143,7 @@
 | Patch | Description | Options |
 |---|---|---|
 | **Disable remote page swipes** | Disables swiping between the D-pad or touchpad and number pad. Keeps the switch button and setup page swipes. Requires Remote ATV ad-free. Supports version 6.1.0, build 45. |  |
-| **Increase D-pad hold tolerance** | Keeps a held D-pad arrow pressed while your finger moves. Stops on release or cancellation. Requires Disable remote page swipes and Remote ATV ad-free. Supports version 6.1.0, build 45. |  |
+| **Increase D-pad hold tolerance** | Keeps a held D-pad arrow pressed while your finger moves. Requires Disable remote page swipes and Remote ATV ad-free. |  |
 | **Remote ATV ad-free** | Disables advertising, restores startup and replaces premium activation with a local ad-free status. Removes the home banner and its spacing. Does not create a server subscription. |  |
 
 ## Science News Daily (`com.appsfornexus.dailysciencenews`)
@@ -158,7 +158,7 @@
 
 | Patch | Description | Options |
 |---|---|---|
-| **Science News Daily local subscription** | Reports the cached subscription flag as active, so ad-free reading, premium-post browsing, downloads and upsell-free screens stay enabled. Neutralizes the PairIP installation check so the app runs when installed outside Play Store. Preserves sign-in, Google Play billing callbacks, restore and the server verification request. |  |
+| **Science News Daily local subscription** | Unlocks local ad-free reading, premium-post browsing, and downloads, and bypasses PairIP install checks. Server verification is unchanged. |  |
 
 ## TickTick (`com.ticktick.task`)
 
@@ -185,7 +185,7 @@
 
 | Patch | Description | Options |
 |---|---|---|
-| **Torrent Search Revolution local Pro** | Enables the local Pro/ad-free branches, including search, native and banner ads and Pro settings. Preserves startup callbacks. Reviewed on 2.3.5; changed app bytecode requires review. Does not grant a Pro Key subscription or server entitlement. |  |
+| **Torrent Search Revolution local Pro** | Enables local Pro and ad-free features, including search, ads, and Pro settings. Does not grant a Pro Key subscription. |  |
 
 ## Ultimea (`com.dynanic.ultimea`)
 
@@ -217,7 +217,7 @@
 
 | Patch | Description | Options |
 |---|---|---|
-| **Wanderlog Pro features** | Enables local Pro feature checks, removes subscription prompts and auto-opening paywalls, hides the home Pro star, labels the profile button Pro Activated and brands the billing screen. Makes the app theme follow the device dark-mode setting, because the app's own dark mode entry is Pro-only and the preference is set by Wanderlog's servers on subscription. Keeps the patched bundle in place by disabling Expo OTA updates. Does not grant server-run AI, downloads, flight tracking, Google Maps export or a subscription. |  |
+| **Wanderlog Pro features** | Enables local Pro checks, removes paywalls, follows device dark mode, and disables Expo OTA updates. Server AI, downloads, and flight tracking remain unavailable. |  |
 
 ## YouCaster (`com.plusw.youcaster`)
 

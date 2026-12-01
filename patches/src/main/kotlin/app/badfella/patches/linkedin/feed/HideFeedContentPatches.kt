@@ -74,9 +74,7 @@ val expandPostsPatch = bytecodePatch(
 @Suppress("unused")
 val feedFiltersPatch = bytecodePatch(
     name = "Feed filters",
-    description = "Adds optional filters (off by default, turned on in BadFella Patches): focus mode, " +
-        "celebrations, job cards, reposts, posts from others' activity, \"Recommended for you\", video posts, " +
-        "games, the \"New posts\" pill and \"See translation\".",
+    description = "Adds optional feed filters (focus mode, celebrations, job cards, reposts, games, recommended posts, and more) in BadFella Patches.",
     default = true
 ) {
     compatibleWith(COMPATIBILITY_LINKEDIN)

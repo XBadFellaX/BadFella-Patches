@@ -107,7 +107,7 @@ private fun ResourcePatchContext.editBrowser(group: String) {
 @Suppress("unused")
 val tvBrowserPremiumPatch = resourcePatch(
     name = "Browser TV local premium",
-    description = "Enables the shared local premium state, including on startup and after billing refresh. Reviewed on 2.18.3 build 523; changed methods require review. Does not grant remote subscriptions or VPN service entitlements.",
+    description = "Enables the local premium state on startup and billing refresh. Does not grant remote subscriptions or VPN access.",
 ) {
     compatibleWith(browser)
     execute { editBrowser("premium") }
@@ -125,7 +125,7 @@ val tvBrowserAdsPatch = resourcePatch(
 @Suppress("unused")
 val tvBrowserTrackingPatch = resourcePatch(
     name = "Browser TV disable tracking",
-    description = "Disables first-party usage sessions, event uploads, Firebase Analytics collection and Crashlytics reporting. Disables measurement, session and transport background components. Retains Firebase configuration and core browser services.",
+    description = "Disables first-party usage uploads, Firebase Analytics, and Crashlytics reporting while keeping core browser services.",
 ) {
     compatibleWith(browser)
     execute {
