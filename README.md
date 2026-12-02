@@ -31,12 +31,12 @@ Manual import: download the `.mpp` from [Releases](https://github.com/XBadFellaX
 ## Patches
 
 <!-- PATCHES_START -->
-> **[v1.7.1-dev.1](https://github.com/XBadFellaX/BadFella-Patches/releases/tag/v1.7.1-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**64 patches** across **14 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.7.1](https://github.com/XBadFellaX/BadFella-Patches/releases/tag/v1.7.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**64 patches** across **14 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
 | 1 | [**BoldVoice**](PATCHES.md#boldvoice-comwellocutionandroidapp) | 2 | `5.1.3` | [`com.wellocution.androidapp`](https://play.google.com/store/apps/details?id=com.wellocution.androidapp) |
-| 2 | [**Browser (Android TV)**](PATCHES.md#browser-android-tv-cominternettvbrowser) | 3 | `Any` | [`com.internet.tvbrowser`](https://play.google.com/store/apps/details?id=com.internet.tvbrowser) |
+| 2 | [**Browser**](PATCHES.md#browser-cominternettvbrowser) | 3 | `Any` | [`com.internet.tvbrowser`](https://play.google.com/store/apps/details?id=com.internet.tvbrowser) |
 | 3 | [**ChatGPT**](PATCHES.md#chatgpt-comopenaichatgpt) | 1 | `1.2026.307` | [`com.openai.chatgpt`](https://play.google.com/store/apps/details?id=com.openai.chatgpt) |
 | 4 | [**Emby**](PATCHES.md#emby-commbandroid) | 2 | `Any` | [`com.mb.android`](https://play.google.com/store/apps/details?id=com.mb.android) |
 | 5 | [**LinkedIn**](PATCHES.md#linkedin-comlinkedinandroid) | 37 | `4.1.1267–4.1.1278` | [`com.linkedin.android`](https://play.google.com/store/apps/details?id=com.linkedin.android) |

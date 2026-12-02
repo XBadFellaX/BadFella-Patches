@@ -1,3 +1,11 @@
+## 1.7.1 (2026-12-02)
+
+### 🐛 Bug Fixes
+
+* **linkedin:** open patch settings under root mount 403c0db
+* **tvbrowser:** allow patches on mobile phones as well as Android TV e0f6709
+* **tvbrowser:** hide Customize Home Screen Ads Pro upsell toggle d202d61
+
 ## 1.7.1-dev.3 (2026-12-01)
 
 - **Browser:** Hide the hardcoded `Ads [Pro]` upsell toggle in Customize Home Screen so tapping it no longer opens the Pro paywall.

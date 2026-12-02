@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-01T19:18:00",
-  "description": "Browser: hide the Customize Home Screen Ads Pro upsell toggle.",
-  "download_url": "https://github.com/XBadFellaX/BadFella-Patches/releases/download/v1.7.1-dev.3/patches-1.7.1-dev.3.mpp",
+  "created_at": "2026-12-02T01:57:08",
+  "description": "## 1.7.1 (2026-12-02)\n\n### 🐛 Bug Fixes\n\n* **linkedin:** open patch settings under root mount 403c0db\n* **tvbrowser:** allow patches on mobile phones as well as Android TV e0f6709\n* **tvbrowser:** hide Customize Home Screen Ads Pro upsell toggle d202d61",
+  "download_url": "https://github.com/XBadFellaX/BadFella-Patches/releases/download/v1.7.1/patches-1.7.1.mpp",
   "signature_download_url": "",
-  "version": "1.7.1-dev.3"
+  "version": "1.7.1"
 }

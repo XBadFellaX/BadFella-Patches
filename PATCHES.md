@@ -2,7 +2,7 @@
 
 [← Back to README](README.md)
 
-> **[v1.7.1-dev.1](https://github.com/XBadFellaX/BadFella-Patches/releases/tag/v1.7.1-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**64 patches** across **14 apps**
+> **[v1.7.1](https://github.com/XBadFellaX/BadFella-Patches/releases/tag/v1.7.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**64 patches** across **14 apps**
 
 ## BoldVoice (`com.wellocution.androidapp`)
 
@@ -19,7 +19,7 @@
 | **BoldVoice subscription features** | Enables client-side subscriber lessons and features in BoldVoice 5.1.3 and bypasses PairIP licensing. Server-controlled features are unchanged. |  |
 | **Disable upgrade nudges** | Disables the BoldVoice in-app force-update screen in 5.1.3 so the current installed version keeps working. |  |
 
-## Browser (Android TV) (`com.internet.tvbrowser`)
+## Browser (`com.internet.tvbrowser`)
 
 **Play Store:** [`com.internet.tvbrowser`](https://play.google.com/store/apps/details?id=com.internet.tvbrowser)
 
