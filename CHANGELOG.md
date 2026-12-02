@@ -1,3 +1,7 @@
+## 1.7.1-dev.3 (2026-12-01)
+
+- **Browser:** Hide the hardcoded `Ads [Pro]` upsell toggle in Customize Home Screen so tapping it no longer opens the Pro paywall.
+
 ## 1.7.1-dev.2 (2026-12-01)
 
 - **Browser:** Remove the TV-only form-factor restriction so the same `com.internet.tvbrowser` patches apply on mobile phones as well as Android TV.
