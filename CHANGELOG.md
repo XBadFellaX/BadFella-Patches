@@ -1,3 +1,7 @@
+## 1.7.1-dev.2 (2026-12-01)
+
+- **Browser:** Remove the TV-only form-factor restriction so the same `com.internet.tvbrowser` patches apply on mobile phones as well as Android TV.
+
 ## 1.7.1-dev.1 (2026-12-01)
 
 - **LinkedIn:** Fix a crash when opening BadFella Patches settings from a root-mounted install. The same settings open inside LinkedIn when Android cannot launch the separate settings screen.

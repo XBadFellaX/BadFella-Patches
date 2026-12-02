@@ -5,7 +5,6 @@ import app.badfella.patches.util.loadDexHandles
 import app.badfella.patches.util.resolveUniqueClass
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.Compatibility
-import app.morphe.patcher.patch.FormFactor
 import app.morphe.patcher.patch.ResourcePatchContext
 import app.morphe.patcher.patch.resourcePatch
 import com.android.tools.smali.dexlib2.Opcodes
@@ -23,9 +22,9 @@ import java.security.MessageDigest
 import org.w3c.dom.Element
 
 private val browser = Compatibility(
-    name = "Browser (Android TV)", packageName = "com.internet.tvbrowser",
-    description = "Android TV; reviewed on 2.18.3 build 523. Preserves ARMv7 and ARM64 native libraries.",
-    apkFileType = ApkFileType.APKM, formFactor = FormFactor.TV,
+    name = "Browser", packageName = "com.internet.tvbrowser",
+    description = "Android TV and mobile; reviewed on 2.18.3 build 523. Preserves ARMv7 and ARM64 native libraries.",
+    apkFileType = ApkFileType.APKM,
 )
 
 private fun id(method: Method) = "${method.definingClass}->${method.name}(${method.parameterTypes.joinToString("")})${method.returnType}"

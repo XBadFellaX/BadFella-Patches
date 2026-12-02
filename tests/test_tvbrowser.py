@@ -15,7 +15,7 @@ class TvBrowserTests(unittest.TestCase):
         self.assertEqual(len(patches), 3)
         for patch in patches:
             self.assertTrue(patch['default'])
-            self.assertEqual(patch['compatiblePackages'][0]['formFactor'], 'TV')
+            self.assertEqual(patch['compatiblePackages'][0]['formFactor'], 'MOBILE')
 
     def test_manifest_parser_keeps_sibling_values_separate(self):
         tree = '''  E: application (line=1)
