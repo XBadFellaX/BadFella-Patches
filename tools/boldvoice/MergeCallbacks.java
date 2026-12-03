@@ -12,7 +12,9 @@ class MergeCallbacks {
         var previous = DexFileFactory.loadDexFile(new File(args[0]), null);
         var restored = DexFileFactory.loadDexFile(new File(args[1]), null);
         var classes = new ArrayList<ClassDef>();
-        classes.addAll(previous.getClasses());
+        for (var cls : previous.getClasses())
+            if (!cls.getType().equals("Lmlc;")) classes.add(cls);
+        int baseCount = classes.size();
         for (var cls : restored.getClasses()) if (cls.getType().equals("Lmlc;")) {
             var method = new ArrayList<com.android.tools.smali.dexlib2.iface.Method>();
             for (var m : cls.getMethods()) if (m.getName().equals("onReceive")) method.add(m);
@@ -20,7 +22,7 @@ class MergeCallbacks {
             classes.add(new ImmutableClassDef(cls.getType(), cls.getAccessFlags(), cls.getSuperclass(),
                 cls.getInterfaces(), cls.getSourceFile(), cls.getAnnotations(), List.of(), method));
         }
-        if (classes.size() != previous.getClasses().size() + 1) throw new AssertionError("Receiver missing");
+        if (classes.size() != baseCount + 1) throw new AssertionError("Receiver missing");
         DexFileFactory.writeDexFile(args[2], new ImmutableDexFile(previous.getOpcodes(), classes));
     }
 }

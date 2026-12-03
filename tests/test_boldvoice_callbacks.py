@@ -34,13 +34,15 @@ class BoldVoiceCallbacksTest(unittest.TestCase):
                             var receiver = new mlc(); var intent = new Intent();
                             receiver.onReceive(null, intent);
                             intent.name = "valid.package"; receiver.onReceive(null, intent);
-                            var map = new ConcurrentHashMap<String, Store>();
-                            var callback = new qx9(); callback.a = map; mlc.a = callback;
+                            var map = new ConcurrentHashMap<String, yfc>();
+                            var registry = new c39(); registry.a = map;
+                            var callback = new qx9(); callback.a = registry; mlc.a = callback;
                             receiver.onReceive(null, intent);
-                            var store = new Store(); map.put(intent.name, store);
+                            var store = new Store(); var entry = new yfc(); entry.a = store;
+                            map.put(intent.name, entry);
                             receiver.onReceive(null, intent); assert store.calls == 1;
                             for (var name : new String[]{"../invalid", "invalid/.."}) {
-                                map.put(name, store); intent.name = name; receiver.onReceive(null, intent);
+                                map.put(name, entry); intent.name = name; receiver.onReceive(null, intent);
                             }
                             assert store.calls == 1 : "Invalid package refreshed a store";
                         }

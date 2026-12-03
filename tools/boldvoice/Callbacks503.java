@@ -21,11 +21,14 @@ class mlc extends BroadcastReceiver {
             Log.w("PhUpdateBroadcastRecv", "No callback registered; ignoring update.");
             return;
         }
-        jic store = (jic) ((ConcurrentHashMap<?, ?>) callback.a).get(name);
-        if (store != null) store.b();
+        c39 registry = (c39) callback.a;
+        yfc entry = (yfc) ((ConcurrentHashMap<?, ?>) registry.a).get(name);
+        if (entry != null) entry.a.b();
     }
 }
 
 // Compile-time descriptors only; the resource generator excludes these stubs.
 class qx9 { Object a; }
+class c39 { Object a; }
+class yfc { jic a; }
 class jic { public void b() {} }

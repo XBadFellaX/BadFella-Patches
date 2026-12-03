@@ -79,7 +79,7 @@ private fun methodId(m: MethodReference): String =
 @Suppress("unused")
 val boldVoiceSubscriptionPatch = resourcePatch(
     name = "BoldVoice subscription features",
-    description = "Enables client-side subscriber lessons and features in BoldVoice 5.1.3 and 5.4.0 and bypasses PairIP licensing. Server-controlled features are unchanged.",
+    description = "Enables local subscriber features, bypasses PairIP licensing, and disables automatic subscription paywalls in BoldVoice 5.1.3 and 5.4.0. Server-controlled features are unchanged.",
 ) {
     compatibleWith(Compatibility(
         name = "BoldVoice",
