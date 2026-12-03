@@ -1,3 +1,8 @@
+## 1.7.2-dev.2 (2026-12-02)
+
+- **BoldVoice:** Support version 5.4.0 (build 503, ARM64), restore startup callbacks and retain support for 5.1.3 (build 470). Server-controlled features retain their existing requirements.
+- **Quinn:** Retain support for 4.5.13 (build 901).
+
 ## 1.7.2-dev.1 (2026-12-02)
 
 - **Quinn:** Support Quinn 4.5.13 (build 901).

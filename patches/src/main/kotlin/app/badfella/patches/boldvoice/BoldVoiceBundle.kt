@@ -32,6 +32,20 @@ private val PROFILE_470 = BundleProfile(
     ),
 )
 
+// BoldVoice 5.4.0 (build 503)
+private val PROFILE_503 = BundleProfile(
+    label = "5.4.0",
+    gates = listOf(
+        Gate(
+            0x1c3cc9a, 72,
+            hexBytes("890201450302004cf0130003130000b10f0045030201c6fc130103130001b12800450502027c659401160105019302b1110144040503e5900369646e020405031301021300017600"),
+            hexBytes("9500" + "7600".repeat(35)),
+        ),
+        Gate(0x1cdba68, 16, hexBytes("89000144000000f9450000014cf07600"), hexBytes("9500" + "7600".repeat(7))),
+        Gate(0x1cec1e7, 16, hexBytes("89000144000000f94500000173e87600"), hexBytes("9500" + "7600".repeat(7))),
+    ),
+)
+
 // RootContainer force-update gate (5.1.3 build 470)
 private val FORCE_UPDATE_470 = BundleProfile(
     label = "5.1.3",
@@ -40,6 +54,19 @@ private val FORCE_UPDATE_470 = BundleProfile(
             0x147a32c, 96,
             hexBytes("5e080b416e080c00084508081fdc4ab309084508170c0b47b315083b1805176c18180045181820e7f519081803b32f083b1805206c18180044221803854520222144884418170edb3b1705176c17170045171720e7f56f082022181737061a08"),
             // Set the update flag to false and jump from 0x563 to its original store at 0x5bd.
+            hexBytes("9608af5a"),
+        ),
+    ),
+)
+
+// RootContainer force-update gate (5.4.0 build 503)
+private val FORCE_UPDATE_503 = BundleProfile(
+    label = "5.4.0",
+    gates = listOf(
+        Gate(
+            0x15cb404, 92,
+            hexBytes("5e080b446e080c0008450808223252b309084508180fcd49b315083b1905176c19190045191923207b19081903b32f083b1905206c191900442319047d452123246c8d44191811da3b1805176c18180045181823207b6f0821231918"),
+            // Set the update flag to false and jump from 0x582 to its original store at 0x5dc.
             hexBytes("9608af5a"),
         ),
     ),
@@ -104,16 +131,16 @@ private fun applyBundleProfile(stock: ByteArray, profiles: List<BundleProfile>):
 }
 
 /**
- * Patches the Hermes 99 subscription gates for BoldVoice 5.1.3 (470).
+ * Patches the Hermes 99 subscription gates for BoldVoice 5.1.3 (470) and 5.4.0 (503).
  */
 internal fun patchBoldVoiceBundle(stock: ByteArray): ByteArray =
-    applyBundleProfile(stock, listOf(PROFILE_470))
+    applyBundleProfile(stock, listOf(PROFILE_470, PROFILE_503))
 
 /**
- * Disables the RootContainer force-update screen in BoldVoice 5.1.3 (470).
+ * Disables the RootContainer force-update screen in BoldVoice 5.1.3 (470) and 5.4.0 (503).
  */
 internal fun patchBoldVoiceForceUpdate(stock: ByteArray): ByteArray =
-    applyBundleProfile(stock, listOf(FORCE_UPDATE_470))
+    applyBundleProfile(stock, listOf(FORCE_UPDATE_470, FORCE_UPDATE_503))
 
 private fun intAt(bytes: ByteArray, offset: Int): Int {
     check(offset >= 0 && offset + 4 <= bytes.size) { "Hermes read is out of bounds" }
