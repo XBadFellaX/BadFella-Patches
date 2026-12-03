@@ -36,6 +36,7 @@ val quinnPremiumPatch = resourcePatch(
                 isExperimental = true,
                 description = "Any version (experimental). Every patch verifies its own anchors.",
             ),
+            AppTarget(version = "4.5.13", versionCode = 901, description = "Version 4.5.13, build 901."),
             AppTarget(
                 version = "4.5.12",
                 versionCode = 799,

@@ -39,6 +39,12 @@ ROLES = [
 ]
 
 
+ROLES += [
+    ('ProfileStore.isSubscribed', 'get', 39, '309a6933825afb409c5db870f29a2aaa6eebf3c9113468ec29a43b5d8f9c0d9a', 19, '37010202d977', '78005c000000'),
+    ('PlayerStore.isBlockedByRecording', 'isBlockedByRecording', 84, '94ce749039f6b3500f70c5a0997f5de83f8880ad0960f923dd7577a41f02671a', 0, '6c000037', '79005c00'),
+    ('PlayerStore.updateRecordActive', 'updateRecordActive', 489, 'c4c4360b0415e500112c120afc3e4b1391cc39de966fd7b9e45bf2bd69b3e177', 0, '6c010029', '76005c00'),
+]
+
 def read_base_apk(path: Path) -> zipfile.ZipFile:
     archive = zipfile.ZipFile(path)
     if "assets/index.android.bundle" in archive.namelist():
@@ -84,7 +90,7 @@ def patch_expected_bundle(stock: bytes) -> bytes:
                 out[offset + rel_off:offset + rel_off + len(after)] = after
                 matched.add(role)
 
-    assert len(matched) == len(ROLES), f"Missing roles: {set(r[0] for r in ROLES) - matched}"
+    assert matched == {r[0] for r in ROLES}, f"Missing roles: {set(r[0] for r in ROLES) - matched}"
     out[footer:] = hashlib.sha1(out[:footer]).digest()
     return bytes(out)
 

@@ -3492,6 +3492,18 @@
               "description": "Any version (experimental). Every patch verifies its own anchors."
             },
             {
+              "version": "4.5.13",
+              "versionCodes": {
+                "ARM64_V8A": 901,
+                "ARMEABI_V7A": 901,
+                "X86_64": 901,
+                "X86": 901
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "Version 4.5.13, build 901."
+            },
+            {
               "version": "4.5.12",
               "versionCodes": {
                 "ARM64_V8A": 799,
