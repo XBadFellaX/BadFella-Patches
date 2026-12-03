@@ -166,9 +166,9 @@
 
 **Supported versions:**
 
-| 8.3.0.2 | 8.3.1.1 |
-| :---: | :---: |
-| Version 8.3.0.2, build 8302. | Version 8.3.1.1, build 8311. |
+| 8.3.0.2 | 8.3.1.1 | 8.3.2.0 |
+| :---: | :---: | :---: |
+| Version 8.3.0.2, build 8302. | Version 8.3.1.1, build 8311. | Version 8.3.2.0, build 8320. |
 
 | Patch | Description | Options |
 |---|---|---|

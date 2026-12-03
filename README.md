@@ -44,7 +44,7 @@ Manual import: download the `.mpp` from [Releases](https://github.com/XBadFellaX
 | 7 | [**Quinn**](PATCHES.md#quinn-comquinnandroid) | 1 | `4.5.12` | [`com.quinn.android`](https://play.google.com/store/apps/details?id=com.quinn.android) |
 | 8 | [**Remote for Android TV**](PATCHES.md#remote-for-android-tv-techsimhaandroidtvremote) | 3 | `6.1.0` | [`tech.simha.androidtvremote`](https://play.google.com/store/apps/details?id=tech.simha.androidtvremote) |
 | 9 | [**Science News Daily**](PATCHES.md#science-news-daily-comappsfornexusdailysciencenews) | 1 | `23.8` | [`com.appsfornexus.dailysciencenews`](https://play.google.com/store/apps/details?id=com.appsfornexus.dailysciencenews) |
-| 10 | [**TickTick**](PATCHES.md#ticktick-comtickticktask) | 4 | `8.3.0.2`, `8.3.1.1` | [`com.ticktick.task`](https://play.google.com/store/apps/details?id=com.ticktick.task) |
+| 10 | [**TickTick**](PATCHES.md#ticktick-comtickticktask) | 4 | `8.3.0.2`, `8.3.1.1`, `8.3.2.0` | [`com.ticktick.task`](https://play.google.com/store/apps/details?id=com.ticktick.task) |
 | 11 | [**Torrent Search Revolution V2**](PATCHES.md#torrent-search-revolution-v2-torrentsearchrevolutionv2) | 1 | `Any` | [`torrent.search.revolutionv2`](https://play.google.com/store/apps/details?id=torrent.search.revolutionv2) |
 | 12 | [**Ultimea**](PATCHES.md#ultimea-comdynanicultimea) | 6 | `1.4.4`, `1.4.5` | [`com.dynanic.ultimea`](https://play.google.com/store/apps/details?id=com.dynanic.ultimea) |
 | 13 | [**Wanderlog**](PATCHES.md#wanderlog-comwanderlogandroid) | 1 | `2.227–2.230` | [`com.wanderlog.android`](https://play.google.com/store/apps/details?id=com.wanderlog.android) |

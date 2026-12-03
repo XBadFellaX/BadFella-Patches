@@ -25,7 +25,7 @@ import com.android.tools.smali.dexlib2.immutable.reference.ImmutableTypeReferenc
 private val youcaster = Compatibility(
     name = "YouCaster",
     packageName = "com.plusw.youcaster",
-    description = "Reviewed on 1.10.1 build 11001. Preserves native libraries.",
+    description = "Reviewed on 1.10.1 build 11001 and 1.11.0 build 11100. Preserves native libraries.",
     apkFileType = ApkFileType.XAPK,
 )
 

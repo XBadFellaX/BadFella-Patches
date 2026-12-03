@@ -1,3 +1,8 @@
+## 1.7.2-dev.4 (2026-12-03)
+
+- **TickTick:** Support 8.3.2.0 (build 8320) with all four patches. Retain 8.3.0.2 and 8.3.1.1 support.
+- **YouCaster:** Verify Pro patch compatibility with 1.11.0 (build 11100, ARM64), preserving native libraries and unrelated code.
+
 ## 1.7.2-dev.3 (2026-12-03)
 
 - **BoldVoice:** Disable automatic subscription paywall redirects and the onboarding paywall, and bypass the separate sound-practice check in 5.1.3 (build 470) and 5.4.0 (build 503). Fix a 5.4.0 startup crash when Google configuration updates arrive. Server-controlled features retain their existing requirements.
