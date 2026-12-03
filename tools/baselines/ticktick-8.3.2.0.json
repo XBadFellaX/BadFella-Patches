@@ -1,12 +1,12 @@
 {
   "artifact": {
-    "base_sha256": "cb5665cd77dc92e1abfae27724dfc0437affd0c81b0559bb21fe136d7afc5103",
+    "base_sha256": "892652a6e6f58aa695f6d2027184ca2be49508f92a8b41134d7d01fee9f7c332",
     "certificate_sha1": [
       "6711DE2604B48FC736CBB9E29B8EB834651605B3"
     ],
-    "name": "TickTick-8.3.2.0.xapk",
+    "name": "TickTick-8.3.2.0-Play.apks",
     "package": "com.ticktick.task",
-    "sha256": "07f6a3e44d9ab9b66fbc8dac55c4ce6a0f44c16750119b8ea540bb2635b2d49d",
+    "sha256": "91c67817a09ca4d6ec9567e0eb03b57d0e51573a617c6bcf739beb23d0a106a8",
     "signer_scope": "code-bearing base APK only",
     "version": "8.3.2.0",
     "version_code": "8320"
@@ -248,12 +248,13 @@
     "schema": 1,
     "source_hashes": {
       "extensions/extension/src/main/java/app/badfella/extension/ticktick/PushSignatureSpoof.java": "e5e8597cc37273eaa3f7d1ce17a06082a2864311e306248614e8b9aa37c4d72a",
-      "patches/src/main/kotlin/app/badfella/patches/ticktick/misc/DisableAnalyticsPatch.kt": "586fd932ca13f9b9f1dab84f1d2c752f261a08fb1cba4905ce0197bf35b3c8d1",
-      "patches/src/main/kotlin/app/badfella/patches/ticktick/misc/RestorePushPatch.kt": "b680c2240002f56d6a8eec78e7350ccaa2526565bea6179c5f311202bf08f35e",
-      "patches/src/main/kotlin/app/badfella/patches/ticktick/misc/RestoreRemindersPatch.kt": "70d0172acebf2c163dfa489406ba6478db201a898f81c5530076a58f6b6417cd",
+      "patches/src/main/kotlin/app/badfella/patches/ticktick/misc/DisableAnalyticsPatch.kt": "424c22ad4804cab55b01b481ff41f05da72cb84c25380a08e165f23f2034e00a",
+      "patches/src/main/kotlin/app/badfella/patches/ticktick/misc/RestorePushPatch.kt": "530d6a93ebcb8d8414d5ddb3c0730da40249baea6e0b5d5748d03ca237fd805e",
+      "patches/src/main/kotlin/app/badfella/patches/ticktick/misc/RestoreRemindersPatch.kt": "7f29788a885ecdeee8247f5138a4ebe851fd9920d203ef542f604503d668ed63",
       "patches/src/main/kotlin/app/badfella/patches/ticktick/premium/Fingerprints.kt": "d06240b28bb2926f24d6b7f42b45591b6866159a864c03be68d280f018738eee",
-      "patches/src/main/kotlin/app/badfella/patches/ticktick/premium/TickTickPremiumPatch.kt": "7c27d02f63b403545756899a5557bc1c349390f7445b62b4add5436373afd352",
+      "patches/src/main/kotlin/app/badfella/patches/ticktick/premium/TickTickPremiumPatch.kt": "33a4ebc901b73df719a18643bc7be26be6c0929998ebb93a63054b72d967b41e",
       "patches/src/main/kotlin/app/badfella/patches/ticktick/shared/Constants.kt": "7f991af2e97ba7d6106e099700406483c1ffa8f864807bc66dde3c868f252d2c",
+      "patches/src/main/kotlin/app/badfella/patches/ticktick/shared/NativeLibrariesPatch.kt": "cfdb0bc598b89d72bf88d0803f9ecaaf4a4d8941b2cb1170b9a90097dbb93678",
       "patches/src/main/kotlin/util/PatchListGenerator.kt": "dd3cea217ce5efc7b3843de64a97f598afc376e4c16c627fe23f6511028af9b7",
       "tools/DexInventory.java": "9b524eb23f20306be6a8aa28a09ffa1197465f4e9224347b935e7029131e974c",
       "tools/update_check.py": "39d11eadcd5599386ec183e85d4d01858ce209a218dc9fab017d9c979effd0eb",

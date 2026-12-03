@@ -62,6 +62,8 @@ privacy_gate_checked = False
 legacy_analytics_checked = False
 firebase_certificate_checked = False
 with zipfile.ZipFile(APK) as archive:
+    assert any(name.startswith('lib/') and name.endswith('/libmmkv.so') for name in archive.namelist()), \
+        'TickTick cannot start without libmmkv.so; use the complete stock split bundle'
     for name in archive.namelist():
         if not name.endswith('.dex'):
             continue

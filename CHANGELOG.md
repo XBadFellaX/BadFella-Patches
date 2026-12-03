@@ -1,3 +1,7 @@
+## 1.7.2-dev.5 (2026-12-03)
+
+- **TickTick:** Reject incomplete inputs missing the native MMKV storage library, with instructions to select the complete stock split bundle or full APK. An extracted base APK cannot produce a working installation.
+
 ## 1.7.2-dev.4 (2026-12-03)
 
 - **TickTick:** Support 8.3.2.0 (build 8320) with all four patches. Retain 8.3.0.2 and 8.3.1.1 support.

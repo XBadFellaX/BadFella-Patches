@@ -24,6 +24,8 @@
 4. Select an unmodified APK/APKM/XAPK for a supported app below, choose your patches, then patch and install.
 5. For updates, refresh this source and patch again using the **same Manager signing key** to preserve app data.
 
+TickTick needs its native storage libraries. Select the complete stock APKM/XAPK/APKS, including the native-library split, or a full APK. An extracted `base.apk` alone cannot run.
+
 Manual import: download the `.mpp` from [Releases](https://github.com/XBadFellaX/BadFella-Patches/releases/latest) and add it in Manager's **Sources** screen.
 
 **Before replacing an existing installation:** verify your task backup or sync. Apps signed with different keys cannot update each other; uninstalling removes local data.
