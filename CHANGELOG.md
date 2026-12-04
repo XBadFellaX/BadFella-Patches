@@ -1,3 +1,8 @@
+## 1.7.2-dev.6 (2026-12-04)
+
+- **BoldVoice:** Include 5.4.0 (build 503, ARM64) support, startup callback restoration, and automatic paywall bypasses alongside 5.1.3 (build 470).
+- **TickTick:** Include 8.3.2.0 (build 8320) support and incomplete-input rejection.
+
 ## 1.7.2-dev.5 (2026-12-03)
 
 - **TickTick:** Reject incomplete inputs missing the native MMKV storage library, with instructions to select the complete stock split bundle or full APK. An extracted base APK cannot produce a working installation.
