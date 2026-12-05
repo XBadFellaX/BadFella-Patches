@@ -1,3 +1,12 @@
+## 1.7.2 (2026-12-05)
+
+### 🐛 Bug Fixes
+
+* **boldvoice:** bypass automatic paywalls and correct update receiver 08dfb8c
+* **boldvoice:** support version 5.4.0 with restored startup callbacks 6268e5f
+* **ticktick:** reject inputs missing native storage libraries 7a49b74
+* **ticktick:** support 8.3.2.0 a2e7d27
+
 ## 1.7.2-dev.6 (2026-12-04)
 
 - **BoldVoice:** Include 5.4.0 (build 503, ARM64) support, startup callback restoration, and automatic paywall bypasses alongside 5.1.3 (build 470).
