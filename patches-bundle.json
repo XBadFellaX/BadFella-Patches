@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-05T00:51:55",
-  "description": "## 1.7.2 (2026-12-05)\n\n### 🐛 Bug Fixes\n\n* **boldvoice:** bypass automatic paywalls and correct update receiver 08dfb8c\n* **boldvoice:** support version 5.4.0 with restored startup callbacks 6268e5f\n* **ticktick:** reject inputs missing native storage libraries 7a49b74\n* **ticktick:** support 8.3.2.0 a2e7d27",
-  "download_url": "https://github.com/XBadFellaX/BadFella-Patches/releases/download/v1.7.2/patches-1.7.2.mpp",
+  "created_at": "2026-12-05T22:11:00",
+  "description": "## 1.7.3-dev.1 (2026-12-05)\n\n- **LinkedIn:** Support versions 4.1.1280 (build 218800) and 4.1.1281 beta (build 218900), and keep Anonymous profile viewing working when R8 inlines `ProfileTrackingFeatureImpl.sendCustomProfileViewEvent`.",
+  "download_url": "https://github.com/XBadFellaX/BadFella-Patches/releases/download/v1.7.3-dev.1/patches-1.7.3-dev.1.mpp",
   "signature_download_url": "",
-  "version": "1.7.2"
+  "version": "1.7.3-dev.1"
 }

@@ -1,3 +1,7 @@
+## 1.7.3-dev.1 (2026-12-05)
+
+- **LinkedIn:** Support versions 4.1.1280 (build 218800) and 4.1.1281 beta (build 218900), and keep Anonymous profile viewing working when R8 inlines `ProfileTrackingFeatureImpl.sendCustomProfileViewEvent`.
+
 ## 1.7.2 (2026-12-05)
 
 ### 🐛 Bug Fixes
