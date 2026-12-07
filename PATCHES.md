@@ -2,7 +2,7 @@
 
 [← Back to README](README.md)
 
-> **[v1.7.2](https://github.com/XBadFellaX/BadFella-Patches/releases/tag/v1.7.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**59 patches** across **9 apps**
+> **[v1.7.3](https://github.com/XBadFellaX/BadFella-Patches/releases/tag/v1.7.3)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**59 patches** across **9 apps**
 
 ## BoldVoice (`com.wellocution.androidapp`)
 
@@ -48,9 +48,9 @@
 
 **Supported versions:**
 
-| 4.1.1267 | 4.1.1271 | 4.1.1272 | 4.1.1275 | 4.1.1276 | 4.1.1278 |
-| :---: | :---: | :---: | :---: | :---: | :---: |
-|  | Version 4.1.1271, build 217900. | Version 4.1.1272, build 218000. | Version 4.1.1275 beta, build 218300. | Version 4.1.1276 beta, build 218400. | Version 4.1.1278, build 218600. |
+| 4.1.1267 | 4.1.1271 | 4.1.1272 | 4.1.1275 | 4.1.1276 | 4.1.1278 | 4.1.1280 | 4.1.1281 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+|  | Version 4.1.1271, build 217900. | Version 4.1.1272, build 218000. | Version 4.1.1275 beta, build 218300. | Version 4.1.1276 beta, build 218400. | Version 4.1.1278, build 218600. | Version 4.1.1280, build 218800. | Version 4.1.1281 beta, build 218900. |
 
 | Patch | Description | Options |
 |---|---|---|
