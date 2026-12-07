@@ -1,3 +1,7 @@
+## 1.8.0-dev.20 (2026-12-07)
+
+- **Brams Keyboard:** Add local Brams Pass (Pro) and max Brams Points unlock, PairIP license neutralization, and GmsCore support for Google Sign-In and Firebase Auth (requires microG RE installed).
+
 ## 1.7.3 (2026-12-07)
 
 ### 🐛 Bug Fixes
