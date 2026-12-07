@@ -13,6 +13,7 @@ import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
@@ -95,12 +96,13 @@ val bramsGmsCoreSupportPatch = bytecodePatch(
             ?: throw PatchException("GooglePlayServicesUtilLight not found")
         mutableClassDefBy(utilClass).methods.forEach { method ->
             val params = method.parameterTypes.map { it.toString() }
+            val versionReg = if (AccessFlags.STATIC.isSet(method.accessFlags)) "p1" else "p2"
             if (params == listOf("Landroid/content/Context;", "I") && method.returnType == "I") {
                 method.addInstructions(
                     0,
                     """
                         const v0, $GMS_CORE_MAX_APK_VERSION
-                        if-ge p1, v0, :too_old
+                        if-ge $versionReg, v0, :too_old
                         const/4 v0, 0x0
                         return v0
                         :too_old
