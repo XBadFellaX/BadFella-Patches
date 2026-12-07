@@ -7,8 +7,8 @@ import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
@@ -132,7 +132,7 @@ private fun BytecodePatchContext.unlockPointsBalance() {
             method.parameterTypes.map { it.toString() } == listOf("I", "I") &&
                 method.returnType == "I" &&
                 method.implementation?.instructions?.any { insn ->
-                    (insn as? NarrowLiteralInstruction)?.narrowLiteral == Int.MAX_VALUE
+                    (insn as? WideLiteralInstruction)?.wideLiteral == Int.MAX_VALUE.toLong()
                 } == true
         }
     } ?: throw PatchException("Local points balance class not found")
@@ -141,7 +141,7 @@ private fun BytecodePatchContext.unlockPointsBalance() {
         method.parameterTypes.map { it.toString() } == listOf("I", "I") &&
             method.returnType == "I" &&
             method.implementation?.instructions?.any { insn ->
-                (insn as? NarrowLiteralInstruction)?.narrowLiteral == Int.MAX_VALUE
+                (insn as? WideLiteralInstruction)?.wideLiteral == Int.MAX_VALUE.toLong()
             } == true
     }
     localPointsMethod.addInstructions(
