@@ -162,7 +162,10 @@ private fun BytecodePatchContext.unlockPointsBalance() {
             method.implementation?.instructions?.any { insn ->
                 ((insn as? ReferenceInstruction)?.reference as? StringReference)?.string == "server_gift"
             } == true
-        }
+        } && cls.methods.count { method ->
+            method.parameterTypes.map { it.toString() } == listOf("Landroid/content/Context;", "I") &&
+                method.returnType == "J"
+        } == 2
     } ?: throw PatchException("Wallet state class not found")
 
     val balanceMethods = mutableClassDefBy(walletClass).methods.filter { method ->
