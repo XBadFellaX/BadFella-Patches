@@ -7,15 +7,10 @@ import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import com.android.tools.smali.dexlib2.Opcode
-import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
-import com.android.tools.smali.dexlib2.immutable.ImmutableClassDef
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethod
-import com.android.tools.smali.dexlib2.immutable.ImmutableMethodImplementation
-import com.android.tools.smali.dexlib2.immutable.instruction.ImmutableInstruction10x
 
 internal val COMPATIBILITY_BRAMS = Compatibility(
     name = "Brams Keyboard",
@@ -44,11 +39,7 @@ val bramsPremiumPatch = bytecodePatch(
     execute {
         val licenseClient = classDefByOrNull(PAIRIP_LICENSE_CLIENT)
             ?: throw PatchException("PairIP LicenseClient not found")
-        mutableClassDefBy(licenseClient).let { mutable ->
-            val neutralized = neutralizePairIp(mutable)
-            mutable.methods.clear()
-            mutable.methods.addAll(neutralized.methods)
-        }
+        neutralizePairIp(mutableClassDefBy(licenseClient))
 
         unlockBramsPass()
         unlockServerPassStatus()
@@ -56,47 +47,22 @@ val bramsPremiumPatch = bytecodePatch(
     }
 }
 
-private fun neutralizePairIp(classDef: ClassDef): ImmutableClassDef {
+private fun neutralizePairIp(classDef: app.morphe.patcher.util.proxy.mutableTypes.MutableClass) {
     val matched = mutableSetOf<String>()
-    val methods = classDef.methods.map { method ->
+    classDef.methods.forEach { method ->
         val target = pairIpTargets.firstOrNull { (name, params) ->
-            name == method.name && method.parameterTypes.toList() == params
-        } ?: return@map method
+            name == method.name && method.parameterTypes.map { it.toString() } == params
+        } ?: return@forEach
         check(method.returnType == "V") {
             "PairIP license target signature changed: ${target.first} must return void"
         }
-        val implementation = method.implementation
-            ?: throw PatchException("PairIP license target has no body: ${target.first}")
+        check(method.implementation != null) { "PairIP license target has no body: ${target.first}" }
         check(matched.add(target.first)) { "PairIP license target is ambiguous: ${target.first}" }
-        ImmutableMethod(
-            method.definingClass,
-            method.name,
-            method.parameters,
-            method.returnType,
-            method.accessFlags,
-            method.annotations,
-            method.hiddenApiRestrictions,
-            ImmutableMethodImplementation(
-                implementation.registerCount,
-                listOf(ImmutableInstruction10x(Opcode.RETURN_VOID)),
-                emptyList(),
-                emptyList(),
-            ),
-        )
+        method.addInstructions(0, "return-void")
     }
     check(matched.size == pairIpTargets.size) {
         "Expected ${pairIpTargets.size} PairIP edits, found ${matched.size}"
     }
-    return ImmutableClassDef(
-        classDef.type,
-        classDef.accessFlags,
-        classDef.superclass,
-        classDef.interfaces,
-        classDef.sourceFile,
-        classDef.annotations,
-        classDef.fields,
-        methods,
-    )
 }
 
 private fun BytecodePatchContext.unlockBramsPass() {
