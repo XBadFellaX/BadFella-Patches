@@ -11,6 +11,7 @@ import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstructio
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 
 internal val COMPATIBILITY_BRAMS = Compatibility(
@@ -128,24 +129,25 @@ private fun BytecodePatchContext.unlockServerPassStatus() {
 }
 
 private fun BytecodePatchContext.unlockPointsBalance() {
-    val settingsClass = classDefByStrings("theme_trial").singleOrNull { cls ->
-        cls.methods.any { method ->
-            method.parameterTypes.map { it.toString() } == listOf(cls.type, "I", "I") &&
-                method.returnType == "I" &&
-                method.implementation?.instructions?.any { insn ->
-                    (insn as? WideLiteralInstruction)?.wideLiteral == Int.MAX_VALUE.toLong() ||
-                        (insn as? NarrowLiteralInstruction)?.narrowLiteral == Int.MAX_VALUE
-                } == true
-        }
-    } ?: throw PatchException("Local points balance class not found")
-
-    val localPointsMethod = mutableClassDefBy(settingsClass).methods.single { method ->
-        method.parameterTypes.map { it.toString() } == listOf(settingsClass.type, "I", "I") &&
+    fun isLocalPointsMethod(clsType: String, method: com.android.tools.smali.dexlib2.iface.Method): Boolean =
+        method.parameterTypes.map { it.toString() } == listOf(clsType, "I", "I") &&
             method.returnType == "I" &&
             method.implementation?.instructions?.any { insn ->
                 (insn as? WideLiteralInstruction)?.wideLiteral == Int.MAX_VALUE.toLong() ||
                     (insn as? NarrowLiteralInstruction)?.narrowLiteral == Int.MAX_VALUE
+            } == true &&
+            method.implementation?.instructions?.any { insn ->
+                val ref = (insn as? ReferenceInstruction)?.reference as? MethodReference
+                ref != null && ref.definingClass == clsType && ref.returnType == "J" &&
+                    ref.parameterTypes.map { it.toString() } == listOf("I", "I", "I")
             } == true
+
+    val settingsClass = classDefByStrings("theme_trial").singleOrNull { cls ->
+        cls.methods.any { method -> isLocalPointsMethod(cls.type, method) }
+    } ?: throw PatchException("Local points balance class not found")
+
+    val localPointsMethod = mutableClassDefBy(settingsClass).methods.single { method ->
+        isLocalPointsMethod(settingsClass.type, method)
     }
     localPointsMethod.addInstructions(
         0,
