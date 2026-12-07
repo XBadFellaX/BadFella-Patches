@@ -7,6 +7,7 @@ import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
@@ -129,19 +130,21 @@ private fun BytecodePatchContext.unlockServerPassStatus() {
 private fun BytecodePatchContext.unlockPointsBalance() {
     val settingsClass = classDefByStrings("theme_trial").singleOrNull { cls ->
         cls.methods.any { method ->
-            method.parameterTypes.map { it.toString() } == listOf("I", "I") &&
+            method.parameterTypes.map { it.toString() } == listOf(cls.type, "I", "I") &&
                 method.returnType == "I" &&
                 method.implementation?.instructions?.any { insn ->
-                    (insn as? WideLiteralInstruction)?.wideLiteral == Int.MAX_VALUE.toLong()
+                    (insn as? WideLiteralInstruction)?.wideLiteral == Int.MAX_VALUE.toLong() ||
+                        (insn as? NarrowLiteralInstruction)?.narrowLiteral == Int.MAX_VALUE
                 } == true
         }
     } ?: throw PatchException("Local points balance class not found")
 
     val localPointsMethod = mutableClassDefBy(settingsClass).methods.single { method ->
-        method.parameterTypes.map { it.toString() } == listOf("I", "I") &&
+        method.parameterTypes.map { it.toString() } == listOf(settingsClass.type, "I", "I") &&
             method.returnType == "I" &&
             method.implementation?.instructions?.any { insn ->
-                (insn as? WideLiteralInstruction)?.wideLiteral == Int.MAX_VALUE.toLong()
+                (insn as? WideLiteralInstruction)?.wideLiteral == Int.MAX_VALUE.toLong() ||
+                    (insn as? NarrowLiteralInstruction)?.narrowLiteral == Int.MAX_VALUE
             } == true
     }
     localPointsMethod.addInstructions(
