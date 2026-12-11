@@ -2,22 +2,7 @@
 
 [← Back to README](README.md)
 
-> **[v1.8.1-dev.2](https://github.com/XBadFellaX/BadFella-Patches/releases/tag/v1.8.1-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**61 patches** across **10 apps**
-
-## BoldVoice (`com.wellocution.androidapp`)
-
-**Play Store:** [`com.wellocution.androidapp`](https://play.google.com/store/apps/details?id=com.wellocution.androidapp)
-
-**Supported versions:**
-
-| 5.1.3 | 5.4.0 |
-| :---: | :---: |
-| Version 5.1.3, build 470 (ARM64 split). | Version 5.4.0, build 503 (ARM64 split). |
-
-| Patch | Description | Options |
-|---|---|---|
-| **BoldVoice subscription features** | Enables local subscriber features, bypasses PairIP licensing, and disables automatic subscription paywalls in BoldVoice 5.1.3 and 5.4.0. Server-controlled features are unchanged. |  |
-| **Disable upgrade nudges** | Disables the BoldVoice in-app force-update screen in 5.1.3 and 5.4.0 so the current installed version keeps working. |  |
+> **[v2.0.0-dev.1](https://github.com/XBadFellaX/BadFella-Patches/releases/tag/v2.0.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**59 patches** across **9 apps**
 
 ## Brams Keyboard (`com.adrienmaciel.bramskeyboard`)
 
