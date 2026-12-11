@@ -33,7 +33,7 @@ Manual import: download the `.mpp` from [Releases](https://github.com/XBadFellaX
 ## Patches
 
 <!-- PATCHES_START -->
-> **[v1.8.0](https://github.com/XBadFellaX/BadFella-Patches/releases/tag/v1.8.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**61 patches** across **10 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+> **[v1.8.1-dev.1](https://github.com/XBadFellaX/BadFella-Patches/releases/tag/v1.8.1-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**61 patches** across **10 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
@@ -41,7 +41,7 @@ Manual import: download the `.mpp` from [Releases](https://github.com/XBadFellaX
 | 2 | [**Brams Keyboard**](PATCHES.md#brams-keyboard-comadrienmacielbramskeyboard) | 2 | `Any` | [`com.adrienmaciel.bramskeyboard`](https://play.google.com/store/apps/details?id=com.adrienmaciel.bramskeyboard) |
 | 3 | [**Browser**](PATCHES.md#browser-cominternettvbrowser) | 3 | `Any` | [`com.internet.tvbrowser`](https://play.google.com/store/apps/details?id=com.internet.tvbrowser) |
 | 4 | [**Emby**](PATCHES.md#emby-commbandroid) | 2 | `Any` | [`com.mb.android`](https://play.google.com/store/apps/details?id=com.mb.android) |
-| 5 | [**LinkedIn**](PATCHES.md#linkedin-comlinkedinandroid) | 37 | `4.1.1267–4.1.1281` | [`com.linkedin.android`](https://play.google.com/store/apps/details?id=com.linkedin.android) |
+| 5 | [**LinkedIn**](PATCHES.md#linkedin-comlinkedinandroid) | 37 | `4.1.1267–4.1.1284` | [`com.linkedin.android`](https://play.google.com/store/apps/details?id=com.linkedin.android) |
 | 6 | [**Remote for Android TV**](PATCHES.md#remote-for-android-tv-techsimhaandroidtvremote) | 3 | `6.1.0` | [`tech.simha.androidtvremote`](https://play.google.com/store/apps/details?id=tech.simha.androidtvremote) |
 | 7 | [**TickTick**](PATCHES.md#ticktick-comtickticktask) | 4 | `8.3.0.2–8.3.2.0` | [`com.ticktick.task`](https://play.google.com/store/apps/details?id=com.ticktick.task) |
 | 8 | [**Torrent Search Revolution V2**](PATCHES.md#torrent-search-revolution-v2-torrentsearchrevolutionv2) | 1 | `Any` | [`torrent.search.revolutionv2`](https://play.google.com/store/apps/details?id=torrent.search.revolutionv2) |

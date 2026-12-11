@@ -2,7 +2,7 @@
 
 [← Back to README](README.md)
 
-> **[v1.8.0](https://github.com/XBadFellaX/BadFella-Patches/releases/tag/v1.8.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**61 patches** across **10 apps**
+> **[v1.8.1-dev.1](https://github.com/XBadFellaX/BadFella-Patches/releases/tag/v1.8.1-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**61 patches** across **10 apps**
 
 ## BoldVoice (`com.wellocution.androidapp`)
 
@@ -59,15 +59,15 @@
 
 **Supported versions:**
 
-| 4.1.1267 | 4.1.1271 | 4.1.1272 | 4.1.1275 | 4.1.1276 | 4.1.1278 | 4.1.1280 | 4.1.1281 |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-|  | Version 4.1.1271, build 217900. | Version 4.1.1272, build 218000. | Version 4.1.1275 beta, build 218300. | Version 4.1.1276 beta, build 218400. | Version 4.1.1278, build 218600. | Version 4.1.1280, build 218800. | Version 4.1.1281 beta, build 218900. |
+| 4.1.1267 | 4.1.1271 | 4.1.1272 | 4.1.1275 | 4.1.1276 | 4.1.1278 | 4.1.1280 | 4.1.1281 | 4.1.1282.1 | 4.1.1284 |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+|  | Version 4.1.1271, build 217900. | Version 4.1.1272, build 218000. | Version 4.1.1275 beta, build 218300. | Version 4.1.1276 beta, build 218400. | Version 4.1.1278, build 218600. | Version 4.1.1280, build 218800. | Version 4.1.1281 beta, build 218900. | Version 4.1.1282.1, build 219001. | Version 4.1.1284 beta, build 219200. |
 
 | Patch | Description | Options |
 |---|---|---|
 | **Always show navigation bar** | Adds an option in BadFella Patches to keep the navigation bar on screen while you scroll. |  |
 | **Anonymous profile viewing** | Adds an option (on by default, experimental) to visit profiles without being listed in "Who viewed your profile": the analytics events of profile pages are not sent. |  |
-| **Block tracking** | Adds an option (on by default) to stop sending most LinkedIn analytics events. |  |
+| **Block tracking** | Stops most LinkedIn analytics events, video analytics, ad conversion and measurement tracking, performance counters and the advertising ID from being sent. |  |
 | **Copy post text** | Long pressing a post's text copies all of it, including the part behind "...more". |  |
 | **Copy text** | Long press a post, comment or any other text to select and copy it in place, like on Reddit. |  |
 | **Customize navigation bar** | Hides selected bottom navigation tabs (My Network, Post, Notifications, Jobs, Video, News). Restart LinkedIn after changing. | • Hide My Network<br>• Hide Post<br>• Hide Notifications<br>• Hide Jobs<br>• Hide Video<br>• Hide News |

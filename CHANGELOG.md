@@ -1,3 +1,9 @@
+## 1.8.1-dev.1 (2026-12-11)
+
+- **LinkedIn:** Support 4.1.1282.1 (build 219001) and 4.1.1284 beta (build 219200), including updated screenshot callbacks, post expansion and removal of the obsolete legacy feed path.
+- **LinkedIn:** Block additional analytics, video telemetry, advertising ID and ad measurement paths with the existing Block tracking setting.
+- **LinkedIn:** Expand short links independently of the direct-link setting, and allow builds without legacy spacer views.
+
 ## 1.8.0 (2026-12-07)
 
 ### 🐛 Bug Fixes
