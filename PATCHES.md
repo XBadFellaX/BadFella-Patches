@@ -2,7 +2,7 @@
 
 [← Back to README](README.md)
 
-> **[v2.0.0-dev.1](https://github.com/XBadFellaX/BadFella-Patches/releases/tag/v2.0.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**59 patches** across **9 apps**
+> **[v2.0.0-dev.2](https://github.com/XBadFellaX/BadFella-Patches/releases/tag/v2.0.0-dev.2)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**63 patches** across **10 apps**
 
 ## Brams Keyboard (`com.adrienmaciel.bramskeyboard`)
 
@@ -162,3 +162,19 @@
 | Patch | Description | Options |
 |---|---|---|
 | **Wanderlog Pro features** | Enables local Pro checks, removes paywalls, follows device dark mode, and disables Expo OTA updates. Server AI, downloads, and flight tracking remain unavailable. |  |
+
+## Wispr Flow (`com.wispr.flowapp`)
+
+**Play Store:** [`com.wispr.flowapp`](https://play.google.com/store/apps/details?id=com.wispr.flowapp)
+
+**Supported versions:**
+
+| 2.9.0 |
+| :---: |
+
+| Patch | Description | Options |
+|---|---|---|
+| **Dark mode** | Enables dark theme and replaces hard-coded light surfaces and text colors with a dark palette. |  |
+| **Play Store install source** | Reports the app as installed from the Play Store, so the bundled Play licensing check accepts a re-signed build. |  |
+| **Unlimited words** | Removes the free-plan weekly word limit, so dictation keeps working past the quota. |  |
+| **Unlock Pro status** | Makes Wispr Flow report an active Pro subscription. |  |

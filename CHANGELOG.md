@@ -1,3 +1,7 @@
+## 2.0.0-dev.2 (2026-12-11)
+
+- **Wispr Flow:** Add Wispr Flow 2.9.0 support (Play Store install source, Unlimited words, Unlock Pro status, and Dark mode; based on V4inwald/wispr-flow-patches).
+
 ## 2.0.0-dev.1 (2026-12-11)
 
 - **BoldVoice:** Remove BoldVoice patches because lesson videos are now gated server-side.
