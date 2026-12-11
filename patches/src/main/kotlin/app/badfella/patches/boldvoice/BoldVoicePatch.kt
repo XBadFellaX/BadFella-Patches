@@ -225,7 +225,7 @@ val boldVoiceSubscriptionPatch = resourcePatch(
 
         // C. Parse hoisted static strings
         val fieldsResource = if (versionCode == 470) "/boldvoice/fields.tsv" else "/boldvoice/fields-503.tsv"
-        val expectedFieldCount = if (versionCode == 470) 1417 else 1349
+        val expectedFieldCount = if (versionCode == 470) 1417 else 1350
         val fieldsStream = checkNotNull(object {}.javaClass.getResourceAsStream(fieldsResource)) {
             "Missing $fieldsResource resource"
         }

@@ -67,9 +67,33 @@ class BoldVoiceDexCheck {
             && !it.hasNext();
     }
 
+    static void verifyUploadTypeKey(Map<String, ClassDef> output) {
+        // Expo's required uploadType record field must be named before converting upload options.
+        var holder = output.get("Landroid/view/UQ/EuDppNgLFXWUeX;");
+        check(holder != null, "BoldVoice upload-options string holder missing");
+        boolean restored = false;
+        for (var method : holder.getMethods()) {
+            if (!method.getName().equals("<clinit>") || method.getImplementation() == null) continue;
+            var strings = new HashMap<Integer, String>();
+            for (var instruction : method.getImplementation().getInstructions()) {
+                if (instruction instanceof ReferenceInstruction ref && ref.getReference() instanceof
+                        com.android.tools.smali.dexlib2.iface.reference.StringReference value) {
+                    strings.put(((OneRegisterInstruction) instruction).getRegisterA(), value.getString());
+                } else if (instruction.getOpcode() == com.android.tools.smali.dexlib2.Opcode.SPUT_OBJECT &&
+                        instruction instanceof ReferenceInstruction ref && ref.getReference() instanceof
+                        com.android.tools.smali.dexlib2.iface.reference.FieldReference field &&
+                        field.getName().equals("VHJPnwryIrPsC")) {
+                    restored = "uploadType".equals(strings.get(((OneRegisterInstruction) instruction).getRegisterA()));
+                }
+            }
+        }
+        check(restored, "BoldVoice uploadType key not restored; Expo upload options would contain a null required type");
+    }
+
     public static void main(String[] args) throws Exception {
         var stock = classes(args[0]);
         var output = classes(args[1]);
+        if (args.length > 3 && args[3].equals("503")) verifyUploadTypeKey(output);
         var restored = new java.util.HashSet<>(Set.of(
             "Lcom/facebook/CustomTabActivity;->onCreate(Landroid/os/Bundle;)V",
             "Lcom/facebook/CustomTabActivity;->onDestroy()V",
