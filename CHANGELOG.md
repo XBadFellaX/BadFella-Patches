@@ -1,3 +1,7 @@
+## 1.8.1-dev.1 (2026-12-11)
+
+- **BoldVoice:** Fix recording uploads in 5.4.0 (build 503), including Day 3 Speech Session, by restoring the native upload option key.
+
 ## 1.8.0 (2026-12-07)
 
 ### 🐛 Bug Fixes
