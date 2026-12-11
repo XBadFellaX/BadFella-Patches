@@ -1,3 +1,7 @@
+## 1.8.1-dev.2 (2026-12-11)
+
+- **BoldVoice:** Fix recording uploads in 5.4.0 (build 503), including Day 3 Speech Session, by restoring the native upload option key.
+
 ## 1.8.1-dev.1 (2026-12-11)
 
 - **LinkedIn:** Support 4.1.1282.1 (build 219001) and 4.1.1284 beta (build 219200), including updated screenshot callbacks, post expansion and removal of the obsolete legacy feed path.
