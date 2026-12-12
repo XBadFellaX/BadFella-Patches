@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-11T18:42:00",
-  "description": "## 2.0.0-dev.4 (2026-12-11)\n\n- **Wispr Flow:** Theme Settings and Account backgrounds (`0xfff5f5f5`) and remaining hardcoded light-surface/dark-text color literals in Dark mode.",
-  "download_url": "https://github.com/XBadFellaX/BadFella-Patches/releases/download/v2.0.0-dev.4/patches-2.0.0-dev.4.mpp",
+  "created_at": "2026-12-11T19:00:00",
+  "description": "## 2.0.0-dev.5 (2026-12-11)\n\n- **Wispr Flow:** Fix Dark mode contrast on Home transcript timestamps (`transcriptTimeStyle`), stats cards (`BetaGreen`, `StatsGreen`), and transcript overflow menu.",
+  "download_url": "https://github.com/XBadFellaX/BadFella-Patches/releases/download/v2.0.0-dev.5/patches-2.0.0-dev.5.mpp",
   "signature_download_url": "",
-  "version": "2.0.0-dev.4"
+  "version": "2.0.0-dev.5"
 }

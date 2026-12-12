@@ -2,7 +2,7 @@
 
 [← Back to README](README.md)
 
-> **[v2.0.0-dev.4](https://github.com/XBadFellaX/BadFella-Patches/releases/tag/v2.0.0-dev.4)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**63 patches** across **10 apps**
+> **[v2.0.0-dev.5](https://github.com/XBadFellaX/BadFella-Patches/releases/tag/v2.0.0-dev.5)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**63 patches** across **10 apps**
 
 ## Brams Keyboard (`com.adrienmaciel.bramskeyboard`)
 

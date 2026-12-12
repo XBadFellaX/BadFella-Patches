@@ -71,7 +71,7 @@ private val DARK_COLOR_OVERRIDES = linkedMapOf(
     "Neutral200" to 0xFF34303EL,
     "Neutral300" to 0xFF323836L,
     "Neutral400" to 0xFF6E6878L,
-    "Neutral500" to 0xFFA39EA8L,
+    "Neutral500" to 0xFFB0ABB6L,
     "Neutral600" to 0xFFC2BDC9L,
     "Neutral800" to 0xFFE4E1EAL,
     "Neutral850" to 0xFFECEAF0L,
@@ -85,6 +85,9 @@ private val DARK_COLOR_OVERRIDES = linkedMapOf(
     "Primary800" to 0xFFA974D6L,
     "EmptyStateTextColor" to 0xFFFF6B8BL,
     "M3Pink" to 0xFF35284AL,
+    // Stats & word count accents
+    "BetaGreen" to 0xFF4ADE80L,
+    "StatsGreen" to 0xFF4ADE80L,
 )
 
 private val WHITE_SCREEN_AND_CONTAINER_CLASSES = setOf(
@@ -114,6 +117,7 @@ private val WHITE_SCREEN_AND_CONTAINER_CLASSES = setOf(
     "Lcom/wispr/ui/dictionary/ComposableSingletons\$DictionaryScreenKt;",
     "Lcom/wispr/ui/dictionary/DictionaryScreenKt;",
     "Lcom/wispr/ui/feedbackreport/FeedbackReportScreenKt;",
+    "Lcom/wispr/ui/home/composable/TranscriptLogCardKt;",
     "Lcom/wispr/ui/home/HomeScreenKt;",
     "Lcom/wispr/ui/home/composable/ComposableSingletons\$EducationCardPagerKt;",
     "Lcom/wispr/ui/home/composable/EducationCardPagerKt;",
@@ -151,6 +155,7 @@ private val BLACK_TEXT_CLASSES = setOf(
     "Lcom/wispr/ui/composable/ListScreenComponentsKt;",
     "Lcom/wispr/ui/dashboard/ComposableSingletons\$DashboardScreenKt;",
     "Lcom/wispr/ui/feedbackreport/FeedbackReportScreenKt;",
+    "Lcom/wispr/ui/home/composable/TranscriptLogCardKt;",
     "Lcom/wispr/ui/onboarding/composable/AccessibilityPermissionComposableKt;",
     "Lcom/wispr/ui/referrals/ComposableSingletons\$ReferralShareSheetKt;",
     "Lcom/wispr/ui/styles/SegmentedPickerKt;",
@@ -233,20 +238,25 @@ val wisprFlowDarkModePatch = bytecodePatch(
         }
         clinit.addInstructions(returnIdx, sb.toString())
 
-        // 2. Replace ColorKt.getVast() in TypeKt.<clinit> with light text so typography stays readable.
+        // 2. Replace ColorKt.getVast() and getNeutral200() (transcriptTimeStyle) in TypeKt.<clinit> with readable light colors.
         val typeClinit = TypeKtClinitFingerprint.method
         val typeInsns = typeClinit.implementation!!.instructions.toList()
         val lightTextPacked = packedComposeColor(0xFFF4F2F7L)
+        val mutedTextPacked = packedComposeColor(0xFFB0ABB6L)
         for (i in typeInsns.indices.reversed()) {
             val ins = typeInsns[i]
             if (ins.opcode != Opcode.INVOKE_STATIC || ins !is ReferenceInstruction) continue
             val ref = ins.reference as? MethodReference ?: continue
-            if (ref.definingClass == COLOR_CLASS && ref.name == "getVast") {
-                val next = typeInsns.getOrNull(i + 1) ?: continue
-                if (next.opcode == Opcode.MOVE_RESULT_WIDE) {
-                    val reg = (next as OneRegisterInstruction).registerA
-                    typeClinit.addInstructions(i + 2, "const-wide v$reg, $lightTextPacked")
-                }
+            if (ref.definingClass != COLOR_CLASS) continue
+            val replacement = when (ref.name) {
+                "getVast" -> lightTextPacked
+                "getNeutral200" -> mutedTextPacked
+                else -> null
+            } ?: continue
+            val next = typeInsns.getOrNull(i + 1) ?: continue
+            if (next.opcode == Opcode.MOVE_RESULT_WIDE) {
+                val reg = (next as OneRegisterInstruction).registerA
+                typeClinit.addInstructions(i + 2, "const-wide v$reg, $replacement")
             }
         }
 

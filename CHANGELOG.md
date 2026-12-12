@@ -1,3 +1,7 @@
+## 2.0.0-dev.5 (2026-12-11)
+
+- **Wispr Flow:** Fix Dark mode contrast on Home transcript timestamps (`transcriptTimeStyle`), stats cards (`BetaGreen`, `StatsGreen`), and transcript overflow menu.
+
 ## 2.0.0-dev.4 (2026-12-11)
 
 - **Wispr Flow:** Theme Settings and Account backgrounds (`0xfff5f5f5`) and remaining hardcoded light-surface/dark-text color literals in Dark mode.
