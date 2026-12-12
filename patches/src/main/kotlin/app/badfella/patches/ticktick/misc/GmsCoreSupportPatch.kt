@@ -18,6 +18,7 @@ import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.methodCall
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
@@ -41,6 +42,13 @@ private object GooglePlayServicesUtilAvailableFingerprint : Fingerprint(
     name = "isGooglePlayServicesAvailable",
     returnType = "I",
     parameters = listOf("Landroid/content/Context;"),
+)
+
+private object GoogleCalendarConnectStartFingerprint : Fingerprint(
+    returnType = "V",
+    parameters = listOf(),
+    strings = listOf("android.permission.GET_ACCOUNTS"),
+    filters = listOf(methodCall(definingClass = "Landroid/accounts/AccountManager;", name = "getAccountsByType")),
 )
 
 /** Points the app at GmsCore and declares the package and signature GmsCore spoofs for it. */
@@ -91,7 +99,7 @@ val gmsCoreSupportPatch = bytecodePatch(
 
     execute {
         val replacements = buildMap {
-            // Keep "com.google" intact because microG RE registers Google accounts in AccountManager under "com.google".
+            put("com.google", GMS_CORE_VENDOR)
             put("com.google.android.gms", "$GMS_CORE_VENDOR.android.gms")
             (PERMISSIONS + ACTIONS + AUTHORITIES).forEach { put(it, it.replace("com.google", GMS_CORE_VENDOR)) }
         }
@@ -143,6 +151,30 @@ val gmsCoreSupportPatch = bytecodePatch(
                 return v0
             """,
         )
+
+        // On Android 8+, AccountManager.getAccountsByType returns [] until the app has account visibility,
+        // so skip the empty-accounts browser OAuth fallback and proceed to GmsCore GoogleSignIn.
+        val calendarStartMethod = GoogleCalendarConnectStartFingerprint.method
+        val startInsns = calendarStartMethod.implementation?.instructions?.toList()
+            ?: throw PatchException("GoogleCalendarConnectStartFingerprint instructions missing")
+        val getAccountsIndex = startInsns.indexOfFirst { insn ->
+            val ref = (insn as? ReferenceInstruction)?.reference as? MethodReference
+            ref?.definingClass == "Landroid/accounts/AccountManager;" && ref.name == "getAccountsByType"
+        }
+        if (getAccountsIndex < 0) {
+            throw PatchException("AccountManager.getAccountsByType not found in GoogleCalendarConnectStartFingerprint")
+        }
+        var patchedBranches = 0
+        for (idx in (getAccountsIndex + 1) until minOf(getAccountsIndex + 6, startInsns.size)) {
+            val op = startInsns[idx].opcode
+            if (op == Opcode.IF_EQZ || op == Opcode.IF_LEZ) {
+                calendarStartMethod.replaceInstruction(idx, "nop")
+                patchedBranches++
+            }
+        }
+        if (patchedBranches == 0) {
+            throw PatchException("No empty-accounts branch found after getAccountsByType")
+        }
     }
 }
 

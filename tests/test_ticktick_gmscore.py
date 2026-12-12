@@ -27,4 +27,5 @@ class TickTickGmsCoreTests(unittest.TestCase):
         self.assertIn("parameterTypes.indexOf(\"I\")", src)
         self.assertIn("TICKTICK_SIGNATURE", src)
         self.assertIn("SPOOFED_PACKAGE_SIGNATURE", src)
-        self.assertNotIn('put("com.google", GMS_CORE_VENDOR)', src)
+        self.assertIn('put("com.google", GMS_CORE_VENDOR)', src)
+        self.assertIn("GoogleCalendarConnectStartFingerprint", src)
