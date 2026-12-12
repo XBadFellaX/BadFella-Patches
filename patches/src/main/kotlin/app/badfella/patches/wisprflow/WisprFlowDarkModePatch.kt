@@ -82,6 +82,8 @@ private val DARK_COLOR_OVERRIDES = linkedMapOf(
     "Primary200" to 0xFF1E1A29L,
     "Primary300" to 0xFF261E38L,
     "Primary400" to 0xFF32264AL,
+    "Primary800" to 0xFFA974D6L,
+    "EmptyStateTextColor" to 0xFFFF6B8BL,
     "M3Pink" to 0xFF35284AL,
 )
 
@@ -153,6 +155,23 @@ private val BLACK_TEXT_CLASSES = setOf(
     "Lcom/wispr/ui/referrals/ComposableSingletons\$ReferralShareSheetKt;",
     "Lcom/wispr/ui/styles/SegmentedPickerKt;",
     "Lcom/wispr/ui/view/RoundedBorderSquareKt;",
+)
+
+private val HARDCODED_DARK_COLOR_MAP = mapOf(
+    // Light screens/cards/containers -> dark surfaces
+    0xFFF5F5F5L to 0xFF121116L,
+    0xFFF1F1F1L to 0xFF1B1922L,
+    0xFFEBE9ECL to 0xFF221F2AL,
+    0xFFFCFCFEL to 0xFF1B1922L,
+    0xFFE0E0E0L to 0xFF2E2A38L,
+    0xFFF4F2F5L to 0xFF26232EL,
+    0xFFDFDDE0L to 0xFF2E2A38L,
+    // Dark text -> readable light text
+    0xFF000000L to 0xFFF4F2F7L,
+    0xFF191521L to 0xFFF4F2F7L,
+    0xFF1D1B20L to 0xFFF4F2F7L,
+    0xFF656067L to 0xFFB8B3BEL,
+    0xFF7F7B82L to 0xFFA39EA8L,
 )
 
 private fun packedComposeColor(argb: Long): String =
@@ -271,9 +290,13 @@ val wisprFlowDarkModePatch = bytecodePatch(
             val blackSig = blackField?.let { "$colorCompanionClass->${it.name}:J" }
 
             classDefForEach { classDef ->
+                val isWisprUiOrDesign = classDef.type.startsWith("Lcom/wispr/") &&
+                    !classDef.type.startsWith(COLOR_CLASS) &&
+                    !classDef.type.startsWith("Lcom/wispr/design/FlowColors") &&
+                    !classDef.type.startsWith("Lcom/wispr/nano/NanoColorsKt")
                 val isWhiteSurface = classDef.type in WHITE_SCREEN_AND_CONTAINER_CLASSES
                 val isBlackText = blackSig != null && classDef.type in BLACK_TEXT_CLASSES
-                if (!isWhiteSurface && !isBlackText) return@classDefForEach
+                if (!isWisprUiOrDesign && !isWhiteSurface && !isBlackText) return@classDefForEach
 
                 var mc: MutableClass? = null
                 classDef.methods.forEach { m ->
@@ -281,6 +304,21 @@ val wisprFlowDarkModePatch = bytecodePatch(
                     val edits = mutableListOf<Pair<Int, String>>()
                     for (i in insns.indices) {
                         val ins = insns[i]
+                        // Replace hardcoded Color(0x...) literals passed to Compose Color(long) helper.
+                        if (isWisprUiOrDesign && ins is com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction) {
+                            val next = insns.getOrNull(i + 1)
+                            if (next != null && next.opcode == Opcode.INVOKE_STATIC && next is ReferenceInstruction) {
+                                val mref = next.reference as? MethodReference
+                                if (mref != null && "${mref.definingClass}->${mref.name}(J)J" == packColorCall) {
+                                    val mapped = HARDCODED_DARK_COLOR_MAP[ins.wideLiteral]
+                                    if (mapped != null) {
+                                        val reg = (ins as OneRegisterInstruction).registerA
+                                        edits.add(i to "const-wide v$reg, 0x${mapped.toString(16)}L")
+                                        continue
+                                    }
+                                }
+                            }
+                        }
                         if (ins.opcode != Opcode.SGET_WIDE || ins !is ReferenceInstruction) continue
                         val ref = ins.reference as? FieldReference ?: continue
                         val sig = "${ref.definingClass}->${ref.name}:J"
