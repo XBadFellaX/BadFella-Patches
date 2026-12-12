@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-12T02:09:30",
-  "description": "## 2.1.0-dev.1 (2026-12-12)\n\n- **TickTick:** Add optional **GmsCore support** patch (`default = false`) to route Google sign-in, Google Calendar integration, and push notifications through microG RE instead of Google Play services. Requires microG RE installed.",
-  "download_url": "https://github.com/XBadFellaX/BadFella-Patches/releases/download/v2.1.0-dev.1/patches-2.1.0-dev.1.mpp",
+  "created_at": "2026-12-12T02:27:00",
+  "description": "## 2.1.0-dev.2 (2026-12-12)\n\n- **TickTick:** Preserve the `\"com.google\"` `AccountManager` account type in **GmsCore support** so Google Calendar integration uses GmsCore `GoogleSignIn` instead of falling back to browser OAuth.",
+  "download_url": "https://github.com/XBadFellaX/BadFella-Patches/releases/download/v2.1.0-dev.2/patches-2.1.0-dev.2.mpp",
   "signature_download_url": "",
-  "version": "2.1.0-dev.1"
+  "version": "2.1.0-dev.2"
 }

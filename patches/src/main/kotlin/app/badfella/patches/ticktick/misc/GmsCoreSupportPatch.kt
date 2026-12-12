@@ -91,7 +91,7 @@ val gmsCoreSupportPatch = bytecodePatch(
 
     execute {
         val replacements = buildMap {
-            put("com.google", GMS_CORE_VENDOR)
+            // Keep "com.google" intact because microG RE registers Google accounts in AccountManager under "com.google".
             put("com.google.android.gms", "$GMS_CORE_VENDOR.android.gms")
             (PERMISSIONS + ACTIONS + AUTHORITIES).forEach { put(it, it.replace("com.google", GMS_CORE_VENDOR)) }
         }

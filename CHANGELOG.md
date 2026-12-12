@@ -1,3 +1,7 @@
+## 2.1.0-dev.2 (2026-12-12)
+
+- **TickTick:** Preserve the `"com.google"` `AccountManager` account type in **GmsCore support** so Google Calendar integration uses GmsCore `GoogleSignIn` instead of falling back to browser OAuth.
+
 ## 2.1.0-dev.1 (2026-12-12)
 
 - **TickTick:** Add optional **GmsCore support** patch (`default = false`) to route Google sign-in, Google Calendar integration, and push notifications through microG RE instead of Google Play services. Requires microG RE installed.

@@ -262,7 +262,7 @@
     "source_hashes": {
       "extensions/extension/src/main/java/app/badfella/extension/ticktick/PushSignatureSpoof.java": "e5e8597cc37273eaa3f7d1ce17a06082a2864311e306248614e8b9aa37c4d72a",
       "patches/src/main/kotlin/app/badfella/patches/ticktick/misc/DisableAnalyticsPatch.kt": "424c22ad4804cab55b01b481ff41f05da72cb84c25380a08e165f23f2034e00a",
-      "patches/src/main/kotlin/app/badfella/patches/ticktick/misc/GmsCoreSupportPatch.kt": "2ec0df8cf6e6d63a2c00681784b417fe0bd524f8daf5fd09a40e1c5748781a77",
+      "patches/src/main/kotlin/app/badfella/patches/ticktick/misc/GmsCoreSupportPatch.kt": "91d67971991b53db8a45a0f06f9fcceadecc6ad21cf7574f3ab3d6001736b00a",
       "patches/src/main/kotlin/app/badfella/patches/ticktick/misc/RestorePushPatch.kt": "530d6a93ebcb8d8414d5ddb3c0730da40249baea6e0b5d5748d03ca237fd805e",
       "patches/src/main/kotlin/app/badfella/patches/ticktick/misc/RestoreRemindersPatch.kt": "7f29788a885ecdeee8247f5138a4ebe851fd9920d203ef542f604503d668ed63",
       "patches/src/main/kotlin/app/badfella/patches/ticktick/premium/Fingerprints.kt": "d06240b28bb2926f24d6b7f42b45591b6866159a864c03be68d280f018738eee",
