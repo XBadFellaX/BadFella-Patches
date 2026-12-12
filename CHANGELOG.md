@@ -1,3 +1,7 @@
+## 2.0.0-dev.3 (2026-12-11)
+
+- **Wispr Flow:** Fix Dark mode text, button, and container contrast across signed-in screens, cards, and typography.
+
 ## 2.0.0-dev.2 (2026-12-11)
 
 - **Wispr Flow:** Add Wispr Flow 2.9.0 support (Play Store install source, Unlimited words, Unlock Pro status, and Dark mode; based on V4inwald/wispr-flow-patches).

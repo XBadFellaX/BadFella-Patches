@@ -14,6 +14,7 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 
 private const val THEME_CLASS = "Lcom/wispr/design/ThemeKt;"
 private const val COLOR_CLASS = "Lcom/wispr/design/ColorKt;"
+private const val TYPE_CLASS = "Lcom/wispr/design/TypeKt;"
 
 internal object FlowAppThemeFingerprint : Fingerprint(
     definingClass = THEME_CLASS,
@@ -27,42 +28,20 @@ internal object ColorKtClinitFingerprint : Fingerprint(
     returnType = "V",
 )
 
+internal object TypeKtClinitFingerprint : Fingerprint(
+    definingClass = TYPE_CLASS,
+    name = "<clinit>",
+    returnType = "V",
+)
+
 internal object AuthSsoComposableFingerprint : Fingerprint(
     definingClass = "Lcom/wispr/ui/auth/AuthSsoScreenKt;",
     name = "AuthSsoComposable",
     returnType = "V",
 )
 
-private val WHITE_SURFACE_CLASSES = setOf(
-    "Lcom/wispr/design/components/AuthStatusPanelKt;",
-    "Lcom/wispr/design/components/FlowModalBottomSheetKt;",
-    "Lcom/wispr/design/components/OverlayBottomSheetKt;",
-    "Lcom/wispr/design/components/PlanCardKt;",
-    "Lcom/wispr/design/components/SearchComponentsKt;",
-    "Lcom/wispr/design/components/SelectionFieldComponentsKt;",
-    "Lcom/wispr/design/components/StyleCardKt;",
-    "Lcom/wispr/design/components/TakeoverScaffoldKt;",
-    "Lcom/wispr/design/components/WordLimitCardKt;",
-    "Lcom/wispr/ui/account/AccountScreenKt;",
-    "Lcom/wispr/ui/auth/AuthEmailOtpScreenKt;",
-    "Lcom/wispr/ui/auth/AuthEmailScreenKt;",
-    "Lcom/wispr/ui/auth/AuthEmailSignInScreenKt;",
-    "Lcom/wispr/ui/auth/AuthEmailSignUpScreenKt;",
-    "Lcom/wispr/ui/auth/AuthEmailVerificationScreenKt;",
-    "Lcom/wispr/ui/auth/AuthExistingProviderScreenKt;",
-    "Lcom/wispr/ui/auth/AuthForgotPasswordScreenKt;",
-    "Lcom/wispr/ui/auth/AuthSsoScreenKt;",
-    "Lcom/wispr/ui/auth/composable/AuthComposableKt;",
-    "Lcom/wispr/ui/composable/ListScreenComponentsKt;",
-    "Lcom/wispr/ui/dashboard/DashboardScreenKt;",
-    "Lcom/wispr/ui/dictionary/ComposableSingletons\$DictionaryScreenKt;",
-    "Lcom/wispr/ui/dictionary/DictionaryScreenKt;",
-    "Lcom/wispr/ui/feedbackreport/FeedbackReportScreenKt;",
-)
-
 private val DARK_COLOR_OVERRIDES = linkedMapOf(
-    // Primary backgrounds & surfaces
-    "Lumen" to 0xFF121116L,
+    // Primary backgrounds & surfaces (keep Lumen light for button/video text; screens use WHITE_SURFACE_CLASSES)
     "SurfaceLight" to 0xFF1B1922L,
     "SurfaceContainerHigh" to 0xFF23202BL,
     "ProfileCardBackground" to 0xFF1F1C26L,
@@ -85,18 +64,19 @@ private val DARK_COLOR_OVERRIDES = linkedMapOf(
     "PlanCardHighlightBorder" to 0xFF6E56A6L,
     "SecondaryContainer" to 0xFF322D3CL,
     "IndicatorInactive" to 0xFF4A4752L,
-    // Neutrals & text ramp
+    // Neutrals & text ramp (keep Vast dark for primary buttons; TypeKt.<clinit> replaces Vast text separately)
+    "M3Gray" to 0xFFB8B3BEL,
     "Neutral50" to 0xFF18161EL,
     "Neutral100" to 0xFF221F2AL,
-    "Neutral200" to 0xFF524D58L,
+    "Neutral200" to 0xFF34303EL,
     "Neutral300" to 0xFF323836L,
-    "Neutral400" to 0xFF8E8896L,
+    "Neutral400" to 0xFF6E6878L,
     "Neutral500" to 0xFFA39EA8L,
-    "Neutral600" to 0xFFB8B3BEL,
+    "Neutral600" to 0xFFC2BDC9L,
     "Neutral800" to 0xFFE4E1EAL,
     "Neutral850" to 0xFFECEAF0L,
     "Neutral900" to 0xFFF4F2F7L,
-    "Vast" to 0xFFF2F0F5L,
+    "Vast" to 0xFF2A2438L,
     // Tinted surfaces
     "Dawn" to 0xFF2E2142L,
     "Primary200" to 0xFF1E1A29L,
@@ -105,8 +85,82 @@ private val DARK_COLOR_OVERRIDES = linkedMapOf(
     "M3Pink" to 0xFF35284AL,
 )
 
+private val WHITE_SCREEN_AND_CONTAINER_CLASSES = setOf(
+    "Lcom/wispr/design/components/AuthStatusPanelKt;",
+    "Lcom/wispr/design/components/FlowModalBottomSheetKt;",
+    "Lcom/wispr/design/components/OverlayBottomSheetKt;",
+    "Lcom/wispr/design/components/PlanCardKt;",
+    "Lcom/wispr/design/components/SearchComponentsKt;",
+    "Lcom/wispr/design/components/SelectableComponentsKt;",
+    "Lcom/wispr/design/components/SelectionFieldComponentsKt;",
+    "Lcom/wispr/design/components/StyleCardKt;",
+    "Lcom/wispr/design/components/TakeoverScaffoldKt;",
+    "Lcom/wispr/design/components/WordLimitCardKt;",
+    "Lcom/wispr/flowapp/activity/AccessibilityShortcutInfoActivity;",
+    "Lcom/wispr/ui/account/AccountScreenKt;",
+    "Lcom/wispr/ui/auth/AuthEmailOtpScreenKt;",
+    "Lcom/wispr/ui/auth/AuthEmailScreenKt;",
+    "Lcom/wispr/ui/auth/AuthEmailSignInScreenKt;",
+    "Lcom/wispr/ui/auth/AuthEmailSignUpScreenKt;",
+    "Lcom/wispr/ui/auth/AuthEmailVerificationScreenKt;",
+    "Lcom/wispr/ui/auth/AuthExistingProviderScreenKt;",
+    "Lcom/wispr/ui/auth/AuthForgotPasswordScreenKt;",
+    "Lcom/wispr/ui/auth/AuthSsoScreenKt;",
+    "Lcom/wispr/ui/auth/composable/AuthComposableKt;",
+    "Lcom/wispr/ui/composable/ListScreenComponentsKt;",
+    "Lcom/wispr/ui/dashboard/DashboardScreenKt;",
+    "Lcom/wispr/ui/dictionary/ComposableSingletons\$DictionaryScreenKt;",
+    "Lcom/wispr/ui/dictionary/DictionaryScreenKt;",
+    "Lcom/wispr/ui/feedbackreport/FeedbackReportScreenKt;",
+    "Lcom/wispr/ui/home/HomeScreenKt;",
+    "Lcom/wispr/ui/home/composable/ComposableSingletons\$EducationCardPagerKt;",
+    "Lcom/wispr/ui/home/composable/EducationCardPagerKt;",
+    "Lcom/wispr/ui/home/composable/TranscriptLogCardKt;",
+    "Lcom/wispr/ui/linkedin/LinkedInConnectScreenKt;",
+    "Lcom/wispr/ui/onboarding/composable/AccessibilityPermissionComposableKt;",
+    "Lcom/wispr/ui/onboarding/composable/BatteryGuidanceComposableKt;",
+    "Lcom/wispr/ui/onboarding/composable/OnboardingCompletedComposableKt;",
+    "Lcom/wispr/ui/onboarding/composable/OnboardingTiyValueRepComposableKt;",
+    "Lcom/wispr/ui/onboarding/composable/RequestBackgroundExecutionComposableKt;",
+    "Lcom/wispr/ui/onboarding/composable/work/RolePickerDialogKt;",
+    "Lcom/wispr/ui/payment/internaltools/BillingPlanOverrideInternalScreenKt;",
+    "Lcom/wispr/ui/payment/internaltools/WeeklyLimitOverrideInternalScreenKt;",
+    "Lcom/wispr/ui/referrals/ComposableSingletons\$ReferralShareSheetKt;",
+    "Lcom/wispr/ui/referrals/ReferralsScreenKt;",
+    "Lcom/wispr/ui/reporttranscription/ReportTranscriptionScreenKt;",
+    "Lcom/wispr/ui/settings/BubbleOpacityScreenKt;",
+    "Lcom/wispr/ui/settings/BubbleSizeScreenKt;",
+    "Lcom/wispr/ui/settings/LanguagesScreenKt;",
+    "Lcom/wispr/ui/settings/SettingsItemKt;",
+    "Lcom/wispr/ui/settings/SettingsScreenKt;",
+    "Lcom/wispr/ui/snippets/ComposableSingletons\$SnippetsScreenKt;",
+    "Lcom/wispr/ui/snippets/SnippetsScreenKt;",
+    "Lcom/wispr/ui/styles/PersonalizationStepScreenKt;",
+    "Lcom/wispr/ui/styles/StylePersonalizationScreenKt;",
+    "Lcom/wispr/ui/styles/StyleSelectionBottomSheetKt;",
+    "Lcom/wispr/ui/upgrade/composable/UpgradeComposableKt;",
+    "Lcom/wispr/ui/view/BorderedCheckedItemKt;",
+    "Lcom/wispr/ui/view/IconifiedInstructionParagraphKt;",
+    "Lcom/wispr/ui/view/PromoCardKt;",
+)
+
+private val BLACK_TEXT_CLASSES = setOf(
+    "Lcom/wispr/ui/account/AccountScreenKt;",
+    "Lcom/wispr/ui/composable/ListScreenComponentsKt;",
+    "Lcom/wispr/ui/dashboard/ComposableSingletons\$DashboardScreenKt;",
+    "Lcom/wispr/ui/feedbackreport/FeedbackReportScreenKt;",
+    "Lcom/wispr/ui/onboarding/composable/AccessibilityPermissionComposableKt;",
+    "Lcom/wispr/ui/referrals/ComposableSingletons\$ReferralShareSheetKt;",
+    "Lcom/wispr/ui/styles/SegmentedPickerKt;",
+    "Lcom/wispr/ui/view/RoundedBorderSquareKt;",
+)
+
+private fun packedComposeColor(argb: Long): String =
+    "0x${(argb shl 32).toULong().toString(16)}L"
+
 /**
- * Forces dark theme in `FlowAppTheme` and replaces `ColorKt`'s hard-coded light palette with dark values.
+ * Forces dark theme in `FlowAppTheme` and replaces `ColorKt`, `TypeKt`, and white/black
+ * screen & container literals with a readable dark palette.
  */
 @Suppress("unused")
 val wisprFlowDarkModePatch = bytecodePatch(
@@ -118,7 +172,6 @@ val wisprFlowDarkModePatch = bytecodePatch(
     execute {
         val themeMethod = FlowAppThemeFingerprint.method
         val themeInsns = themeMethod.implementation!!.instructions.toList()
-        // Force isSystemInDarkTheme(Composer) to return true so default-arg callers also use dark mode.
         val isSystemDarkRef = themeInsns
             .filter { it.opcode == Opcode.INVOKE_STATIC }
             .filterIsInstance<ReferenceInstruction>()
@@ -139,6 +192,7 @@ val wisprFlowDarkModePatch = bytecodePatch(
         }
         themeMethod.addInstructions(0, "const/4 p0, 0x1")
 
+        // 1. Update ColorKt.<clinit> palette constants.
         val clinit = ColorKtClinitFingerprint.method
         val instructions = clinit.implementation!!.instructions
         val packColorRef = instructions
@@ -160,17 +214,67 @@ val wisprFlowDarkModePatch = bytecodePatch(
         }
         clinit.addInstructions(returnIdx, sb.toString())
 
-        // Resolve Compose Color.White dynamically from AuthSsoComposable, then replace it
-        // with ColorKt.Lumen in screen/card/sheet/dialog classes (leaving button/icon whites intact).
+        // 2. Replace ColorKt.getVast() in TypeKt.<clinit> with light text so typography stays readable.
+        val typeClinit = TypeKtClinitFingerprint.method
+        val typeInsns = typeClinit.implementation!!.instructions.toList()
+        val lightTextPacked = packedComposeColor(0xFFF4F2F7L)
+        for (i in typeInsns.indices.reversed()) {
+            val ins = typeInsns[i]
+            if (ins.opcode != Opcode.INVOKE_STATIC || ins !is ReferenceInstruction) continue
+            val ref = ins.reference as? MethodReference ?: continue
+            if (ref.definingClass == COLOR_CLASS && ref.name == "getVast") {
+                val next = typeInsns.getOrNull(i + 1) ?: continue
+                if (next.opcode == Opcode.MOVE_RESULT_WIDE) {
+                    val reg = (next as OneRegisterInstruction).registerA
+                    typeClinit.addInstructions(i + 2, "const-wide v$reg, $lightTextPacked")
+                }
+            }
+        }
+
+        // 2b. In ButtonComponentsKt.AuthButton, contentColor reads ColorKt.getNeutral50(); keep it light on dark Vast.
+        classDefByOrNull("Lcom/wispr/design/components/ButtonComponentsKt;")?.let { btnCls ->
+            val mutableBtn = mutableClassDefBy(btnCls)
+            mutableBtn.methods.filter { it.name.startsWith("AuthButton") }.forEach { m ->
+                val insns = m.implementation?.instructions?.toList() ?: return@forEach
+                for (i in insns.indices.reversed()) {
+                    val ins = insns[i]
+                    if (ins.opcode != Opcode.INVOKE_STATIC || ins !is ReferenceInstruction) continue
+                    val ref = ins.reference as? MethodReference ?: continue
+                    if (ref.definingClass == COLOR_CLASS && ref.name == "getNeutral50") {
+                        val next = insns.getOrNull(i + 1) ?: continue
+                        if (next.opcode == Opcode.MOVE_RESULT_WIDE) {
+                            val reg = (next as OneRegisterInstruction).registerA
+                            m.addInstructions(i + 2, "const-wide v$reg, $lightTextPacked")
+                        }
+                    }
+                }
+            }
+        }
+
+        // 3. Resolve Compose Color.White / Color.Black dynamically from AuthSsoComposable / Color$Companion.
         val colorWhiteField = AuthSsoComposableFingerprint.method.implementation!!.instructions
             .filter { it.opcode == Opcode.SGET_WIDE }
             .filterIsInstance<ReferenceInstruction>()
             .mapNotNull { it.reference as? FieldReference }
             .firstOrNull { !it.definingClass.startsWith("Lcom/wispr/") && it.type == "J" }
         if (colorWhiteField != null) {
-            val whiteSig = "${colorWhiteField.definingClass}->${colorWhiteField.name}:J"
+            val colorCompanionClass = colorWhiteField.definingClass
+            val whiteSig = "$colorCompanionClass->${colorWhiteField.name}:J"
+            // In Compose Color$Companion.<clinit>, Black is the first sput-wide (0xff000000).
+            val blackField = classDefByOrNull(colorCompanionClass)?.methods
+                ?.firstOrNull { it.name == "<clinit>" }
+                ?.implementation?.instructions
+                ?.filter { it.opcode == Opcode.SPUT_WIDE }
+                ?.filterIsInstance<ReferenceInstruction>()
+                ?.mapNotNull { it.reference as? FieldReference }
+                ?.firstOrNull { it.definingClass == colorCompanionClass && it.type == "J" }
+            val blackSig = blackField?.let { "$colorCompanionClass->${it.name}:J" }
+
             classDefForEach { classDef ->
-                if (classDef.type !in WHITE_SURFACE_CLASSES) return@classDefForEach
+                val isWhiteSurface = classDef.type in WHITE_SCREEN_AND_CONTAINER_CLASSES
+                val isBlackText = blackSig != null && classDef.type in BLACK_TEXT_CLASSES
+                if (!isWhiteSurface && !isBlackText) return@classDefForEach
+
                 var mc: MutableClass? = null
                 classDef.methods.forEach { m ->
                     val insns = m.implementation?.instructions?.toList() ?: return@forEach
@@ -179,15 +283,21 @@ val wisprFlowDarkModePatch = bytecodePatch(
                         val ins = insns[i]
                         if (ins.opcode != Opcode.SGET_WIDE || ins !is ReferenceInstruction) continue
                         val ref = ins.reference as? FieldReference ?: continue
-                        if ("${ref.definingClass}->${ref.name}:J" != whiteSig) continue
+                        val sig = "${ref.definingClass}->${ref.name}:J"
                         val reg = (ins as OneRegisterInstruction).registerA
-                        val argb = if (classDef.type.contains("Card") || classDef.type.contains("Sheet") || classDef.type.contains("Search")) {
-                            0xFF1B1922L
-                        } else {
-                            0xFF121116L
+                        if (isWhiteSurface && sig == whiteSig) {
+                            val argb = if (classDef.type.contains("Card") || classDef.type.contains("Sheet")
+                                || classDef.type.contains("Search") || classDef.type.contains("Item")
+                                || classDef.type.contains("Field") || classDef.type.contains("Dialog")
+                            ) {
+                                0xFF1B1922L
+                            } else {
+                                0xFF121116L
+                            }
+                            edits.add(i to "const-wide v$reg, ${packedComposeColor(argb)}")
+                        } else if (isBlackText && sig == blackSig) {
+                            edits.add(i to "const-wide v$reg, $lightTextPacked")
                         }
-                        val packed = (argb shl 32).toULong().toString(16)
-                        edits.add(i to "const-wide v$reg, 0x${packed}L")
                     }
                     if (edits.isNotEmpty()) {
                         val mutableCls = mc ?: mutableClassDefBy(classDef).also { mc = it }
