@@ -5,9 +5,13 @@ import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
 
 object Constants {
+    const val TICKTICK_PACKAGE = "com.ticktick.task"
+    /** Original signing certificate SHA-1 (CN=Jun Yuan / Dayup.org) used for microG identity. */
+    const val TICKTICK_SIGNATURE = "6711de2604b48fc736cbb9e29b8eb834651605b3"
+
     val COMPATIBILITY_TICKTICK = Compatibility(
         name = "TickTick",
-        packageName = "com.ticktick.task",
+        packageName = TICKTICK_PACKAGE,
         apkFileType = ApkFileType.APKM,
         appIconColor = 0x4870F8,
         targets = listOf(
