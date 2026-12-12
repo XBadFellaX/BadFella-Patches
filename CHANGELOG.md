@@ -1,3 +1,22 @@
+## 2.0.0 (2026-12-12)
+
+### ⚠ BREAKING CHANGES
+
+* **boldvoice:** remove BoldVoice patches due to server-side subscription enforcement
+
+### 🐛 Bug Fixes
+
+* **boldvoice:** restore native upload option key 5abe35c
+* **linkedin:** support current builds and improve privacy hooks 10bdf9d
+* **wispr-flow:** improve dark mode contrast on timestamps and stats cards 6566dfd
+* **wisprflow:** fix dark mode text, button, and container contrast daacaa3
+* **wisprflow:** theme Settings and Account backgrounds and color literals in dark mode b710145
+
+### ✨ New Features
+
+* **boldvoice:** remove BoldVoice patches due to server-side subscription enforcement 9fe2fbc
+* **wisprflow:** add Wispr Flow 2.9.0 patches with Pro status and dark mode 994e4c1
+
 ## 2.0.0-dev.5 (2026-12-11)
 
 - **Wispr Flow:** Fix Dark mode contrast on Home transcript timestamps (`transcriptTimeStyle`), stats cards (`BetaGreen`, `StatsGreen`), and transcript overflow menu.
