@@ -1,3 +1,7 @@
+## 2.1.0-dev.3 (2026-12-17)
+
+- **Brams Keyboard:** Restore the Pro and points patch on version 1.5.44 (build 445), retaining support for 1.5.29 and 1.5.30. Firebase wallet and sync remain server-controlled.
+
 ## 2.1.0-dev.2 (2026-12-12)
 
 - **TickTick:** Preserve the `"com.google"` `AccountManager` account type in **GmsCore support** so Google Calendar integration uses GmsCore `GoogleSignIn` instead of falling back to browser OAuth.
