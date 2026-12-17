@@ -1,3 +1,10 @@
+## 3.0.0-dev.1 (2026-12-17)
+
+- **Ultimea:** Offer only the latest reviewed app version in Morphe Manager. Remove older version choices and experimental wildcard entries.
+- **LinkedIn:** Offer only the latest reviewed app version in Morphe Manager. Remove older version choices and experimental wildcard entries.
+- **TickTick:** Offer only the latest reviewed app version in Morphe Manager. Remove older version choices and experimental wildcard entries.
+- **Wanderlog:** Offer only the latest reviewed app version in Morphe Manager. Remove older version choices and experimental wildcard entries.
+
 ## 2.1.0-dev.3 (2026-12-17)
 
 - **Brams Keyboard:** Restore the Pro and points patch on version 1.5.44 (build 445), retaining support for 1.5.29 and 1.5.30. Firebase wallet and sync remain server-controlled.

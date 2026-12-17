@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-17T09:47:40",
-  "description": "## 2.1.0-dev.3 (2026-12-17)\n\n- **Brams Keyboard:** Restore the Pro and points patch on version 1.5.44 (build 445), retaining support for 1.5.29 and 1.5.30. Firebase wallet and sync remain server-controlled.",
-  "download_url": "https://github.com/XBadFellaX/BadFella-Patches/releases/download/v2.1.0-dev.3/patches-2.1.0-dev.3.mpp",
+  "created_at": "2026-12-17T12:21:22",
+  "description": "## 3.0.0-dev.1 (2026-12-17)\n\n- **Ultimea:** Offer only the latest reviewed app version in Morphe Manager. Remove older version choices and experimental wildcard entries.\n- **LinkedIn:** Offer only the latest reviewed app version in Morphe Manager. Remove older version choices and experimental wildcard entries.\n- **TickTick:** Offer only the latest reviewed app version in Morphe Manager. Remove older version choices and experimental wildcard entries.\n- **Wanderlog:** Offer only the latest reviewed app version in Morphe Manager. Remove older version choices and experimental wildcard entries.",
+  "download_url": "https://github.com/XBadFellaX/BadFella-Patches/releases/download/v3.0.0-dev.1/patches-3.0.0-dev.1.mpp",
   "signature_download_url": "",
-  "version": "2.1.0-dev.3"
+  "version": "3.0.0-dev.1"
 }
