@@ -25,15 +25,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": null
-            },
-            {
-              "version": "1.4.4",
-              "versionCodes": {
-                "ARM64_V8A": 495
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
             }
           ]
         }
@@ -56,109 +47,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -169,13 +57,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -198,109 +79,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -311,13 +89,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -340,109 +111,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -453,13 +121,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -617,109 +278,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -730,13 +288,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -759,109 +310,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -872,13 +320,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -901,109 +342,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -1014,13 +352,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -1098,109 +429,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -1211,13 +439,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -1269,30 +490,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "8.3.0.2",
-              "versionCodes": {
-                "ARM64_V8A": 8302,
-                "ARMEABI_V7A": 8302,
-                "X86_64": 8302,
-                "X86": 8302
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 8.3.0.2, build 8302."
-            },
-            {
-              "version": "8.3.1.1",
-              "versionCodes": {
-                "ARM64_V8A": 8311,
-                "ARMEABI_V7A": 8311,
-                "X86_64": 8311,
-                "X86": 8311
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 8.3.1.1, build 8311."
-            },
-            {
               "version": "8.3.2.0",
               "versionCodes": {
                 "ARM64_V8A": 8320,
@@ -1303,13 +500,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 8.3.2.0, build 8320."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -1332,109 +522,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -1445,13 +532,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -1506,109 +586,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -1619,13 +596,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -1655,15 +625,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": null
-            },
-            {
-              "version": "1.4.4",
-              "versionCodes": {
-                "ARM64_V8A": 495
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
             }
           ]
         }
@@ -1686,109 +647,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -1799,13 +657,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -1882,109 +733,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -1995,13 +743,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -2024,109 +765,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -2137,13 +775,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -2166,109 +797,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -2279,13 +807,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -2308,109 +829,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -2421,13 +839,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -2450,30 +861,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "8.3.0.2",
-              "versionCodes": {
-                "ARM64_V8A": 8302,
-                "ARMEABI_V7A": 8302,
-                "X86_64": 8302,
-                "X86": 8302
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 8.3.0.2, build 8302."
-            },
-            {
-              "version": "8.3.1.1",
-              "versionCodes": {
-                "ARM64_V8A": 8311,
-                "ARMEABI_V7A": 8311,
-                "X86_64": 8311,
-                "X86": 8311
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 8.3.1.1, build 8311."
-            },
-            {
               "version": "8.3.2.0",
               "versionCodes": {
                 "ARM64_V8A": 8320,
@@ -2484,13 +871,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 8.3.2.0, build 8320."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -2513,109 +893,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -2626,13 +903,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -2655,109 +925,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -2768,13 +935,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -2797,109 +957,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -2910,13 +967,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -2939,109 +989,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -3052,13 +999,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -3081,109 +1021,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -3194,13 +1031,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -3223,109 +1053,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -3336,13 +1063,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -3365,109 +1085,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -3478,13 +1095,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -3539,109 +1149,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -3652,13 +1159,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -3700,109 +1200,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -3813,13 +1210,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -3842,109 +1232,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -3955,13 +1242,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -3984,109 +1264,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -4097,13 +1274,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -4136,109 +1306,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -4249,13 +1316,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -4278,109 +1338,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -4391,13 +1348,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -4420,109 +1370,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -4533,13 +1380,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -4562,109 +1402,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -4675,13 +1412,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -4704,109 +1434,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -4817,13 +1444,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -4875,109 +1495,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -4988,13 +1505,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -5056,15 +1566,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": null
-            },
-            {
-              "version": "1.4.4",
-              "versionCodes": {
-                "ARM64_V8A": 495
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
             }
           ]
         }
@@ -5087,109 +1588,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -5200,13 +1598,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -5236,15 +1627,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": null
-            },
-            {
-              "version": "1.4.4",
-              "versionCodes": {
-                "ARM64_V8A": 495
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
             }
           ]
         }
@@ -5267,30 +1649,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "8.3.0.2",
-              "versionCodes": {
-                "ARM64_V8A": 8302,
-                "ARMEABI_V7A": 8302,
-                "X86_64": 8302,
-                "X86": 8302
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 8.3.0.2, build 8302."
-            },
-            {
-              "version": "8.3.1.1",
-              "versionCodes": {
-                "ARM64_V8A": 8311,
-                "ARMEABI_V7A": 8311,
-                "X86_64": 8311,
-                "X86": 8311
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 8.3.1.1, build 8311."
-            },
-            {
               "version": "8.3.2.0",
               "versionCodes": {
                 "ARM64_V8A": 8320,
@@ -5301,13 +1659,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 8.3.2.0, build 8320."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -5330,30 +1681,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "8.3.0.2",
-              "versionCodes": {
-                "ARM64_V8A": 8302,
-                "ARMEABI_V7A": 8302,
-                "X86_64": 8302,
-                "X86": 8302
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 8.3.0.2, build 8302."
-            },
-            {
-              "version": "8.3.1.1",
-              "versionCodes": {
-                "ARM64_V8A": 8311,
-                "ARMEABI_V7A": 8311,
-                "X86_64": 8311,
-                "X86": 8311
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 8.3.1.1, build 8311."
-            },
-            {
               "version": "8.3.2.0",
               "versionCodes": {
                 "ARM64_V8A": 8320,
@@ -5364,13 +1691,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 8.3.2.0, build 8320."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -5393,109 +1713,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -5506,13 +1723,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -5535,109 +1745,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -5648,13 +1755,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -5677,109 +1777,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -5790,13 +1787,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -5819,109 +1809,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -5932,13 +1819,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -5961,30 +1841,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "8.3.0.2",
-              "versionCodes": {
-                "ARM64_V8A": 8302,
-                "ARMEABI_V7A": 8302,
-                "X86_64": 8302,
-                "X86": 8302
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 8.3.0.2, build 8302."
-            },
-            {
-              "version": "8.3.1.1",
-              "versionCodes": {
-                "ARM64_V8A": 8311,
-                "ARMEABI_V7A": 8311,
-                "X86_64": 8311,
-                "X86": 8311
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 8.3.1.1, build 8311."
-            },
-            {
               "version": "8.3.2.0",
               "versionCodes": {
                 "ARM64_V8A": 8320,
@@ -5995,13 +1851,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 8.3.2.0, build 8320."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -6058,15 +1907,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 1.4.5, build 520. ARM64 only."
-            },
-            {
-              "version": "1.4.4",
-              "versionCodes": {
-                "ARM64_V8A": 495
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 1.4.4, build 495. ARM64 only, matching hxreborn upstream."
             }
           ]
         }
@@ -6096,15 +1936,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 1.4.5, build 520. ARM64 only."
-            },
-            {
-              "version": "1.4.4",
-              "versionCodes": {
-                "ARM64_V8A": 495
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 1.4.4, build 495. ARM64 only, matching hxreborn upstream."
             }
           ]
         }
@@ -6185,109 +2016,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "4.1.1267",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            },
-            {
-              "version": "4.1.1271",
-              "versionCodes": {
-                "ARM64_V8A": 217900,
-                "ARMEABI_V7A": 217900,
-                "X86_64": 217900,
-                "X86": 217900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1271, build 217900."
-            },
-            {
-              "version": "4.1.1272",
-              "versionCodes": {
-                "ARM64_V8A": 218000,
-                "ARMEABI_V7A": 218000,
-                "X86_64": 218000,
-                "X86": 218000
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1272, build 218000."
-            },
-            {
-              "version": "4.1.1275",
-              "versionCodes": {
-                "ARM64_V8A": 218300,
-                "ARMEABI_V7A": 218300,
-                "X86_64": 218300,
-                "X86": 218300
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1275 beta, build 218300."
-            },
-            {
-              "version": "4.1.1276",
-              "versionCodes": {
-                "ARM64_V8A": 218400,
-                "ARMEABI_V7A": 218400,
-                "X86_64": 218400,
-                "X86": 218400
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1276 beta, build 218400."
-            },
-            {
-              "version": "4.1.1278",
-              "versionCodes": {
-                "ARM64_V8A": 218600,
-                "ARMEABI_V7A": 218600,
-                "X86_64": 218600,
-                "X86": 218600
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1278, build 218600."
-            },
-            {
-              "version": "4.1.1280",
-              "versionCodes": {
-                "ARM64_V8A": 218800,
-                "ARMEABI_V7A": 218800,
-                "X86_64": 218800,
-                "X86": 218800
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1280, build 218800."
-            },
-            {
-              "version": "4.1.1281",
-              "versionCodes": {
-                "ARM64_V8A": 218900,
-                "ARMEABI_V7A": 218900,
-                "X86_64": 218900,
-                "X86": 218900
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1281 beta, build 218900."
-            },
-            {
-              "version": "4.1.1282.1",
-              "versionCodes": {
-                "ARM64_V8A": 219001,
-                "ARMEABI_V7A": 219001,
-                "X86_64": 219001,
-                "X86": 219001
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 4.1.1282.1, build 219001."
-            },
-            {
               "version": "4.1.1284",
               "versionCodes": {
                 "ARM64_V8A": 219200,
@@ -6298,13 +2026,6 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1284 beta, build 219200."
-            },
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
             }
           ]
         }
@@ -6326,49 +2047,6 @@
           "signatures": null,
           "formFactor": "MOBILE",
           "targets": [
-            {
-              "version": null,
-              "versionCodes": null,
-              "isExperimental": true,
-              "minSdk": null,
-              "description": "Any version (experimental). Every patch verifies its own anchors."
-            },
-            {
-              "version": "2.227",
-              "versionCodes": {
-                "ARM64_V8A": 2026102307,
-                "ARMEABI_V7A": 2026102307,
-                "X86_64": 2026102307,
-                "X86": 2026102307
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 2.227, build 2026102307 (universal)."
-            },
-            {
-              "version": "2.228",
-              "versionCodes": {
-                "ARM64_V8A": 2026110208,
-                "ARMEABI_V7A": 2026110208,
-                "X86_64": 2026110208,
-                "X86": 2026110208
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 2.228, build 2026110208 (universal)."
-            },
-            {
-              "version": "2.229",
-              "versionCodes": {
-                "ARM64_V8A": 2026111701,
-                "ARMEABI_V7A": 2026111701,
-                "X86_64": 2026111701,
-                "X86": 2026111701
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 2.229, build 2026111701 (universal)."
-            },
             {
               "version": "2.230",
               "versionCodes": {
