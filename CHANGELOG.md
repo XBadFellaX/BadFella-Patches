@@ -1,3 +1,7 @@
+## 3.0.0-dev.2 (2026-12-18)
+
+- **Wanderlog:** Support Wanderlog 2.232 (build 2026121100), including deduplicated HBC98 paywall/badge functions.
+
 ## 3.0.0-dev.1 (2026-12-17)
 
 - **Ultimea:** Offer only the latest reviewed app version in Morphe Manager. Remove older version choices and experimental wildcard entries.
