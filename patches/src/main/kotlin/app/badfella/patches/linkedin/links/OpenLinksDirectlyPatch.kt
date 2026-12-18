@@ -13,11 +13,11 @@ import app.morphe.patcher.util.smali.ExternalLabel
 
 private const val EXTENSION_CLASS = "$EXTENSION_PACKAGE/OpenLinksDirectlyPatch;"
 
-/** NavigateToUrlActionViewData(Uri, UrlNavigationType, LegacyFeedUrlTrackingData, boolean, IntStack). */
+/** NavigateToUrlActionViewData(Uri, UrlNavigationType, LegacyFeedUrlTrackingData, boolean, Presentation.BottomSheet, IntStack). */
 private object NavigateToUrlActionFingerprint : Fingerprint(
     definingClass = "Lcom/linkedin/sdui/viewdata/action/NavigateToUrlActionViewData;",
     name = "<init>",
-    parameters = listOf("Landroid/net/Uri;", "L", "L", "Z", "L"),
+    parameters = listOf("Landroid/net/Uri;", "L", "L", "Z", "L", "L"),
 )
 
 /** RichTextUtils.getLinkShimmingLink(String): wraps chat links in linkedin.com/safety/go. */

@@ -1,3 +1,8 @@
+## 3.0.0-dev.3 (2026-12-18)
+
+- **LinkedIn:** Support LinkedIn 4.1.1287 (build 219500), including the updated `NavigateToUrlActionViewData` constructor parameter in **Open links directly**.
+- **Wispr Flow:** Support Wispr Flow 2.9.1 (build 190).
+
 ## 3.0.0-dev.2 (2026-12-18)
 
 - **Wanderlog:** Support Wanderlog 2.232 (build 2026121100), including deduplicated HBC98 paywall/badge functions.
