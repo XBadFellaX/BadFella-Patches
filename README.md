@@ -14,6 +14,7 @@
 
 - [Get started](#get-started)
 - [Patches](#patches)
+- [Stock APK sources](#stock-apk-sources)
 - [App update alerts](#app-update-alerts)
 
 ## Get started
@@ -50,6 +51,18 @@ These tables describe the stable release linked above. For the exact compatibili
 | 9 | [**Wanderlog**](PATCHES.md#wanderlog-comwanderlogandroid) | 1 | `2.227–2.230` | [`com.wanderlog.android`](https://play.google.com/store/apps/details?id=com.wanderlog.android) |
 | 10 | [**Wispr Flow**](PATCHES.md#wispr-flow-comwisprflowapp) | 4 | `2.9.0` | [`com.wispr.flowapp`](https://play.google.com/store/apps/details?id=com.wispr.flowapp) |
 <!-- PATCHES_END -->
+
+## Stock APK sources
+
+For reproducible downstream builds, see [stock-sources.json](stock-sources.json). This optional manifest records previously checked **stock inputs**, not additional compatible versions. Read it from the same release tag as `patches-list.json` when available. Older tags may not include the manifest; an absent entry does not mean an app version is incompatible.
+
+Schema 1 uses an `artifacts` array. Match entries by `package`, `version`, integer `version_code` and Android ABI (`abis`) **after** selecting a compatible target from the bundle's metadata. `source`, `format` and `release_page` describe where to look for the original archive. The page is a discovery link, not a guaranteed direct download URL; it may later advertise a different version. Do not automatically select a newer or older app based on that page.
+
+- `verification.status: verified` records an exact archive with `archive_sha256`, `publisher_certificate_sha256`, and evidence of original APK signature verification and successful merge/input checks. `verification.original_apks_verified` records how many original APKs were authenticated, and `verification.merge_tool` identifies the tool used. Optional `archive_bytes` and `required_native_libraries` provide additional checks. `verification.patch_release`, when present, identifies the bundle used in a reported successful patch build; it does not certify every optional patch or device behavior.
+- `verification.status: reported` records a candidate with incomplete reproducibility evidence (for example, a missing archive digest). Treat it as a discovery hint, not an automatically trusted input.
+- The verification date and evidence links describe historical observations, not live availability or an endorsement of a download service. Prefer existing authorized acquisition methods (such as APKMirror, APKPure or Google Play) when they provide the correct stock variant. The initial entries document the alternatives investigated in [#22](https://github.com/XBadFellaX/BadFella-Patches/issues/22).
+
+Always authenticate the original APKs before merging and validate the merged package, version, build code, ABI and required native libraries. A hash mismatch is not proof of tampering (different authentic split sets can have different hashes), but it means the archive is not the recorded verified variant and requires independent review. Never use a source stamp as a substitute for the publisher certificate. Keep different archive variants as separate records; update the manifest when reviewing new stock inputs, without storing expiring URLs, credentials or APK files. The compatibility baseline in `tools/baselines/` remains separate: it describes the code-bearing input used for static review, which need not be byte-identical to a downloadable split archive.
 
 ## App update alerts
 
