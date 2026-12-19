@@ -24,7 +24,7 @@
 4. Select an unmodified APK/APKM/XAPK for a supported app below, choose your patches, then patch and install.
 5. For updates, refresh this source and patch again using the **same Manager signing key** to preserve app data.
 
-TickTick needs its native storage libraries. Select the complete stock APKM/XAPK/APKS, including the native-library split, or a full APK. An extracted `base.apk` alone cannot run.
+TickTick needs its native storage libraries. Select the complete stock APKM/XAPK/APKS, including the native-library split, or a full APK. An extracted `base.apk` alone cannot run. For ARM64, the input must include the `arm64-v8a` native libraries. A successful split merge alone does not verify that the result is a valid stock input; check it against the selected bundle's compatibility metadata before patching.
 
 Manual import: download the `.mpp` from [Releases](https://github.com/XBadFellaX/BadFella-Patches/releases/latest) and add it in Manager's **Sources** screen.
 
@@ -34,6 +34,8 @@ Manual import: download the `.mpp` from [Releases](https://github.com/XBadFellaX
 
 <!-- PATCHES_START -->
 > **[v2.0.0](https://github.com/XBadFellaX/BadFella-Patches/releases/tag/v2.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**63 patches** across **10 apps**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+
+These tables describe the stable release linked above. For the exact compatibility of any selected bundle, including development previews, open its tag's source tree from [Releases](https://github.com/XBadFellaX/BadFella-Patches/releases) and use that tag's `patches-list.json`. Check the app version and, where declared, the version code for your ABI.
 
 | # | App | Patches | Version | Package |
 |---|---|---|---|---|
