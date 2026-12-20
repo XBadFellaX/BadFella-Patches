@@ -34,9 +34,14 @@
       "format": "xapk",
       "source": "Uptodown",
       "release_page": "https://ticktick.en.uptodown.com/android/download/1253779612",
+      "archive_sha256": "ccb5cc4ca69dfe7d8e27d5869b5a8bdd733cb900ab7d9dded242c63180548433",
+      "archive_bytes": 42982870,
+      "publisher_certificate_sha256": "80efccbbbc822a799ff7e787b889d02f3376cc4b829875eaa237adf19e578196",
+      "required_native_libraries": ["lib/arm64-v8a/libmmkv.so"],
       "verification": {
-        "status": "reported",
+        "status": "verified",
         "date": "2026-12-19",
+        "original_apks_verified": 51,
         "merge_tool": "APKEditor 1.4.9",
         "evidence": [
           "https://github.com/XBadFellaX/BadFella-Patches/issues/22#issuecomment-7873755172"
