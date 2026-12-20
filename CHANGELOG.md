@@ -1,3 +1,10 @@
+## 3.0.0-dev.5 (2026-12-20)
+
+- **LinkedIn:** Restore reviewed support for 4.1.1282.1 (build 219001) and 4.1.1284 (build 219200) alongside 4.1.1287 (build 219500).
+- **TickTick:** Restore reviewed support for 8.3.1.1 (build 8311) and 8.3.2.0 (build 8320) alongside 8.3.3.1 (build 8331).
+- **Wanderlog:** Restore reviewed support for 2.229 (build 2026111701) and 2.230 (build 2026112404) alongside 2.232 (build 2026121100).
+- **Wispr Flow:** Restore reviewed support for 2.9.0 alongside 2.9.1.
+
 ## 3.0.0-dev.4 (2026-12-20)
 
 - **TickTick:** Support TickTick 8.3.3.1 (build 8331).

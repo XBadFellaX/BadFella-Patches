@@ -18,6 +18,16 @@ val wanderlogProPatch = resourcePatch(
         appIconColor = 0xF75940,
         targets = listOf(
             AppTarget(
+                version = "2.229",
+                versionCode = 2026111701,
+                description = "Version 2.229, build 2026111701 (universal).",
+            ),
+            AppTarget(
+                version = "2.230",
+                versionCode = 2026112404,
+                description = "Version 2.230, build 2026112404 (universal).",
+            ),
+            AppTarget(
                 version = "2.232",
                 versionCode = 2026121100,
                 description = "Version 2.232, build 2026121100 (universal).",

@@ -18,6 +18,17 @@ object Constants {
         apkFileType = ApkFileType.APK,
         appIconColor = 0x0A66C2,
         targets = listOf(
+            // Morphe recommends the newest supported version, so keep the newest tested one last.
+            AppTarget(
+                version = "4.1.1282.1",
+                versionCode = 219001,
+                description = "Version 4.1.1282.1, build 219001.",
+            ),
+            AppTarget(
+                version = "4.1.1284",
+                versionCode = 219200,
+                description = "Version 4.1.1284 beta, build 219200.",
+            ),
             AppTarget(
                 version = "4.1.1287",
                 versionCode = 219500,

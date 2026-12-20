@@ -76,12 +76,14 @@ class LinkedInCatalogTests(unittest.TestCase):
         self.assertEqual(set(self.patches.keys()), EXPECTED_LINKEDIN_PATCHES)
         self.assertEqual(len(self.patches), 37)
 
-    def test_latest_reviewed_target_only(self):
+    def test_reviewed_rolling_targets(self):
+        expected = [("4.1.1282.1", 219001), ("4.1.1284", 219200), ("4.1.1287", 219500)]
         for name, patch in self.patches.items():
-            target, = patch["compatiblePackages"][0]["targets"]
-            self.assertEqual(target["version"], "4.1.1287", name)
-            self.assertEqual(set(target["versionCodes"].values()), {219500})
-            self.assertFalse(target["isExperimental"])
+            targets = patch["compatiblePackages"][0]["targets"]
+            self.assertEqual([(t["version"], next(iter(t["versionCodes"].values()))) for t in targets], expected, name)
+            for target in targets:
+                self.assertEqual(len(set(target["versionCodes"].values())), 1, name)
+                self.assertFalse(target["isExperimental"], name)
 
     def test_default_patches(self):
         for name, patch in self.patches.items():

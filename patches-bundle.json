@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-20T12:00:00",
-  "description": "## 3.0.0-dev.4 (2026-12-20)\n\n- **TickTick:** Support TickTick 8.3.3.1 (build 8331).",
-  "download_url": "https://github.com/XBadFellaX/BadFella-Patches/releases/download/v3.0.0-dev.4/patches-3.0.0-dev.4.mpp",
+  "created_at": "2026-12-20T13:03:14",
+  "description": "## 3.0.0-dev.5 (2026-12-20)\\n\\n- **LinkedIn:** Restore reviewed support for 4.1.1282.1 (build 219001) and 4.1.1284 (build 219200) alongside 4.1.1287 (build 219500).\\n- **TickTick:** Restore reviewed support for 8.3.1.1 (build 8311) and 8.3.2.0 (build 8320) alongside 8.3.3.1 (build 8331).\\n- **Wanderlog:** Restore reviewed support for 2.229 (build 2026111701) and 2.230 (build 2026112404) alongside 2.232 (build 2026121100).\\n- **Wispr Flow:** Restore reviewed support for 2.9.0 alongside 2.9.1.",
+  "download_url": "https://github.com/XBadFellaX/BadFella-Patches/releases/download/v3.0.0-dev.5/patches-3.0.0-dev.5.mpp",
   "signature_download_url": "",
-  "version": "3.0.0-dev.4"
+  "version": "3.0.0-dev.5"
 }

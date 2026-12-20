@@ -4,7 +4,7 @@
     "certificate_sha1": [
       "6711DE2604B48FC736CBB9E29B8EB834651605B3"
     ],
-    "name": "TickTick-8.3.3.1-Play.apks",
+    "name": "TickTickTo Do List  Calendar-8.3.3.1-Play.apks",
     "package": "com.ticktick.task",
     "sha256": "ea77cd08ac80a8cf74f02637b64fc8d6b4931a5d004712897b9cc37f8ca0919d",
     "signer_scope": "code-bearing base APK only",
@@ -267,7 +267,7 @@
       "patches/src/main/kotlin/app/badfella/patches/ticktick/misc/RestoreRemindersPatch.kt": "7f29788a885ecdeee8247f5138a4ebe851fd9920d203ef542f604503d668ed63",
       "patches/src/main/kotlin/app/badfella/patches/ticktick/premium/Fingerprints.kt": "d06240b28bb2926f24d6b7f42b45591b6866159a864c03be68d280f018738eee",
       "patches/src/main/kotlin/app/badfella/patches/ticktick/premium/TickTickPremiumPatch.kt": "33a4ebc901b73df719a18643bc7be26be6c0929998ebb93a63054b72d967b41e",
-      "patches/src/main/kotlin/app/badfella/patches/ticktick/shared/Constants.kt": "628529ffaa5b1c9266b1120eded90617ca1345f66fc25cbf84b4445c601ac9f7",
+      "patches/src/main/kotlin/app/badfella/patches/ticktick/shared/Constants.kt": "96e92bcaf094e787682db9c25b495a2702abbc5f94c497c107cd8b78a8b55b28",
       "patches/src/main/kotlin/app/badfella/patches/ticktick/shared/NativeLibrariesPatch.kt": "cfdb0bc598b89d72bf88d0803f9ecaaf4a4d8941b2cb1170b9a90097dbb93678",
       "patches/src/main/kotlin/util/PatchListGenerator.kt": "dd3cea217ce5efc7b3843de64a97f598afc376e4c16c627fe23f6511028af9b7",
       "tools/DexInventory.java": "9b524eb23f20306be6a8aa28a09ffa1197465f4e9224347b935e7029131e974c",
@@ -275,6 +275,8 @@
       "tools/update_contracts.json": "35928e629aa8c828902e2d7d1ddfafb303ba18130a9f727f565a973c63f12845"
     },
     "supported_versions": [
+      "8.3.1.1",
+      "8.3.2.0",
       "8.3.3.1"
     ]
   },
