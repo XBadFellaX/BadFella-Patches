@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "3.0.0-dev.3",
+  "version": "3.0.0-dev.4",
   "patches": [
     {
       "name": "Accent color",
@@ -490,16 +490,16 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "8.3.2.0",
+              "version": "8.3.3.1",
               "versionCodes": {
-                "ARM64_V8A": 8320,
-                "ARMEABI_V7A": 8320,
-                "X86_64": 8320,
-                "X86": 8320
+                "ARM64_V8A": 8331,
+                "ARMEABI_V7A": 8331,
+                "X86_64": 8331,
+                "X86": 8331
               },
               "isExperimental": false,
               "minSdk": null,
-              "description": "Version 8.3.2.0, build 8320."
+              "description": "Version 8.3.3.1, build 8331."
             }
           ]
         }
@@ -861,16 +861,16 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "8.3.2.0",
+              "version": "8.3.3.1",
               "versionCodes": {
-                "ARM64_V8A": 8320,
-                "ARMEABI_V7A": 8320,
-                "X86_64": 8320,
-                "X86": 8320
+                "ARM64_V8A": 8331,
+                "ARMEABI_V7A": 8331,
+                "X86_64": 8331,
+                "X86": 8331
               },
               "isExperimental": false,
               "minSdk": null,
-              "description": "Version 8.3.2.0, build 8320."
+              "description": "Version 8.3.3.1, build 8331."
             }
           ]
         }
@@ -1649,16 +1649,16 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "8.3.2.0",
+              "version": "8.3.3.1",
               "versionCodes": {
-                "ARM64_V8A": 8320,
-                "ARMEABI_V7A": 8320,
-                "X86_64": 8320,
-                "X86": 8320
+                "ARM64_V8A": 8331,
+                "ARMEABI_V7A": 8331,
+                "X86_64": 8331,
+                "X86": 8331
               },
               "isExperimental": false,
               "minSdk": null,
-              "description": "Version 8.3.2.0, build 8320."
+              "description": "Version 8.3.3.1, build 8331."
             }
           ]
         }
@@ -1681,16 +1681,16 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "8.3.2.0",
+              "version": "8.3.3.1",
               "versionCodes": {
-                "ARM64_V8A": 8320,
-                "ARMEABI_V7A": 8320,
-                "X86_64": 8320,
-                "X86": 8320
+                "ARM64_V8A": 8331,
+                "ARMEABI_V7A": 8331,
+                "X86_64": 8331,
+                "X86": 8331
               },
               "isExperimental": false,
               "minSdk": null,
-              "description": "Version 8.3.2.0, build 8320."
+              "description": "Version 8.3.3.1, build 8331."
             }
           ]
         }
@@ -1841,16 +1841,16 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "8.3.2.0",
+              "version": "8.3.3.1",
               "versionCodes": {
-                "ARM64_V8A": 8320,
-                "ARMEABI_V7A": 8320,
-                "X86_64": 8320,
-                "X86": 8320
+                "ARM64_V8A": 8331,
+                "ARMEABI_V7A": 8331,
+                "X86_64": 8331,
+                "X86": 8331
               },
               "isExperimental": false,
               "minSdk": null,
-              "description": "Version 8.3.2.0, build 8320."
+              "description": "Version 8.3.3.1, build 8331."
             }
           ]
         }

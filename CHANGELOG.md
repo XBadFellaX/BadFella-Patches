@@ -1,3 +1,7 @@
+## 3.0.0-dev.4 (2026-12-20)
+
+- **TickTick:** Support TickTick 8.3.3.1 (build 8331).
+
 ## 3.0.0-dev.3 (2026-12-18)
 
 - **LinkedIn:** Support LinkedIn 4.1.1287 (build 219500), including the updated `NavigateToUrlActionViewData` constructor parameter in **Open links directly**.
