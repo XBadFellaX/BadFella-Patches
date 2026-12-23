@@ -22,16 +22,22 @@ import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import app.morphe.patcher.patch.resourcePatch
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
+import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
+import com.android.tools.smali.dexlib2.iface.reference.FieldReference
+import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import org.w3c.dom.Element
 
 /** Vendor prefix that GmsCore (microG RE) uses in place of "com.google". */
 private const val GMS_CORE_VENDOR = "app.revanced"
+
+/** Credential Manager's type for a Sign in with Google ID token. */
+private const val GOOGLE_ID_TOKEN_TYPE = "com.google.android.libraries.identity.googleid.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL"
 
 /** Points the app at GmsCore and declares the package and signature GmsCore spoofs for it. */
 private val gmsCoreSupportResourcePatch = resourcePatch {
@@ -96,6 +102,9 @@ val gmsCoreSupportPatch = bytecodePatch(
             put("com.google", GMS_CORE_VENDOR)
             put("com.google.android.gms", "$GMS_CORE_VENDOR.android.gms")
             (PERMISSIONS + ACTIONS + AUTHORITIES).forEach { put(it, it.replace("com.google", GMS_CORE_VENDOR)) }
+            // GmsCore's credential chooser only answers the Google ID token type under its own vendor name
+            // ("Unsupported type" otherwise); the app's library compares against the same constant.
+            put(GOOGLE_ID_TOKEN_TYPE, GOOGLE_ID_TOKEN_TYPE.replace("com.google", GMS_CORE_VENDOR))
         }
         fun replacement(string: String): String? = replacements[string]
             ?: AUTHORITIES.firstOrNull { string.startsWith("content://$it") }?.let {
@@ -138,6 +147,7 @@ val gmsCoreSupportPatch = bytecodePatch(
                     return-object v0
                 """
             )
+        readPlayServicesCredentialResponse()
 
         markIncluded("isGmsCoreSupportIncluded")
     }
@@ -146,6 +156,44 @@ val gmsCoreSupportPatch = bytecodePatch(
 /** The class with type [type]. */
 private fun BytecodePatchContext.mutableClass(type: String): MutableClass =
     mutableClassDefByOrNull(type) ?: throw PatchException("$type not found")
+
+/**
+ * The library reads the provider's answer by Android version: on 14+ it expects the framework's GetCredentialResponse,
+ * but GmsCore answers the way its Play services path does on Android 13 and older (a Bundle), so the ID token Google
+ * issued was dropped with a ClassCastException. `PendingIntentHandler.Companion`'s readers of that answer now always
+ * take the Android 13 branch (its Api23Impl), which is what the Play services path is written against.
+ */
+private fun BytecodePatchContext.readPlayServicesCredentialResponse() {
+    val companion = mutableClassDefByOrNull("Landroidx/credentials/provider/PendingIntentHandler\$Companion;") ?: return
+    companion.methods.filter {
+        it.name in setOf("retrieveGetCredentialResponse", "retrieveGetCredentialException") &&
+            it.parameterTypes.map { p -> p.toString() } == listOf("Landroid/content/Intent;") && it.implementation != null
+    }.forEach { method ->
+        val implementation = method.implementation!!
+        if (implementation.registerCount - 2 < 1) return@forEach
+        val instructions = implementation.instructions.toList()
+        val call = instructions.indexOfFirst {
+            val ref = (it as? ReferenceInstruction)?.reference as? MethodReference
+            ref != null && ref.definingClass.contains("PendingIntentHandler\$Api23Impl") && ref.name.startsWith("extract")
+        }
+        if (call < 0) return@forEach
+        val legacy = (instructions[call] as ReferenceInstruction).reference as MethodReference
+        val holder = instructions.subList(0, call).lastOrNull {
+            it.opcode == Opcode.SGET_OBJECT &&
+                ((it as ReferenceInstruction).reference as FieldReference).type == legacy.definingClass
+        }?.let { (it as ReferenceInstruction).reference as FieldReference } ?: return@forEach
+        val params = legacy.parameterTypes.joinToString("")
+        method.addInstructions(
+            0,
+            """
+                sget-object v0, ${holder.definingClass}->${holder.name}:${holder.type}
+                invoke-virtual {v0, p1}, ${legacy.definingClass}->${legacy.name}($params)${legacy.returnType}
+                move-result-object v0
+                return-object v0
+            """,
+        )
+    }
+}
 
 /**
  * Replaces every string constant for which [replacement] returns a value. Returns how many were replaced.
@@ -233,12 +281,14 @@ private object Constants {
         "com.google.android.gms.auth.account.authenticator.chromeos.START",
         "com.google.android.gms.auth.account.authenticator.tv.service.START",
         "com.google.android.gms.auth.account.data.service.START",
+        "com.google.android.gms.auth.account.workaccount.START",
         "com.google.android.gms.auth.api.credentials.PICKER",
         "com.google.android.gms.auth.api.credentials.service.START",
         "com.google.android.gms.auth.api.identity.service.authorization.START",
         "com.google.android.gms.auth.api.identity.service.credentialsaving.START",
         "com.google.android.gms.auth.api.identity.service.signin.START",
         "com.google.android.gms.auth.api.phone.service.InternalService.START",
+        "com.google.android.gms.auth.api.phone.service.SmsRetrieverApiService.START",
         "com.google.android.gms.auth.api.signin.service.START",
         "com.google.android.gms.auth.be.appcert.AppCertService",
         "com.google.android.gms.auth.blockstore.service.START",
@@ -314,6 +364,7 @@ private object Constants {
         "com.google.android.gms.icing.INDEX_SERVICE",
         "com.google.android.gms.icing.LIGHTWEIGHT_INDEX_SERVICE",
         "com.google.android.gms.identity.service.BIND",
+        "com.google.android.gms.identitycredentials.service.START",
         "com.google.android.gms.inappreach.service.START",
         "com.google.android.gms.instantapps.START",
         "com.google.android.gms.kids.service.START",

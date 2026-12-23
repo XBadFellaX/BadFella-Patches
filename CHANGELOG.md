@@ -1,3 +1,7 @@
+## 3.0.0-dev.6 (2026-12-23)
+
+- **LinkedIn:** Keep unselected bottom bar icons and labels readable on the light glass capsule when viewing the Video tab, and route Android 14+ Credential Manager responses through microG RE in **GmsCore support**.
+
 ## 3.0.0-dev.5 (2026-12-20)
 
 - **LinkedIn:** Restore reviewed support for 4.1.1282.1 (build 219001) and 4.1.1284 (build 219200) alongside 4.1.1287 (build 219500).
