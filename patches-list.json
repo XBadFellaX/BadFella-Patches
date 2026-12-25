@@ -201,7 +201,7 @@
     },
     {
       "name": "Brams Keyboard GmsCore support",
-      "description": "Routes Google sign-in and Firebase Auth through microG RE instead of Google Play services. Requires microG RE installed.",
+      "description": "Routes Google sign-in and Firebase Auth through Morphe MicroG (or legacy microG RE) instead of Google Play services. Requires MicroG installed.",
       "default": true,
       "category": null,
       "compatiblePackages": [
@@ -224,7 +224,20 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "gmsCoreVendor",
+          "title": "GmsCore vendor namespace",
+          "description": "Package prefix of the MicroG provider to route Google Play services calls to.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "app.morphe",
+          "values": {
+            "Morphe MicroG 8.0+ (app.morphe.android.gms)": "app.morphe",
+            "MicroG RE / ReVanced GmsCore (app.revanced.android.gms)": "app.revanced"
+          }
+        }
+      ]
     },
     {
       "name": "Brams Keyboard Pro and points",
@@ -1158,7 +1171,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Routes Google sign-in and push notifications through microG RE instead of Google Play services. Requires microG RE installed.",
+      "description": "Routes Google sign-in and push notifications through Morphe MicroG (or legacy microG RE) instead of Google Play services. Requires MicroG installed.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -1210,11 +1223,24 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "gmsCoreVendor",
+          "title": "GmsCore vendor namespace",
+          "description": "Package prefix of the MicroG provider to route Google Play services calls to.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "app.morphe",
+          "values": {
+            "Morphe MicroG 8.0+ (app.morphe.android.gms)": "app.morphe",
+            "MicroG RE / ReVanced GmsCore (app.revanced.android.gms)": "app.revanced"
+          }
+        }
+      ]
     },
     {
       "name": "GmsCore support",
-      "description": "Routes Google sign-in, Google Calendar integration and push notifications through microG RE instead of Google Play services. Requires microG RE installed.",
+      "description": "Routes Google sign-in, Google Calendar integration and push notifications through Morphe MicroG (or legacy microG RE) instead of Google Play services. Requires MicroG installed.",
       "default": false,
       "category": null,
       "compatiblePackages": [
@@ -1266,7 +1292,20 @@
           ]
         }
       ],
-      "options": []
+      "options": [
+        {
+          "key": "gmsCoreVendor",
+          "title": "GmsCore vendor namespace",
+          "description": "Package prefix of the MicroG provider to route Google Play services calls to.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "app.morphe",
+          "values": {
+            "Morphe MicroG 8.0+ (app.morphe.android.gms)": "app.morphe",
+            "MicroG RE / ReVanced GmsCore (app.revanced.android.gms)": "app.revanced"
+          }
+        }
+      ]
     },
     {
       "name": "Hide Premium upsells",

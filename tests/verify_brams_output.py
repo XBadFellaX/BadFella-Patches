@@ -37,13 +37,13 @@ def verify(args):
             if args.gms_baseline:
                 # Preserve the original Brams manifest and extension checks.
                 manifest = run(args.aapt2, "dump", "xmltree", args.output, "--file", "AndroidManifest.xml")
-                for expected in ("app.revanced.android.gms.SPOOFED_PACKAGE_NAME",
+                for expected in ("app.morphe.android.gms.SPOOFED_PACKAGE_NAME",
                                  "com.adrienmaciel.bramskeyboard",
-                                 "app.revanced.android.gms.SPOOFED_PACKAGE_SIGNATURE",
+                                 "app.morphe.android.gms.SPOOFED_PACKAGE_SIGNATURE",
                                  "acc5d3dddb04cb2bc790df16f4a5683c41d8108f",
-                                 "app.revanced.MICROG_PACKAGE_NAME", "app.revanced.android.gms"):
+                                 "app.morphe.MICROG_PACKAGE_NAME", "app.morphe.android.gms"):
                     assert expected in manifest, "Missing manifest value: " + expected
-                assert b"app.revanced.android.gms" in output.read("classes2.dex"), "Missing GmsCore extension"
+                assert b"app.morphe.android.gms" in output.read("classes2.dex"), "Missing GmsCore extension"
         stock_badging = run(args.aapt2, "dump", "badging", stock)
         badging = run(args.aapt2, "dump", "badging", args.output)
         for expected in ("package: name='com.adrienmaciel.bramskeyboard'", f"versionName='{args.version}'"):

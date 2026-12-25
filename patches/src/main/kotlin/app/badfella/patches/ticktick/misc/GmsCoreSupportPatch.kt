@@ -6,6 +6,10 @@
 
 package app.badfella.patches.ticktick.misc
 
+import app.badfella.patches.util.DEFAULT_GMS_CORE_VENDOR
+import app.badfella.patches.util.LEGACY_GMS_CORE_VENDOR
+import app.badfella.patches.util.gmsCoreResourcePatch
+import app.badfella.patches.util.validateGmsCoreVendor
 import app.badfella.patches.ticktick.shared.Constants.COMPATIBILITY_TICKTICK
 import app.badfella.patches.ticktick.shared.Constants.TICKTICK_PACKAGE
 import app.badfella.patches.ticktick.shared.Constants.TICKTICK_SIGNATURE
@@ -17,7 +21,7 @@ import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.stringOption
 import com.android.tools.smali.dexlib2.Opcode
 import com.android.tools.smali.dexlib2.iface.ClassDef
 import com.android.tools.smali.dexlib2.iface.instruction.Instruction
@@ -25,10 +29,6 @@ import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
-import org.w3c.dom.Element
-
-/** Vendor prefix that GmsCore (microG RE) uses in place of "com.google". */
-private const val GMS_CORE_VENDOR = "app.revanced"
 
 /**
  * Play services version from which Credential Manager uses the Identity Credentials API, which GmsCore doesn't
@@ -43,61 +43,45 @@ private object GooglePlayServicesUtilAvailableFingerprint : Fingerprint(
     parameters = listOf("Landroid/content/Context;"),
 )
 
-/** Points the app at GmsCore and declares the package and signature GmsCore spoofs for it. */
-private val gmsCoreSupportResourcePatch = resourcePatch {
-    execute {
-        val manifest = get("AndroidManifest.xml")
-        manifest.writeText(manifest.readText().replace("com.google.android.c2dm", "$GMS_CORE_VENDOR.android.c2dm"))
-
-        document("AndroidManifest.xml").use { document ->
-            val root = document.documentElement
-            val application = document.getElementsByTagName("application").item(0) as Element
-            fun Element.add(tag: String, vararg attributes: Pair<String, String>) {
-                appendChild(document.createElement(tag).also { child ->
-                    attributes.forEach { (name, value) -> child.setAttribute(name, value) }
-                })
-            }
-            application.add(
-                "meta-data",
-                "android:name" to "$GMS_CORE_VENDOR.android.gms.SPOOFED_PACKAGE_NAME",
-                "android:value" to TICKTICK_PACKAGE,
-            )
-            application.add(
-                "meta-data",
-                "android:name" to "$GMS_CORE_VENDOR.android.gms.SPOOFED_PACKAGE_SIGNATURE",
-                "android:value" to TICKTICK_SIGNATURE,
-            )
-            application.add(
-                "meta-data",
-                "android:name" to "app.revanced.MICROG_PACKAGE_NAME",
-                "android:value" to "$GMS_CORE_VENDOR.android.gms",
-            )
-            // Android 11+ hides packages the app doesn't declare.
-            val queries = document.getElementsByTagName("queries").item(0) as? Element
-                ?: document.createElement("queries").also { root.insertBefore(it, application) }
-            queries.add("package", "android:name" to "$GMS_CORE_VENDOR.android.gms")
-        }
-    }
-}
-
+/**
+ * Routes Google sign-in, Google Calendar integration and push notifications through Morphe MicroG (or legacy
+ * microG RE) using `SPOOFED_PACKAGE_SIGNATURE` / `TICKTICK_SIGNATURE` metadata in [gmsCoreResourcePatch].
+ */
 @Suppress("unused")
 val gmsCoreSupportPatch = bytecodePatch(
     name = "GmsCore support",
-    description = "Routes Google sign-in, Google Calendar integration and push notifications through microG RE instead of Google Play services. Requires microG RE installed.",
+    description = "Routes Google sign-in, Google Calendar integration and push notifications through Morphe MicroG (or legacy microG RE) instead of Google Play services. Requires MicroG installed.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_TICKTICK)
-    dependsOn(tickTickNativeLibrariesPatch, gmsCoreSupportResourcePatch)
+
+    val gmsCoreVendor = stringOption(
+        key = "gmsCoreVendor",
+        default = DEFAULT_GMS_CORE_VENDOR,
+        values = mapOf(
+            "Morphe MicroG 8.0+ (app.morphe.android.gms)" to DEFAULT_GMS_CORE_VENDOR,
+            "MicroG RE / ReVanced GmsCore (app.revanced.android.gms)" to LEGACY_GMS_CORE_VENDOR,
+        ),
+        title = "GmsCore vendor namespace",
+        description = "Package prefix of the MicroG provider to route Google Play services calls to.",
+        required = true,
+    )
+
+    dependsOn(
+        tickTickNativeLibrariesPatch,
+        gmsCoreResourcePatch(TICKTICK_PACKAGE, TICKTICK_SIGNATURE) { gmsCoreVendor.value },
+    )
 
     execute {
+        val vendor = validateGmsCoreVendor(gmsCoreVendor.value)
         val replacements = buildMap {
-            // Keep "com.google" intact because microG RE registers Google accounts in AccountManager under "com.google".
-            put("com.google.android.gms", "$GMS_CORE_VENDOR.android.gms")
-            (PERMISSIONS + ACTIONS + AUTHORITIES).forEach { put(it, it.replace("com.google", GMS_CORE_VENDOR)) }
+            // Keep "com.google" intact because MicroG registers Google accounts in AccountManager under "com.google".
+            put("com.google.android.gms", "$vendor.android.gms")
+            (PERMISSIONS + ACTIONS + AUTHORITIES).forEach { put(it, it.replace("com.google", vendor)) }
         }
         fun replacement(string: String): String? = replacements[string]
             ?: AUTHORITIES.firstOrNull { string.startsWith("content://$it") }?.let {
-                string.replace("content://$it", "content://${it.replace("com.google", GMS_CORE_VENDOR)}")
+                string.replace("content://$it", "content://${it.replace("com.google", vendor)}")
             }
 
         if (replaceStrings(

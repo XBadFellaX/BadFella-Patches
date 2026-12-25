@@ -14,13 +14,17 @@ import app.badfella.patches.linkedin.shared.settingsPatch
 import app.badfella.patches.linkedin.misc.Constants.ACTIONS
 import app.badfella.patches.linkedin.misc.Constants.AUTHORITIES
 import app.badfella.patches.linkedin.misc.Constants.PERMISSIONS
+import app.badfella.patches.util.DEFAULT_GMS_CORE_VENDOR
+import app.badfella.patches.util.LEGACY_GMS_CORE_VENDOR
+import app.badfella.patches.util.gmsCoreResourcePatch
+import app.badfella.patches.util.validateGmsCoreVendor
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
 import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.StringComparisonType
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
-import app.morphe.patcher.patch.resourcePatch
+import app.morphe.patcher.patch.stringOption
 import app.morphe.patcher.util.proxy.mutableTypes.MutableClass
 import com.android.tools.smali.dexlib2.AccessFlags
 import com.android.tools.smali.dexlib2.Opcode
@@ -31,50 +35,9 @@ import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
 import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
-import org.w3c.dom.Element
-
-/** Vendor prefix that GmsCore (microG RE) uses in place of "com.google". */
-private const val GMS_CORE_VENDOR = "app.revanced"
 
 /** Credential Manager's type for a Sign in with Google ID token. */
 private const val GOOGLE_ID_TOKEN_TYPE = "com.google.android.libraries.identity.googleid.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL"
-
-/** Points the app at GmsCore and declares the package and signature GmsCore spoofs for it. */
-private val gmsCoreSupportResourcePatch = resourcePatch {
-    execute {
-        val manifest = get("AndroidManifest.xml")
-        manifest.writeText(manifest.readText().replace("com.google.android.c2dm", "$GMS_CORE_VENDOR.android.c2dm"))
-
-        document("AndroidManifest.xml").use { document ->
-            val root = document.documentElement
-            val application = document.getElementsByTagName("application").item(0) as Element
-            fun Element.add(tag: String, vararg attributes: Pair<String, String>) {
-                appendChild(document.createElement(tag).also { child ->
-                    attributes.forEach { (name, value) -> child.setAttribute(name, value) }
-                })
-            }
-            application.add(
-                "meta-data",
-                "android:name" to "$GMS_CORE_VENDOR.android.gms.SPOOFED_PACKAGE_NAME",
-                "android:value" to LINKEDIN_PACKAGE,
-            )
-            application.add(
-                "meta-data",
-                "android:name" to "$GMS_CORE_VENDOR.android.gms.SPOOFED_PACKAGE_SIGNATURE",
-                "android:value" to LINKEDIN_SIGNATURE,
-            )
-            application.add(
-                "meta-data",
-                "android:name" to "app.revanced.MICROG_PACKAGE_NAME",
-                "android:value" to "$GMS_CORE_VENDOR.android.gms",
-            )
-            // Android 11+ hides packages the app doesn't declare.
-            val queries = document.getElementsByTagName("queries").item(0) as? Element
-                ?: document.createElement("queries").also { root.insertBefore(it, application) }
-            queries.add("package", "android:name" to "$GMS_CORE_VENDOR.android.gms")
-        }
-    }
-}
 
 /**
  * Play services version from which Credential Manager uses the Identity Credentials API, which GmsCore doesn't
@@ -91,24 +54,41 @@ private const val CREDENTIAL_PROVIDER_FACTORY = "Landroidx/credentials/Credentia
 @Suppress("unused")
 val gmsCoreSupportPatch = bytecodePatch(
     name = "GmsCore support",
-    description = "Routes Google sign-in and push notifications through microG RE instead of Google Play services. Requires microG RE installed.",
+    description = "Routes Google sign-in and push notifications through Morphe MicroG (or legacy microG RE) instead of Google Play services. Requires MicroG installed.",
     default = false
 ) {
     compatibleWith(COMPATIBILITY_LINKEDIN)
-    dependsOn(settingsPatch, gmsCoreSupportResourcePatch)
+
+    val gmsCoreVendor = stringOption(
+        key = "gmsCoreVendor",
+        default = DEFAULT_GMS_CORE_VENDOR,
+        values = mapOf(
+            "Morphe MicroG 8.0+ (app.morphe.android.gms)" to DEFAULT_GMS_CORE_VENDOR,
+            "MicroG RE / ReVanced GmsCore (app.revanced.android.gms)" to LEGACY_GMS_CORE_VENDOR,
+        ),
+        title = "GmsCore vendor namespace",
+        description = "Package prefix of the MicroG provider to route Google Play services calls to.",
+        required = true,
+    )
+
+    dependsOn(
+        settingsPatch,
+        gmsCoreResourcePatch(LINKEDIN_PACKAGE, LINKEDIN_SIGNATURE) { gmsCoreVendor.value },
+    )
 
     execute {
+        val vendor = validateGmsCoreVendor(gmsCoreVendor.value)
         val replacements = buildMap {
-            put("com.google", GMS_CORE_VENDOR)
-            put("com.google.android.gms", "$GMS_CORE_VENDOR.android.gms")
-            (PERMISSIONS + ACTIONS + AUTHORITIES).forEach { put(it, it.replace("com.google", GMS_CORE_VENDOR)) }
+            put("com.google", vendor)
+            put("com.google.android.gms", "$vendor.android.gms")
+            (PERMISSIONS + ACTIONS + AUTHORITIES).forEach { put(it, it.replace("com.google", vendor)) }
             // GmsCore's credential chooser only answers the Google ID token type under its own vendor name
             // ("Unsupported type" otherwise); the app's library compares against the same constant.
-            put(GOOGLE_ID_TOKEN_TYPE, GOOGLE_ID_TOKEN_TYPE.replace("com.google", GMS_CORE_VENDOR))
+            put(GOOGLE_ID_TOKEN_TYPE, GOOGLE_ID_TOKEN_TYPE.replace("com.google", vendor))
         }
         fun replacement(string: String): String? = replacements[string]
             ?: AUTHORITIES.firstOrNull { string.startsWith("content://$it") }?.let {
-                string.replace("content://$it", "content://${it.replace("com.google", GMS_CORE_VENDOR)}")
+                string.replace("content://$it", "content://${it.replace("com.google", vendor)}")
             }
 
         if (replaceStrings((replacements.keys.flatMap { classDefByStrings(it) } +
