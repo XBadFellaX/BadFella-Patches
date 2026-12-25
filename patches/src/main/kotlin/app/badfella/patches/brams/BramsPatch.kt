@@ -33,7 +33,7 @@ private val pairIpTargets = listOf(
 @Suppress("unused")
 val bramsPremiumPatch = bytecodePatch(
     name = "Brams Keyboard Pro and points",
-    description = "Unlocks local Brams Pass (Pro) features and max Brams Points, and neutralizes PairIP license checks. Server-side Firebase wallet/sync remains server-controlled.",
+    description = "Unlocks local Brams Pass / Brams Pass One (Pro) features and max Brams Points, and neutralizes PairIP license checks. Server-side Firebase wallet/sync remains server-controlled.",
     default = true,
 ) {
     compatibleWith(COMPATIBILITY_BRAMS)
@@ -44,6 +44,7 @@ val bramsPremiumPatch = bytecodePatch(
         neutralizePairIp(mutableClassDefBy(licenseClient))
 
         unlockBramsPass()
+        unlockBramsPassOne()
         unlockServerPassStatus()
         unlockPointsBalance()
     }
@@ -108,6 +109,33 @@ private fun BytecodePatchContext.unlockBramsPass() {
     } ?: throw PatchException("Brams Pass getter method not found")
 
     getter.addInstructions(
+        0,
+        """
+            const/4 v0, 0x1
+            return v0
+        """
+    )
+}
+
+private fun BytecodePatchContext.unlockBramsPassOne() {
+    val lifeGrantedClasses = classDefByStrings("life_granted")
+    // Older Brams Keyboard builds (e.g. 1.5.30) predate Brams Pass One.
+    if (lifeGrantedClasses.isEmpty()) return
+
+    val targetMethod = lifeGrantedClasses.flatMap { cls ->
+        mutableClassDefBy(cls).methods
+    }.singleOrNull { method ->
+        method.parameterTypes.map { it.toString() } == listOf("Landroid/content/Context;") &&
+            method.returnType == "Z" &&
+            run {
+                val strings = method.implementation?.instructions
+                    ?.mapNotNull { ((it as? ReferenceInstruction)?.reference as? StringReference)?.string }
+                    ?.toSet().orEmpty()
+                "life_granted" in strings && "life_server" in strings
+            }
+    } ?: throw PatchException("Brams Pass One entitlement checker not found")
+
+    targetMethod.addInstructions(
         0,
         """
             const/4 v0, 0x1

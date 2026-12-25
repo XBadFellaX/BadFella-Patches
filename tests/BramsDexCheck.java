@@ -14,17 +14,21 @@ class BramsDexCheck {
         var after = RemoteAtvDexCheck.classes(args[1]);
         require(before.keySet().equals(after.keySet()), "Class inventory changed");
         var targets = new TreeMap<String, Long>();
-        String pass, wallet;
+        String pass, wallet, passOne = null;
         switch (args[2]) {
             case "1.5.29" -> { pass = "LD2/j;->H()Z"; wallet = "LQ1/V5;"; }
             case "1.5.30" -> { pass = "LD2/j;->H()Z"; wallet = "LQ1/j6;"; }
-            case "1.5.44" -> { pass = "LD2/k;->B()Z"; wallet = "LQ1/Q6;"; }
+            case "1.5.44" -> { pass = "LD2/k;->B()Z"; wallet = "LQ1/Q6;"; passOne = "LQ1/i3;->e(Landroid/content/Context;)Z"; }
+            case "1.5.49" -> { pass = "LD2/k;->B()Z"; wallet = "LQ1/Z6;"; passOne = "LQ1/j3;->e(Landroid/content/Context;)Z"; }
             default -> throw new AssertionError("Unreviewed stock version: " + args[2]);
         }
         targets.put(pass, 1L);
+        if (passOne != null) targets.put(passOne, 1L);
         targets.put("LM1/d;->a()Z", 1L);
         targets.put("LL1/u;->b(LL1/u;II)I", (long)Integer.MAX_VALUE);
-        for (var name : args[2].equals("1.5.44") ? List.of("f", "g") : List.of("d", "e"))
+        var walletMethods = (args[2].equals("1.5.44") || args[2].equals("1.5.49"))
+            ? List.of("f", "g") : List.of("d", "e");
+        for (var name : walletMethods)
             targets.put(wallet + "->" + name + "(Landroid/content/Context;I)J", (long)Integer.MAX_VALUE);
         for (var signature : List.of("checkLicense(Landroid/content/Context;)V",
                 "initializeLicenseCheck()V", "scheduleAppShutdown()V"))
@@ -77,6 +81,6 @@ class BramsDexCheck {
             require(count == methods.size(), "Method removed: " + name);
         }
         require(seen.equals(targets.keySet()), "Missing premium edits: " + seen);
-        System.out.println("PASS: eight exact premium edits and " + unchanged + " unrelated methods retained");
+        System.out.println("PASS: " + targets.size() + " exact premium edits and " + unchanged + " unrelated methods retained");
     }
 }

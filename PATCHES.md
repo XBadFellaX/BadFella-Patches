@@ -13,7 +13,7 @@
 | Patch | Description | Options |
 |---|---|---|
 | **Brams Keyboard GmsCore support** | Routes Google sign-in and Firebase Auth through microG RE instead of Google Play services. Requires microG RE installed. |  |
-| **Brams Keyboard Pro and points** | Unlocks local Brams Pass (Pro) features and max Brams Points, and neutralizes PairIP license checks. Server-side Firebase wallet/sync remains server-controlled. |  |
+| **Brams Keyboard Pro and points** | Unlocks local Brams Pass / Brams Pass One (Pro) features and max Brams Points, and neutralizes PairIP license checks. Server-side Firebase wallet/sync remains server-controlled. |  |
 
 ## Browser (`com.internet.tvbrowser`)
 

@@ -1,3 +1,7 @@
+## 3.0.0-dev.9 (2026-12-25)
+
+- **Brams Keyboard:** Enable local Brams Pass One alongside Brams Pass (Pro) and max Brams Points, verified on 1.5.49 (build 457) and 1.5.44 (build 445). Firebase wallet and sync remain server-controlled.
+
 ## 3.0.0-dev.8 (2026-12-25)
 
 - **LinkedIn:** Support LinkedIn 4.1.1288 (build 219600), retaining reviewed support for 4.1.1284 (build 219200) and 4.1.1287 (build 219500).

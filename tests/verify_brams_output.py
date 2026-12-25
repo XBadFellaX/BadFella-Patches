@@ -60,7 +60,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stock", type=Path)
     parser.add_argument("output", type=Path)
-    parser.add_argument("--version", required=True, choices=["1.5.29", "1.5.30", "1.5.44"])
+    parser.add_argument("--version", required=True, choices=["1.5.29", "1.5.30", "1.5.44", "1.5.49"])
     parser.add_argument("--gms-baseline", type=Path)
     parser.add_argument("--java", type=Path, required=True)
     parser.add_argument("--dexlib-jar", type=Path, required=True)
