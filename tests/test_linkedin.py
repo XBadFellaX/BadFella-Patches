@@ -77,7 +77,7 @@ class LinkedInCatalogTests(unittest.TestCase):
         self.assertEqual(len(self.patches), 37)
 
     def test_reviewed_rolling_targets(self):
-        expected = [("4.1.1282.1", 219001), ("4.1.1284", 219200), ("4.1.1287", 219500)]
+        expected = [("4.1.1284", 219200), ("4.1.1287", 219500), ("4.1.1288", 219600)]
         for name, patch in self.patches.items():
             targets = patch["compatiblePackages"][0]["targets"]
             self.assertEqual([(t["version"], next(iter(t["versionCodes"].values()))) for t in targets], expected, name)
@@ -103,8 +103,8 @@ class LinkedInSourceTests(unittest.TestCase):
     def test_constants_and_compatibility(self):
         constants_kt = (PATCHES_DIR / "shared/Constants.kt").read_text(encoding="utf-8")
         self.assertIn('"com.linkedin.android"', constants_kt)
-        self.assertIn('"4.1.1287"', constants_kt)
-        self.assertIn('versionCode = 219500', constants_kt)
+        self.assertIn('"4.1.1288"', constants_kt)
+        self.assertIn('versionCode = 219600', constants_kt)
         self.assertIn('EXTENSION_PACKAGE = "Lapp/badfella/extension/linkedin"', constants_kt)
 
     def test_shared_sdui_component_filter_patch(self):

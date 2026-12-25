@@ -1,3 +1,7 @@
+## 3.0.0-dev.8 (2026-12-25)
+
+- **LinkedIn:** Support LinkedIn 4.1.1288 (build 219600), retaining reviewed support for 4.1.1284 (build 219200) and 4.1.1287 (build 219500).
+
 ## 3.0.0-dev.7 (2026-12-25)
 
 - **Brams Keyboard:** Default **Brams Keyboard GmsCore support** to Morphe MicroG 8.0 (`app.morphe.android.gms`) with a `gmsCoreVendor` option to keep legacy `app.revanced.android.gms` support.
