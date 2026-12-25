@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-23T10:45:00",
-  "description": "## 3.0.0-dev.6 (2026-12-23)\n\n- **LinkedIn:** Keep unselected bottom bar icons and labels readable on the light glass capsule when viewing the Video tab, and route Android 14+ Credential Manager responses through microG RE in **GmsCore support**.",
-  "download_url": "https://github.com/XBadFellaX/BadFella-Patches/releases/download/v3.0.0-dev.6/patches-3.0.0-dev.6.mpp",
+  "created_at": "2026-12-25T07:55:00",
+  "description": "## 3.0.0-dev.7 (2026-12-25)\n\n- **Brams Keyboard:** Default **Brams Keyboard GmsCore support** to Morphe MicroG 8.0 (`app.morphe.android.gms`) with a `gmsCoreVendor` option to keep legacy `app.revanced.android.gms` support.\n- **LinkedIn:** Default **GmsCore support** to Morphe MicroG 8.0 (`app.morphe.android.gms`) with a `gmsCoreVendor` option for legacy `app.revanced.android.gms`, and update the runtime MicroG check to read the configured package and guide legacy MicroG users to install Morphe MicroG without uninstalling first.\n- **TickTick:** Default **GmsCore support** to Morphe MicroG 8.0 (`app.morphe.android.gms`) with a `gmsCoreVendor` option for legacy `app.revanced.android.gms`.",
+  "download_url": "https://github.com/XBadFellaX/BadFella-Patches/releases/download/v3.0.0-dev.7/patches-3.0.0-dev.7.mpp",
   "signature_download_url": "",
-  "version": "3.0.0-dev.6"
+  "version": "3.0.0-dev.7"
 }

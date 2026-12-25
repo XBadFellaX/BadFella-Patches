@@ -1,3 +1,9 @@
+## 3.0.0-dev.7 (2026-12-25)
+
+- **Brams Keyboard:** Default **Brams Keyboard GmsCore support** to Morphe MicroG 8.0 (`app.morphe.android.gms`) with a `gmsCoreVendor` option to keep legacy `app.revanced.android.gms` support.
+- **LinkedIn:** Default **GmsCore support** to Morphe MicroG 8.0 (`app.morphe.android.gms`) with a `gmsCoreVendor` option for legacy `app.revanced.android.gms`, and update the runtime MicroG check to read the configured package and guide legacy MicroG users to install Morphe MicroG without uninstalling first.
+- **TickTick:** Default **GmsCore support** to Morphe MicroG 8.0 (`app.morphe.android.gms`) with a `gmsCoreVendor` option for legacy `app.revanced.android.gms`.
+
 ## 3.0.0-dev.6 (2026-12-23)
 
 - **LinkedIn:** Keep unselected bottom bar icons and labels readable on the light glass capsule when viewing the Video tab, and route Android 14+ Credential Manager responses through microG RE in **GmsCore support**.
