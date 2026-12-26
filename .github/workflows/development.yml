@@ -24,6 +24,8 @@ jobs:
       attestations: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: ./.github/actions/setup-morphe
       - uses: actions/setup-java@v6
         with:
@@ -44,6 +46,8 @@ jobs:
         run: npm test
       - name: Check source metadata and update tooling
         run: python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Check dev does not repeat a stable release
+        run: python3 tools/stable_changelog.py check
       - name: Build preview bundle
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
