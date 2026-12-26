@@ -1,3 +1,9 @@
+## 3.1.0-dev.1 (2026-12-26)
+
+### ✨ New Features
+
+- **Tickbase:** support Tickbase 1.6.3 (build 69) with client-side Premium features/limits, PairIP bypass, Expo OTA guard, and Firebase/Play signature notification restoration.
+
 ## 3.0.0 (2026-12-25)
 
 ### ⚠ BREAKING CHANGES

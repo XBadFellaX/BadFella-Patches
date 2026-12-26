@@ -1,0 +1,112 @@
+"""Verify Tickbase APKS output: Hermes99 edits, Expo OTA guard, PairIP bypass, and notification cert spoof."""
+import argparse
+import hashlib
+from pathlib import Path
+import re
+import struct
+import subprocess
+import tempfile
+import zipfile
+
+MAGIC = 0x1F1903C103BC1FC6
+CERT_SHA1 = "5D0A5D59EEDE9C40AB2C36037A3FFEEDCCC55321"
+RETURN_PREMIUM_TIER = bytes.fromhex("9000d4b87600")
+RETURN_TRUE = bytes.fromhex("95007600")
+RETURN_PE_PREMIUM = bytes.fromhex("3403003b0303049004d4b85d0203047602")
+
+EXPECTED_ROLES = [
+    ("planTier", 75, "c3ede04c19f55c5112801ca9b1bb7b951076bd407fd2cf46a1c81cc29a57dc3f", RETURN_PREMIUM_TIER),
+    ("entitledTier", 162, "a50b95900afb41eced848385545a4f2295f63173eafe87c39063974e9d141bdb", RETURN_PREMIUM_TIER),
+    ("limitsFor", 281, "336c2af71490fab658aaf2a7da3b8867f24dc07f9fb88e6584114beb752f938a", RETURN_PE_PREMIUM),
+    ("entitledLimits", 382, "50bb98e7c46abe543118dd97dd46919a5dbb95935a7dac6abe77bab3d7d548dc", RETURN_PE_PREMIUM),
+    ("tierLimits", 193, "0266f214a051eaf6e797c0197d3f416e72e6e7d45cbeb6c479d86d02405b6e8a", RETURN_PE_PREMIUM),
+    ("hasStorePremium", 88, "6e7a6e2f527370df08c696c6bc5e52f42613de8250d2cf51aa6da5f9367a0db2", RETURN_TRUE),
+    ("storePremium", 97, "6414ecd6cdfce83413eb945904161cec607587168d656b9241b1e7ba752db0c0", RETURN_TRUE),
+]
+
+
+def parse_hermes_functions(data: bytes):
+    assert struct.unpack_from("<Q", data, 0)[0] == MAGIC, "Not Hermes bytecode"
+    assert struct.unpack_from("<I", data, 8)[0] == 99, "Expected Hermes v99"
+    assert struct.unpack_from("<I", data, 32)[0] == len(data), "Invalid Hermes length"
+    footer = len(data) - 20
+    assert hashlib.sha1(data[:footer]).digest() == data[footer:], "Invalid Hermes SHA-1 footer"
+    count = struct.unpack_from("<I", data, 40)[0]
+    table_end = 128 + count * 12
+    funcs = []
+    for i in range(count):
+        h = 128 + i * 12
+        first, second, _ = struct.unpack_from("<III", data, h)
+        off = first & 0x1FFFFFF
+        size = second & 0x3FFF
+        name_id = (second >> 14) & 0xFF
+        if data[h + 11] & 0x20:
+            large = (name_id << 24) | off
+            off = struct.unpack_from("<I", data, large)[0]
+            size = struct.unpack_from("<I", data, large + 12)[0]
+        funcs.append((off, size))
+    return funcs
+
+
+def read_stock_bundle(stock: Path) -> bytes:
+    with zipfile.ZipFile(stock) as z:
+        if "assets/index.android.bundle" in z.namelist():
+            return z.read("assets/index.android.bundle")
+        with z.open("base.apk") as base_stream, zipfile.ZipFile(base_stream) as zb:
+            return zb.read("assets/index.android.bundle")
+
+
+def verify(stock: Path, patched: Path, aapt2: Path, dexdump: Path):
+    stock_bundle = read_stock_bundle(stock)
+    stock_funcs = parse_hermes_functions(stock_bundle)
+
+    with zipfile.ZipFile(patched) as zp:
+        patched_bundle = zp.read("assets/index.android.bundle")
+        patched_funcs = parse_hermes_functions(patched_bundle)
+        assert len(stock_funcs) == len(patched_funcs), "Hermes function count changed"
+
+        stock_by_hash = {
+            (size, hashlib.sha256(stock_bundle[off:off + size]).hexdigest()): (off, size)
+            for off, size in stock_funcs
+        }
+        for name, size, sha, expected_prefix in EXPECTED_ROLES:
+            assert (size, sha) in stock_by_hash, f"Stock function missing: {name}"
+            off, _ = stock_by_hash[(size, sha)]
+            actual = patched_bundle[off:off + len(expected_prefix)]
+            assert actual == expected_prefix, f"Patched bytes mismatch for {name}: {actual.hex()}"
+
+        dex_entries = [n for n in zp.namelist() if re.fullmatch(r"classes\d*\.dex", n)]
+        assert dex_entries, "No DEX files in patched APK"
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_dir = Path(tmp)
+            dex_dumps = []
+            for d in dex_entries:
+                out_dex = tmp_dir / d
+                out_dex.write_bytes(zp.read(d))
+                dex_dumps.append(subprocess.check_output([str(dexdump), "-d", str(out_dex)], text=True, errors="replace"))
+            combined_dex = "\n".join(dex_dumps)
+            assert "Lapp/badfella/extension/tickbase/PushSignatureSpoof;.spoof:()V" in combined_dex
+            assert CERT_SHA1 in combined_dex
+            for method in ("initializeLicenseCheck", "checkLicense", "startErrorDialogActivity", "scheduleAppShutdown"):
+                m = re.search(rf"com\.pairip\.licensecheck\.LicenseClient\.{method}:.*?\n(.*?)\n", combined_dex, re.S)
+                assert m and "return-void" in m.group(0), f"LicenseClient.{method} not neutralized"
+
+    man = subprocess.check_output([str(aapt2), "dump", "xmltree", str(patched), "--file", "AndroidManifest.xml"],
+                                  text=True, errors="replace")
+    assert re.search(r'expo\.modules\.updates\.ENABLED.*?\n.*?=false', man), "Expo OTA still enabled"
+    assert re.search(r'expo\.modules\.updates\.EXPO_UPDATE_URL.*?\n.*?=""', man), "Expo OTA URL not cleared"
+    print("OK: Tickbase 1.6.3 patched APK verified (Hermes99, Expo OTA guard, PairIP bypass, Notifications).")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("stock", type=Path)
+    parser.add_argument("patched", type=Path)
+    parser.add_argument("--aapt2", type=Path, required=True)
+    parser.add_argument("--dexdump", type=Path, required=True)
+    args = parser.parse_args()
+    verify(args.stock, args.patched, args.aapt2, args.dexdump)
+
+
+if __name__ == "__main__":
+    main()

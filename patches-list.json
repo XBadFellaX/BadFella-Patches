@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "3.0.0",
+  "version": "3.1.0-dev.1",
   "patches": [
     {
       "name": "Accent color",
@@ -2504,6 +2504,38 @@
     },
     {
       "name": "Restore notifications",
+      "description": "Restores Firebase installation certificate metadata and PackageManager signature spoofing on re-signed Tickbase builds so push notifications keep working.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "app.tickbase.mobile",
+          "name": "Tickbase",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#2563EB",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.6.3",
+              "versionCodes": {
+                "ARM64_V8A": 69,
+                "ARMEABI_V7A": 69,
+                "X86_64": 69,
+                "X86": 69
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "Version 1.6.3, build 69."
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Restore notifications",
       "description": "Restores Firebase certificate metadata on re-signed apps, with an Android 17 compatible token setup. Push delivery still requires device testing.",
       "default": true,
       "category": null,
@@ -2888,6 +2920,38 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 8.3.3.1, build 8331."
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Tickbase Premium",
+      "description": "Enables client-side Premium features and limits, bypasses PairIP license checks, and disables Expo OTA updates. Server-side attachments, shared list creation, and email-to-task remain unchanged.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "app.tickbase.mobile",
+          "name": "Tickbase",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#2563EB",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.6.3",
+              "versionCodes": {
+                "ARM64_V8A": 69,
+                "ARMEABI_V7A": 69,
+                "X86_64": 69,
+                "X86": 69
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "Version 1.6.3, build 69."
             }
           ]
         }
