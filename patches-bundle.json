@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-26T05:45:00",
-  "description": "## 3.2.0-dev.1 (2026-12-26)\n\n### \u2728 New Features\n\n- **Wispr Flow:** add the **Voice input method** patch, registering Wispr Flow as a system voice-input engine and wiring `DictationController` and `RecognitionService` callbacks for keyboard mic dictation.",
-  "download_url": "https://github.com/XBadFellaX/BadFella-Patches/releases/download/v3.2.0-dev.1/patches-3.2.0-dev.1.mpp",
+  "created_at": "2026-12-26T12:33:00",
+  "description": "## 3.2.0-dev.2 (2026-12-26)\n\n### \ud83d\udc1b Bug Fixes\n\n- **TickTick:** resolve R8-obfuscated CredentialProviderFrameworkImpl when routing Sign in with Google through MicroG on Android 14 and newer.",
+  "download_url": "https://github.com/XBadFellaX/BadFella-Patches/releases/download/v3.2.0-dev.2/patches-3.2.0-dev.2.mpp",
   "signature_download_url": "",
-  "version": "3.2.0-dev.1"
+  "version": "3.2.0-dev.2"
 }

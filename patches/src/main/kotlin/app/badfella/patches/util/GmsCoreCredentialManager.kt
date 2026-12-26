@@ -26,6 +26,8 @@ private const val PLAY_SERVICES_UTIL = "Lcom/google/android/gms/common/GooglePla
 
 private const val CREDENTIAL_PROVIDER_FACTORY = "Landroidx/credentials/CredentialProviderFactory;"
 
+private const val FRAMEWORK_CREDENTIAL_MANAGER = "Landroid/credentials/CredentialManager;"
+
 /**
  * GmsCore is signed with its own key, so availability checks would fail. Report Play services as too old for
  * Credential Manager's Identity Credentials APIs so sign-in falls back to the GmsCore-backed provider path.
@@ -60,13 +62,58 @@ internal fun BytecodePatchContext.patchGooglePlayServicesUtilLightForGmsCore() {
  */
 internal fun BytecodePatchContext.applyGmsCoreCredentialManagerRouting() {
     val factory = mutableClassDefByOrNull(CREDENTIAL_PROVIDER_FACTORY)
-        ?: throw PatchException("CredentialProviderFactory not found")
-    factory.methods.first { it.name == "getBestAvailableProvider\$default" }.addInstructions(
+    val bestProvider = factory?.methods?.firstOrNull { it.name == "getBestAvailableProvider\$default" }
+    val manifestProvider = factory?.methods?.firstOrNull {
+        it.name == "tryCreateClosedSourceProviderFromManifest" && it.parameterTypes.isEmpty()
+    }
+    if (bestProvider != null && manifestProvider != null) {
+        bestProvider.addInstructions(
+            0,
+            """
+                invoke-virtual { p0 }, $CREDENTIAL_PROVIDER_FACTORY->${manifestProvider.name}()${manifestProvider.returnType}
+                move-result-object v0
+                return-object v0
+            """,
+        )
+        compatPlayServicesCredentialResponses()
+        return
+    }
+
+    // R8 can rename or inline CredentialProviderFactory (e.g., TickTick). Disabling the Android 14+
+    // platform CredentialProviderFrameworkImpl makes CredentialManager fall back to the manifest
+    // Play services provider, which string routing sends to GmsCore.
+    val frameworkProviders = buildList {
+        classDefForEach { cls ->
+            if (cls.fields.any { it.type == FRAMEWORK_CREDENTIAL_MANAGER }) {
+                add(cls)
+            }
+        }
+    }
+    val frameworkClass = frameworkProviders.singleOrNull()
+        ?: throw PatchException("CredentialProviderFactory or CredentialProviderFrameworkImpl not found")
+    val mutableFramework = mutableClassDefBy(frameworkClass)
+    val isAvailable = mutableFramework.methods.singleOrNull {
+        it.name == "isAvailableOnDevice" &&
+            it.returnType == "Z" &&
+            it.parameterTypes.isEmpty() &&
+            it.implementation != null
+    } ?: mutableFramework.methods.singleOrNull { method ->
+        method.returnType == "Z" &&
+            method.parameterTypes.isEmpty() &&
+            method.implementation?.instructions?.any { insn ->
+                ((insn as? ReferenceInstruction)?.reference as? FieldReference)?.type == FRAMEWORK_CREDENTIAL_MANAGER
+            } == true
+    } ?: throw PatchException("CredentialProviderFrameworkImpl.isAvailableOnDevice not found")
+    val implementation = isAvailable.implementation
+        ?: throw PatchException("CredentialProviderFrameworkImpl.isAvailableOnDevice has no implementation")
+    if (implementation.registerCount < 2) {
+        throw PatchException("CredentialProviderFrameworkImpl.isAvailableOnDevice has too few registers: ${implementation.registerCount}")
+    }
+    isAvailable.addInstructions(
         0,
         """
-            invoke-virtual { p0 }, $CREDENTIAL_PROVIDER_FACTORY->tryCreateClosedSourceProviderFromManifest()Landroidx/credentials/CredentialProvider;
-            move-result-object v0
-            return-object v0
+            const/4 v0, 0x0
+            return v0
         """,
     )
     compatPlayServicesCredentialResponses()
