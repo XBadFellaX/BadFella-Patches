@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "3.1.0-dev.7",
+  "version": "3.1.0-dev.8",
   "patches": [
     {
       "name": "Accent color",
@@ -2925,6 +2925,51 @@
         }
       ],
       "options": []
+    },
+    {
+      "name": "Tickbase GmsCore support",
+      "description": "Routes push notifications through Morphe MicroG (or legacy microG RE) instead of Google Play services. Requires MicroG installed. Google sign-in opens in the browser and works without this patch. Includes Restore notifications.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "app.tickbase.mobile",
+          "name": "Tickbase",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#2563EB",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.6.3",
+              "versionCodes": {
+                "ARM64_V8A": 69,
+                "ARMEABI_V7A": 69,
+                "X86_64": 69,
+                "X86": 69
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "Version 1.6.3, build 69."
+            }
+          ]
+        }
+      ],
+      "options": [
+        {
+          "key": "gmsCoreVendor",
+          "title": "GmsCore vendor namespace",
+          "description": "Package prefix of the MicroG provider to route Google Play services calls to.",
+          "required": true,
+          "type": "kotlin.String",
+          "default": "app.morphe",
+          "values": {
+            "Morphe MicroG 8.0+ (app.morphe.android.gms)": "app.morphe",
+            "MicroG RE / ReVanced GmsCore (app.revanced.android.gms)": "app.revanced"
+          }
+        }
+      ]
     },
     {
       "name": "Tickbase Premium",

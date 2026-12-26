@@ -1,3 +1,9 @@
+## 3.1.0-dev.8 (2026-12-26)
+
+### ✨ New Features
+
+- **Tickbase:** add the opt-in **Tickbase GmsCore support** patch, which delivers push notifications through MicroG.
+
 ## 3.1.0-dev.7 (2026-12-26)
 
 ### ✨ New Features

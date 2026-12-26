@@ -18,10 +18,10 @@ import com.android.tools.smali.dexlib2.iface.reference.MethodReference
 import com.android.tools.smali.dexlib2.iface.reference.StringReference
 import org.w3c.dom.Element
 
-private const val TICKBASE_PACKAGE = "app.tickbase.mobile"
-private const val TICKBASE_CERT_SHA1 = "5D0A5D59EEDE9C40AB2C36037A3FFEEDCCC55321"
+internal const val TICKBASE_PACKAGE = "app.tickbase.mobile"
+internal const val TICKBASE_CERT_SHA1 = "5D0A5D59EEDE9C40AB2C36037A3FFEEDCCC55321"
 
-private val COMPATIBILITY_TICKBASE = Compatibility(
+internal val COMPATIBILITY_TICKBASE = Compatibility(
     name = "Tickbase",
     packageName = TICKBASE_PACKAGE,
     apkFileType = ApkFileType.APKS,

@@ -35,6 +35,21 @@ EXPECTED_ROLES = [
 ]
 
 
+GMS_STRINGS = (
+    "com.google.android.gms",
+    "com.google.android.c2dm.intent.RECEIVE",
+    "com.google.android.c2dm.intent.REGISTER",
+    "com.google.android.c2dm.intent.REGISTRATION",
+    "com.google.android.c2dm.permission.SEND",
+    "com.google.android.gms.ads.identifier.service.START",
+    "com.google.android.gms.auth.blockstore.service.START",
+    "com.google.android.gms.chimera",
+    "com.google.android.gms.common.telemetry.service.START",
+    "com.google.android.gms.signin.service.START",
+    "com.google.iid.TOKEN_REQUEST",
+)
+
+
 def parse_hermes_functions(data: bytes):
     assert struct.unpack_from("<Q", data, 0)[0] == MAGIC, "Not Hermes bytecode"
     assert struct.unpack_from("<I", data, 8)[0] == 99, "Expected Hermes v99"
@@ -66,7 +81,8 @@ def read_stock_bundle(stock: Path) -> bytes:
             return zb.read("assets/index.android.bundle")
 
 
-def verify(stock: Path, patched: Path, aapt2: Path, dexdump: Path, achievements: bool = False):
+def verify(stock: Path, patched: Path, aapt2: Path, dexdump: Path, achievements: bool = False,
+           microg: str | None = None):
     stock_bundle = read_stock_bundle(stock)
     stock_funcs = parse_hermes_functions(stock_bundle)
 
@@ -128,11 +144,32 @@ def verify(stock: Path, patched: Path, aapt2: Path, dexdump: Path, achievements:
             for method in ("initializeLicenseCheck", "checkLicense", "startErrorDialogActivity", "scheduleAppShutdown"):
                 m = re.search(rf"com\.pairip\.licensecheck\.LicenseClient\.{method}:.*?\n(.*?)\n", combined_dex, re.S)
                 assert m and "return-void" in m.group(0), f"LicenseClient.{method} not neutralized"
+            # The shared extension names MicroG packages for other apps, so look only at strings Tickbase's own code loads.
+            app_dex = "".join(line for c in re.split(r"(?m)^(?=Class #)", combined_dex)
+                              if "'Lapp/badfella/extension/" not in c.split("Access flags", 1)[0]
+                              for line in c.splitlines() if "const-string" in line)
+            for string in GMS_STRINGS:
+                routed = string.replace("com.google", microg or "app.morphe", 1)
+                found = (f'"{string}"' in app_dex, f'"{routed}"' in app_dex)
+                assert found == ((False, True) if microg else (True, False)), f"MicroG routing mismatch: {string} {found}"
+            if microg:
+                # The check must read the int parameter, which is the last register. Any other one fails verification at launch.
+                check = re.search(r"// #0f0b5180\n.*?: if-ge v(\d+), v0,", combined_dex)
+                assert check, "Play services availability check not replaced"
+                registers = re.findall(r"registers +: (\d+)", combined_dex[:check.start()])[-1]
+                assert int(check[1]) == int(registers) - 1, "Play services availability check reads the wrong register"
 
     man = subprocess.check_output([str(aapt2), "dump", "xmltree", str(patched), "--file", "AndroidManifest.xml"],
                                   text=True, errors="replace")
     assert re.search(r'expo\.modules\.updates\.ENABLED.*?\n.*?=false', man), "Expo OTA still enabled"
     assert re.search(r'expo\.modules\.updates\.EXPO_UPDATE_URL.*?\n.*?=""', man), "Expo OTA URL not cleared"
+    assert ("com.google.android.c2dm" in man) == (microg is None), "Push permissions and receiver mismatch"
+    if microg:
+        for name, value in ((f"{microg}.android.gms.SPOOFED_PACKAGE_NAME", "app.tickbase.mobile"),
+                            (f"{microg}.android.gms.SPOOFED_PACKAGE_SIGNATURE", CERT_SHA1.lower()),
+                            (f"{microg}.MICROG_PACKAGE_NAME", f"{microg}.android.gms")):
+            assert re.search(rf'="{re.escape(name)}".*?\n.*?="{re.escape(value)}"', man), f"Missing {name}"
+        assert re.search(rf'E: package.*\n\s*A: [^=]+="{re.escape(microg)}\.android\.gms"', man), "MicroG not in queries"
     print("OK: Tickbase 1.6.3 patched APK verified (Hermes99, Expo OTA guard, PairIP bypass, Notifications).")
 
 
@@ -143,8 +180,9 @@ def main():
     parser.add_argument("--aapt2", type=Path, required=True)
     parser.add_argument("--dexdump", type=Path, required=True)
     parser.add_argument("--achievements", action="store_true", help="expect the opt-in achievements patch")
+    parser.add_argument("--microg", metavar="VENDOR", help="expect the opt-in GmsCore patch for this vendor")
     args = parser.parse_args()
-    verify(args.stock, args.patched, args.aapt2, args.dexdump, args.achievements)
+    verify(args.stock, args.patched, args.aapt2, args.dexdump, args.achievements, args.microg)
 
 
 if __name__ == "__main__":
