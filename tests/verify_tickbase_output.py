@@ -27,6 +27,8 @@ EXPECTED_ROLES = [
     ("canUseAppIcon", 239, "eb0231acd54d8acacb4418ae8df2fb312b55dad46063b3041243294ae50db037", RETURN_TRUE),
     ("iconAllowed", 178, "f55574e4eaef1ff6cf276159efc6b9e1dfc97f0ff960a876b5cfcf3b8e13783d", RETURN_TRUE),
     ("computeAchievements", 3572, "62d547078f9c7f1e8343c9104d8a3fa745eeb4315442a3d0dca40b4a7fd7e6e8", None),
+    ("planLine", 410, "51afdff4680a58ea15e3fab3d410e8e40ca191d25f7ebe1372e23b012a680bd2", None),
+    ("AccountSection", 5332, "47969939622507fb273836f54ea706aadccbc65ad99f79e9fe76da1b0eed747f", None),
 ]
 
 
@@ -83,6 +85,11 @@ def verify(stock: Path, patched: Path, aapt2: Path, dexdump: Path):
             elif name == "computeAchievements":
                 assert patched_bundle[off + 0x2b7:off + 0x2bc] == bytes.fromhex("9318b10905"), "Null-user guard lost"
                 assert patched_bundle[off + 0x2bc:off + 0x2c2] == bytes.fromhex("9518af040000"), "computeAchievements 0x2bc mismatch"
+            elif name == "planLine":
+                assert patched_bundle[off + 0x8c:off + 0x8e] == bytes.fromhex("af1e")
+                assert patched_bundle[off + 0xaf:off + 0xb2] == bytes.fromhex("af0300")
+            elif name == "AccountSection":
+                assert patched_bundle[off + 0xe6c:off + 0xe70] == bytes.fromhex("af3f0000")
 
         dex_entries = [n for n in zp.namelist() if re.fullmatch(r"classes\d*\.dex", n)]
         assert dex_entries, "No DEX files in patched APK"

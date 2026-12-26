@@ -90,6 +90,17 @@ private val roles = listOf(
             Hermes98Edit(0x2e1, hexBytes("9307b10905"), hexBytes("9507af0900")),
         )),
     )),
+    Hermes98Role("planLine", "planLine", listOf(
+        Hermes98Variant(410, "51afdff4680a58ea15e3fab3d410e8e40ca191d25f7ebe1372e23b012a680bd2", listOf(
+            Hermes98Edit(0x8c, hexBytes("4505"), hexBytes("af1e")),
+            Hermes98Edit(0xaf, hexBytes("b10e03"), hexBytes("af0300")),
+        )),
+    )),
+    Hermes98Role("AccountSection", "AccountSection", listOf(
+        Hermes98Variant(5332, "47969939622507fb273836f54ea706aadccbc65ad99f79e9fe76da1b0eed747f", listOf(
+            Hermes98Edit(0xe6c, hexBytes("d60f1f1b"), hexBytes("af3f0000")),
+        )),
+    )),
 )
 
 internal fun patchTickbaseBundle(stock: ByteArray): ByteArray {

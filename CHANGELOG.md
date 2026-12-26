@@ -1,3 +1,9 @@
+## 3.1.0-dev.4 (2026-12-26)
+
+### ✨ New Features
+
+- **Tickbase:** show Tickbase Premium without the trial countdown or See Premium button on signed-in accounts.
+
 ## 3.1.0-dev.3 (2026-12-26)
 
 ### 🐛 Bug Fixes
