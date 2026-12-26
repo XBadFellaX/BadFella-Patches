@@ -1,3 +1,9 @@
+## 3.1.1-dev.2 (2026-12-26)
+
+### 🐛 Bug Fixes
+
+- **TickTick:** resolve R8-obfuscated `CredentialProviderFrameworkImpl` when routing Sign in with Google through MicroG on Android 14 and newer.
+
 ## 3.1.1-dev.1 (2026-12-26)
 
 ### 🐛 Bug Fixes

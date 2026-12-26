@@ -36,4 +36,6 @@ class TickTickGmsCoreTests(unittest.TestCase):
             encoding="utf-8"
         )
         self.assertIn("CredentialProviderFactory", src)
+        self.assertIn("Landroid/credentials/CredentialManager;", src)
+        self.assertIn("isAvailableOnDevice", src)
         self.assertIn("compatPlayServicesCredentialResponses", src)

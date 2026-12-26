@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-26T05:13:32",
-  "description": "## 3.1.1-dev.1 (2026-12-26)\n\n### \ud83d\udc1b Bug Fixes\n\n- **TickTick:** route Sign in with Google through MicroG instead of the system Google account picker on Android 14 and newer.",
-  "download_url": "https://github.com/XBadFellaX/BadFella-Patches/releases/download/v3.1.1-dev.1/patches-3.1.1-dev.1.mpp",
+  "created_at": "2026-12-26T05:28:21",
+  "description": "## 3.1.1-dev.2 (2026-12-26)\n\n### \ud83d\udc1b Bug Fixes\n\n- **TickTick:** resolve R8-obfuscated CredentialProviderFrameworkImpl when routing Sign in with Google through MicroG on Android 14 and newer.",
+  "download_url": "https://github.com/XBadFellaX/BadFella-Patches/releases/download/v3.1.1-dev.2/patches-3.1.1-dev.2.mpp",
   "signature_download_url": "",
-  "version": "3.1.1-dev.1"
+  "version": "3.1.1-dev.2"
 }
