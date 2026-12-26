@@ -1,3 +1,9 @@
+## 3.1.1-dev.1 (2026-12-26)
+
+### 🐛 Bug Fixes
+
+- **TickTick:** route Sign in with Google through MicroG instead of the system Google account picker on Android 14 and newer.
+
 ## 3.1.0-dev.8 (2026-12-26)
 
 ### ✨ New Features
