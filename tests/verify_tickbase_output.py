@@ -29,6 +29,8 @@ EXPECTED_ROLES = [
     ("computeAchievements", 3572, "62d547078f9c7f1e8343c9104d8a3fa745eeb4315442a3d0dca40b4a7fd7e6e8", None),
     ("planLine", 410, "51afdff4680a58ea15e3fab3d410e8e40ca191d25f7ebe1372e23b012a680bd2", None),
     ("AccountSection", 5332, "47969939622507fb273836f54ea706aadccbc65ad99f79e9fe76da1b0eed747f", None),
+    ("PremiumRow", 552, "117750491620fd525e876488754acff37f71ce78cd2842fda362039334adcfe7", None),
+    ("PremiumSection", 5055, "a60c655a60bf425d90e74a5e41ec2417357588a12346b28b3d0a4dfdfe1ce6e9", None),
 ]
 
 
@@ -90,6 +92,11 @@ def verify(stock: Path, patched: Path, aapt2: Path, dexdump: Path):
                 assert patched_bundle[off + 0xaf:off + 0xb2] == bytes.fromhex("af0300")
             elif name == "AccountSection":
                 assert patched_bundle[off + 0xe6c:off + 0xe70] == bytes.fromhex("af3f0000")
+            elif name == "PremiumRow":
+                assert patched_bundle[off + 0xc0:off + 0xc6] == bytes.fromhex("b0ad00000000")
+            elif name == "PremiumSection":
+                assert patched_bundle[off + 0x962:off + 0x966] == bytes.fromhex("af2e0000")
+                assert patched_bundle[off + 0xab2:off + 0xabb] == bytes.fromhex("9418b0b00400000000")
 
         dex_entries = [n for n in zp.namelist() if re.fullmatch(r"classes\d*\.dex", n)]
         assert dex_entries, "No DEX files in patched APK"

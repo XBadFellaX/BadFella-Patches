@@ -1,3 +1,9 @@
+## 3.1.0-dev.5 (2026-12-26)
+
+### 🐛 Bug Fixes
+
+- **Tickbase:** show **Forever** on the Settings **My Premium** row and **You have Tickbase Premium** without purchase buttons on the **Premium** screen.
+
 ## 3.1.0-dev.4 (2026-12-26)
 
 ### ✨ New Features
