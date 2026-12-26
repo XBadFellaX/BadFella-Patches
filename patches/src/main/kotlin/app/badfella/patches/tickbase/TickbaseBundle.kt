@@ -10,6 +10,8 @@ private const val HBC_VERSION = 99
 
 // LoadConstString r0, 0xb8d4 ('premium'); Ret r0
 private val RETURN_PREMIUM_TIER = hexBytes("9000d4b87600")
+// LoadConstString r0, 0xb893 ('founder'); Ret r0
+private val RETURN_FOUNDER_MARK = hexBytes("900093b87600")
 // LoadConstTrue r0; Ret r0
 private val RETURN_TRUE = hexBytes("95007600")
 // GetParentEnvironment r3, 0; LoadFromEnvironment r3, r3, 4 (Pe); LoadConstString r4, 'premium'; GetByVal r2, r3[r4]; Ret r2
@@ -55,12 +57,48 @@ private val roles = listOf(
             Hermes98Edit(0, hexBytes("89030193"), RETURN_TRUE),
         )),
     )),
+    Hermes98Role("accountMark", "accountMark", listOf(
+        Hermes98Variant(104, "ad52291ccbb761f0ffb077902f89727b89b794e72c871d058dbd9f9b06e80d38", listOf(
+            Hermes98Edit(0, hexBytes("8904029301d6"), RETURN_FOUNDER_MARK),
+        )),
+    )),
+    Hermes98Role("canUseAppIcon", "canUseAppIcon", listOf(
+        Hermes98Variant(239, "eb0231acd54d8acacb4418ae8df2fb312b55dad46063b3041243294ae50db037", listOf(
+            Hermes98Edit(0, hexBytes("41030100"), RETURN_TRUE),
+        )),
+    )),
+    Hermes98Role("iconAllowed", "iconAllowed", listOf(
+        Hermes98Variant(178, "f55574e4eaef1ff6cf276159efc6b9e1dfc97f0ff960a876b5cfcf3b8e13783d", listOf(
+            Hermes98Edit(0, hexBytes("3403003b"), RETURN_TRUE),
+        )),
+    )),
+    Hermes98Role("effectiveAppIcon", "effectiveAppIcon", listOf(
+        Hermes98Variant(266, "0c3a59cffb935a4b589498430ae3d3e0d49c034a7eb41122dc080e7009ee6fe0", listOf(
+            Hermes98Edit(0xc3, hexBytes("9306b10901"), hexBytes("9506af0900")),
+        )),
+    )),
+    Hermes98Role("AccountBadges", "AccountBadges", listOf(
+        Hermes98Variant(289, "55450b09a3ea02832a54d5bcd0d6f502b3ec6a3d2833d7e02d6ab3a9fe2cb63b", listOf(
+            Hermes98Edit(0x33, hexBytes("9303b10902"), hexBytes("9503af0e00")),
+            Hermes98Edit(0x6f, hexBytes("9306b10901"), hexBytes("9506af0e00")),
+        )),
+    )),
+    Hermes98Role("computeAchievements", "computeAchievements", listOf(
+        Hermes98Variant(3572, "62d547078f9c7f1e8343c9104d8a3fa745eeb4315442a3d0dca40b4a7fd7e6e8", listOf(
+            Hermes98Edit(0x289, hexBytes("9307b10905"), hexBytes("9507af0900")),
+            Hermes98Edit(0x2b7, hexBytes("9318b10905"), hexBytes("9518af0900")),
+            Hermes98Edit(0x2e1, hexBytes("9307b10905"), hexBytes("9507af0900")),
+        )),
+    )),
 )
 
 internal fun patchTickbaseBundle(stock: ByteArray): ByteArray {
     val bundle = Hermes98Bundle.parse(stock, expectedVersion = HBC_VERSION)
     check(bundle.findExactEntry("premium") == 0xb8d4) {
         "Tickbase Hermes 'premium' string index changed; this app needs review"
+    }
+    check(bundle.findExactEntry("founder") == 0xb893) {
+        "Tickbase Hermes 'founder' string index changed; this app needs review"
     }
     val patched = bundle.patchRoles(roles)
     bundle.seal(patched)

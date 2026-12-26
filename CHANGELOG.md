@@ -1,3 +1,9 @@
+## 3.1.0-dev.2 (2026-12-26)
+
+### ✨ New Features
+
+- **Tickbase:** enable local Founder crown, Founder badges, and Founder gold app icon.
+
 ## 3.1.0-dev.1 (2026-12-26)
 
 ### ✨ New Features

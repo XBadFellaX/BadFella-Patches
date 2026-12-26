@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-26T05:26:00",
-  "description": "## 3.1.0-dev.1 (2026-12-26)\n\n### ✨ New Features\n\n- **Tickbase:** support Tickbase 1.6.3 (build 69) with client-side Premium features/limits, PairIP bypass, Expo OTA guard, and Firebase/Play signature notification restoration.",
-  "download_url": "https://github.com/XBadFellaX/BadFella-Patches/releases/download/v3.1.0-dev.1/patches-3.1.0-dev.1.mpp",
+  "created_at": "2026-12-26T05:40:00",
+  "description": "## 3.1.0-dev.2 (2026-12-26)\n\n### ✨ New Features\n\n- **Tickbase:** enable local Founder crown, Founder badges, and Founder gold app icon.",
+  "download_url": "https://github.com/XBadFellaX/BadFella-Patches/releases/download/v3.1.0-dev.2/patches-3.1.0-dev.2.mpp",
   "signature_download_url": "",
-  "version": "3.1.0-dev.1"
+  "version": "3.1.0-dev.2"
 }
