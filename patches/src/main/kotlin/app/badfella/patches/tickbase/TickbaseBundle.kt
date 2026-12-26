@@ -86,7 +86,7 @@ private val roles = listOf(
     Hermes98Role("computeAchievements", "computeAchievements", listOf(
         Hermes98Variant(3572, "62d547078f9c7f1e8343c9104d8a3fa745eeb4315442a3d0dca40b4a7fd7e6e8", listOf(
             Hermes98Edit(0x289, hexBytes("9307b10905"), hexBytes("9507af0900")),
-            Hermes98Edit(0x2b7, hexBytes("9318b10905"), hexBytes("9518af0900")),
+            Hermes98Edit(0x2bc, hexBytes("4518071f93b8"), hexBytes("9518af040000")),
             Hermes98Edit(0x2e1, hexBytes("9307b10905"), hexBytes("9507af0900")),
         )),
     )),

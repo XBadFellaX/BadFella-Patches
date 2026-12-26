@@ -26,6 +26,7 @@ EXPECTED_ROLES = [
     ("accountMark", 104, "ad52291ccbb761f0ffb077902f89727b89b794e72c871d058dbd9f9b06e80d38", RETURN_FOUNDER_MARK),
     ("canUseAppIcon", 239, "eb0231acd54d8acacb4418ae8df2fb312b55dad46063b3041243294ae50db037", RETURN_TRUE),
     ("iconAllowed", 178, "f55574e4eaef1ff6cf276159efc6b9e1dfc97f0ff960a876b5cfcf3b8e13783d", RETURN_TRUE),
+    ("computeAchievements", 3572, "62d547078f9c7f1e8343c9104d8a3fa745eeb4315442a3d0dca40b4a7fd7e6e8", None),
 ]
 
 
@@ -76,8 +77,12 @@ def verify(stock: Path, patched: Path, aapt2: Path, dexdump: Path):
         for name, size, sha, expected_prefix in EXPECTED_ROLES:
             assert (size, sha) in stock_by_hash, f"Stock function missing: {name}"
             off, _ = stock_by_hash[(size, sha)]
-            actual = patched_bundle[off:off + len(expected_prefix)]
-            assert actual == expected_prefix, f"Patched bytes mismatch for {name}: {actual.hex()}"
+            if expected_prefix is not None:
+                actual = patched_bundle[off:off + len(expected_prefix)]
+                assert actual == expected_prefix, f"Patched bytes mismatch for {name}: {actual.hex()}"
+            elif name == "computeAchievements":
+                assert patched_bundle[off + 0x2b7:off + 0x2bc] == bytes.fromhex("9318b10905"), "Null-user guard lost"
+                assert patched_bundle[off + 0x2bc:off + 0x2c2] == bytes.fromhex("9518af040000"), "computeAchievements 0x2bc mismatch"
 
         dex_entries = [n for n in zp.namelist() if re.fullmatch(r"classes\d*\.dex", n)]
         assert dex_entries, "No DEX files in patched APK"

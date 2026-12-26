@@ -1,3 +1,9 @@
+## 3.1.0-dev.3 (2026-12-26)
+
+### 🐛 Bug Fixes
+
+- **Tickbase:** guard `premiumSince` in `computeAchievements` when signed out so Settings and Login do not crash.
+
 ## 3.1.0-dev.2 (2026-12-26)
 
 ### ✨ New Features
