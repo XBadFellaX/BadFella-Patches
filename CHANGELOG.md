@@ -6,7 +6,7 @@
 
 ### 🐛 Bug Fixes
 
-* **brams:** support keyboard 1.5.44 6a241a6
+* **Brams Keyboard:** support keyboard 1.5.44 6a241a6
 * **build:** compile pinned Morphe dependencies in CI 1150f63
 * keep rolling 2-3 reviewed versions for fast-moving apps f6ed917
 * **linkedin,wisprflow:** support LinkedIn 4.1.1287 and Wispr Flow 2.9.1 36fdabb
@@ -18,7 +18,7 @@
 
 ### ✨ New Features
 
-* **brams:** enable local Brams Pass One entitlement 98770b3
+* **Brams Keyboard:** enable local Brams Pass One entitlement 98770b3
 * **gmscore:** support Morphe MicroG 8.0 (app.morphe.android.gms) 5e3e39e
 * offer only the latest reviewed app versions a6f758c
 * **ticktick:** add GmsCore support for Google Calendar integration 7264a37
