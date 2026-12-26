@@ -114,6 +114,34 @@ private val roles = listOf(
     )),
 )
 
+/** Applied by "Unlock all achievements", after the Premium edits, so the hash is of the Premium-patched function. */
+private val achievementRoles = listOf(
+    Hermes98Role("computeAchievements", "computeAchievements", listOf(
+        Hermes98Variant(3572, "71e899f4948c7f597f0f5b198773e859c7e985af9b2a53ecb14ecb06c8efb738", listOf(
+            // Every badge is earned. `Not r5, r5` -> `Not r5, r10` (r10 holds null here).
+            *listOf(0x363, 0xa66, 0xaba).map { Hermes98Edit(it, hexBytes("130505"), hexBytes("13050a")) }.toTypedArray(),
+            // `GreaterEq rX, a, b` -> `LoadConstTrue rX` twice, same length.
+            *listOf(
+                0x3e4 to "1d051601", 0x45c to "1d051600", 0x4db to "1d051600", 0x55e to "1d051600",
+                0x5d2 to "1d051601", 0x65e to "1d051600", 0x6ea to "1d051600", 0x77a to "1d051601",
+                0x812 to "1d061300", 0x88a to "1d051300", 0x8e8 to "1d051301", 0x958 to "1d051500",
+                0x9b1 to "1d051400", 0xa0a to "1d051400", 0xb08 to "1d051202", 0xb60 to "1d050f01",
+                0xbd4 to "1d050e01", 0xc4b to "1d050e02", 0xcc3 to "1d050e01", 0xd37 to "1d050d01",
+                0xdac to "1d040c02",
+            ).map { (offset, before) ->
+                Hermes98Edit(offset, hexBytes(before), hexBytes("95${before.substring(2, 4)}".repeat(2)))
+            }.toTypedArray(),
+        )),
+    )),
+)
+
+internal fun patchTickbaseAchievements(premium: ByteArray): ByteArray {
+    val bundle = Hermes98Bundle.parse(premium, expectedVersion = HBC_VERSION)
+    val patched = bundle.patchRoles(achievementRoles)
+    bundle.seal(patched)
+    return patched
+}
+
 internal fun patchTickbaseBundle(stock: ByteArray): ByteArray {
     val bundle = Hermes98Bundle.parse(stock, expectedVersion = HBC_VERSION)
     check(bundle.findExactEntry("premium") == 0xb8d4) {

@@ -1,3 +1,9 @@
+## 3.1.0-dev.6 (2026-12-26)
+
+### ✨ New Features
+
+- **Tickbase:** add the opt-in **Unlock all achievements** patch.
+
 ## 3.1.0-dev.5 (2026-12-26)
 
 ### 🐛 Bug Fixes

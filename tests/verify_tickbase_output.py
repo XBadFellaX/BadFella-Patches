@@ -65,7 +65,7 @@ def read_stock_bundle(stock: Path) -> bytes:
             return zb.read("assets/index.android.bundle")
 
 
-def verify(stock: Path, patched: Path, aapt2: Path, dexdump: Path):
+def verify(stock: Path, patched: Path, aapt2: Path, dexdump: Path, achievements: bool = False):
     stock_bundle = read_stock_bundle(stock)
     stock_funcs = parse_hermes_functions(stock_bundle)
 
@@ -87,6 +87,15 @@ def verify(stock: Path, patched: Path, aapt2: Path, dexdump: Path):
             elif name == "computeAchievements":
                 assert patched_bundle[off + 0x2b7:off + 0x2bc] == bytes.fromhex("9318b10905"), "Null-user guard lost"
                 assert patched_bundle[off + 0x2bc:off + 0x2c2] == bytes.fromhex("9518af040000"), "computeAchievements 0x2bc mismatch"
+                stock_off = off
+                for at in (0x363, 0xa66, 0xaba):
+                    expected = bytes.fromhex("13050a") if achievements else stock_bundle[stock_off + at:stock_off + at + 3]
+                    assert patched_bundle[off + at:off + at + 3] == expected, f"badge {at:#x} mismatch"
+                for at in (0x3e4, 0x45c, 0x4db, 0x55e, 0x5d2, 0x65e, 0x6ea, 0x77a, 0x812, 0x88a, 0x8e8,
+                           0x958, 0x9b1, 0xa0a, 0xb08, 0xb60, 0xbd4, 0xc4b, 0xcc3, 0xd37, 0xdac):
+                    reg = stock_bundle[stock_off + at + 1]
+                    expected = bytes((0x95, reg)) * 2 if achievements else stock_bundle[stock_off + at:stock_off + at + 4]
+                    assert patched_bundle[off + at:off + at + 4] == expected, f"badge {at:#x} mismatch"
             elif name == "planLine":
                 assert patched_bundle[off + 0x8c:off + 0x8e] == bytes.fromhex("af1e")
                 assert patched_bundle[off + 0xaf:off + 0xb2] == bytes.fromhex("af0300")
@@ -127,8 +136,9 @@ def main():
     parser.add_argument("patched", type=Path)
     parser.add_argument("--aapt2", type=Path, required=True)
     parser.add_argument("--dexdump", type=Path, required=True)
+    parser.add_argument("--achievements", action="store_true", help="expect the opt-in achievements patch")
     args = parser.parse_args()
-    verify(args.stock, args.patched, args.aapt2, args.dexdump)
+    verify(args.stock, args.patched, args.aapt2, args.dexdump, args.achievements)
 
 
 if __name__ == "__main__":

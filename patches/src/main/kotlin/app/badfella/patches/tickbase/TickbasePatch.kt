@@ -92,6 +92,21 @@ val tickbasePremiumPatch = resourcePatch(
 }
 
 @Suppress("unused")
+val tickbaseAchievementsPatch = resourcePatch(
+    name = "Unlock all achievements",
+    description = "Shows every badge on the Achievements screen as earned, on this device only. Includes Tickbase Premium.",
+    default = false,
+) {
+    compatibleWith(COMPATIBILITY_TICKBASE)
+    dependsOn(tickbasePremiumPatch)
+
+    execute {
+        val bundle = get("assets/index.android.bundle")
+        bundle.writeBytes(patchTickbaseAchievements(bundle.readBytes()))
+    }
+}
+
+@Suppress("unused")
 val tickbaseRestoreNotificationsPatch = bytecodePatch(
     name = "Restore notifications",
     description = "Restores Firebase installation certificate metadata and PackageManager signature spoofing on re-signed Tickbase builds so push notifications keep working.",
