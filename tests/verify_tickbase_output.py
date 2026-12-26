@@ -27,6 +27,7 @@ EXPECTED_ROLES = [
     ("canUseAppIcon", 239, "eb0231acd54d8acacb4418ae8df2fb312b55dad46063b3041243294ae50db037", RETURN_TRUE),
     ("iconAllowed", 178, "f55574e4eaef1ff6cf276159efc6b9e1dfc97f0ff960a876b5cfcf3b8e13783d", RETURN_TRUE),
     ("computeAchievements", 3572, "62d547078f9c7f1e8343c9104d8a3fa745eeb4315442a3d0dca40b4a7fd7e6e8", None),
+    ("computeXp", 1171, "fadfbd38691eb6b8be024c493b188fd00128005f398a87e3298c0a3e77f9aef8", None),
     ("planLine", 410, "51afdff4680a58ea15e3fab3d410e8e40ca191d25f7ebe1372e23b012a680bd2", None),
     ("AccountSection", 5332, "47969939622507fb273836f54ea706aadccbc65ad99f79e9fe76da1b0eed747f", None),
     ("PremiumRow", 552, "117750491620fd525e876488754acff37f71ce78cd2842fda362039334adcfe7", None),
@@ -96,6 +97,11 @@ def verify(stock: Path, patched: Path, aapt2: Path, dexdump: Path, achievements:
                     reg = stock_bundle[stock_off + at + 1]
                     expected = bytes((0x95, reg)) * 2 if achievements else stock_bundle[stock_off + at:stock_off + at + 4]
                     assert patched_bundle[off + at:off + at + 4] == expected, f"badge {at:#x} mismatch"
+            elif name == "computeXp":
+                expected = bytearray(stock_bundle[off:off + size])
+                if achievements:
+                    expected[0x3e7:0x406] = bytes.fromhex("8c0000ca9a3b1e0000061e0000051e0000041e0000031e0900021007029507")
+                assert patched_bundle[off:off + size] == expected, "computeXp mismatch"
             elif name == "planLine":
                 assert patched_bundle[off + 0x8c:off + 0x8e] == bytes.fromhex("af1e")
                 assert patched_bundle[off + 0xaf:off + 0xb2] == bytes.fromhex("af0300")

@@ -1,3 +1,9 @@
+## 3.1.0-dev.7 (2026-12-26)
+
+### ✨ New Features
+
+- **Tickbase:** the opt-in **Unlock all achievements** patch now also adds one billion XP, which reaches the top level (99).
+
 ## 3.1.0-dev.6 (2026-12-26)
 
 ### ✨ New Features

@@ -94,7 +94,7 @@ val tickbasePremiumPatch = resourcePatch(
 @Suppress("unused")
 val tickbaseAchievementsPatch = resourcePatch(
     name = "Unlock all achievements",
-    description = "Shows every badge on the Achievements screen as earned, on this device only. Includes Tickbase Premium.",
+    description = "Shows every badge as earned and adds one billion XP, which reaches the top level (99). On this device only. Includes Tickbase Premium.",
     default = false,
 ) {
     compatibleWith(COMPATIBILITY_TICKBASE)

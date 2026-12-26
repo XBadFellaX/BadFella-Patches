@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "3.1.0-dev.6",
+  "version": "3.1.0-dev.7",
   "patches": [
     {
       "name": "Accent color",
@@ -3117,7 +3117,7 @@
     },
     {
       "name": "Unlock all achievements",
-      "description": "Shows every badge on the Achievements screen as earned, on this device only. Includes Tickbase Premium.",
+      "description": "Shows every badge as earned and adds one billion XP, which reaches the top level (99). On this device only. Includes Tickbase Premium.",
       "default": false,
       "category": null,
       "compatiblePackages": [

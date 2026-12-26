@@ -133,6 +133,17 @@ private val achievementRoles = listOf(
             }.toTypedArray(),
         )),
     )),
+    Hermes98Role("computeXp", "computeXp", listOf(
+        Hermes98Variant(1171, "fadfbd38691eb6b8be024c493b188fd00128005f398a87e3298c0a3e77f9aef8", listOf(
+            // Start the total at 1,000,000,000 and add the five real sources (r6..r2) on top, so XP still
+            // grows and the level is always the highest, 99. A finite number keeps the app's subtractions valid.
+            Hermes98Edit(
+                0x3e7,
+                hexBytes("100c06100005100b041009031007021e000c001e00000b1e0000091e090007"),
+                hexBytes("8c0000ca9a3b1e0000061e0000051e0000041e0000031e0900021007029507"),
+            ),
+        )),
+    )),
 )
 
 internal fun patchTickbaseAchievements(premium: ByteArray): ByteArray {
