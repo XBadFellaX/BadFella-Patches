@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "3.1.1-dev.1",
+  "version": "3.2.0-dev.1",
   "patches": [
     {
       "name": "Accent color",
@@ -3242,6 +3242,42 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 4.1.1288, build 219600."
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Voice input method",
+      "description": "Registers Wispr Flow as a system Voice Input method, so it appears in Settings → Voice input. Selecting it makes the dictation bubble appear when a keyboard mic is pressed.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.wispr.flowapp",
+          "name": "Wispr Flow",
+          "description": "Dictation app that inserts text with an accessibility service.",
+          "apkFileType": "APKM",
+          "appIconColor": "#1F1F1F",
+          "signatures": [
+            "0f0f93d294c479ccd0ddce1bad232af5640c1faaa468612869c2208d7714c432"
+          ],
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "2.9.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
+            },
+            {
+              "version": "2.9.1",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": 33,
+              "description": null
             }
           ]
         }

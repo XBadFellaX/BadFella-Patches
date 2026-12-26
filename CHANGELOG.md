@@ -1,3 +1,9 @@
+## 3.2.0-dev.1 (2026-12-26)
+
+### ✨ New Features
+
+- **Wispr Flow:** add the **Voice input method** patch, registering Wispr Flow as a system voice-input engine and wiring `DictationController` and `RecognitionService` callbacks for keyboard mic dictation.
+
 ## 3.1.1-dev.1 (2026-12-26)
 
 ### 🐛 Bug Fixes
