@@ -1,7 +1,7 @@
 {
-  "created_at": "2026-12-31T00:27:01",
-  "description": "## 3.2.0 (2026-12-31)\n\n### 🐛 Bug Fixes\n\n* **ticktick:** fall back to CredentialProviderFrameworkImpl when CredentialProviderFactory is obfuscated 032d350\n* **ticktick:** route Sign in with Google through MicroG on Android 14 and newer 75347bc\n\n### ✨ New Features\n\n* **wisprflow:** add Voice input method patch af08653",
-  "download_url": "https://github.com/XBadFellaX/BadFella-Patches/releases/download/v3.2.0/patches-3.2.0.mpp",
+  "created_at": "2026-12-30T19:30:00",
+  "description": "## 3.2.1-dev.1 (2026-12-30)\n\n### 🚀 Updated App Support\n\n- **Wanderlog:** support Wanderlog 2.233 (build 2026122308).\n- **Emby:** verify the existing patches on Emby 3.5.88 (build 300005883).",
+  "download_url": "https://github.com/XBadFellaX/BadFella-Patches/releases/download/v3.2.1-dev.1/patches-3.2.1-dev.1.mpp",
   "signature_download_url": "",
-  "version": "3.2.0"
+  "version": "3.2.1-dev.1"
 }

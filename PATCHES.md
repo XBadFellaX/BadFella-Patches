@@ -175,9 +175,9 @@ These tables describe the stable release linked above. For the exact compatibili
 
 **Supported versions:**
 
-| 2.229 | 2.230 | 2.232 |
+| 2.230 | 2.232 | 2.233 |
 | :---: | :---: | :---: |
-| Version 2.229, build 2026111701 (universal). | Version 2.230, build 2026112404 (universal). | Version 2.232, build 2026121100 (universal). |
+| Version 2.230, build 2026112404 (universal). | Version 2.232, build 2026121100 (universal). | Version 2.233, build 2026122308 (universal). |
 
 | Patch | Description | Options |
 |---|---|---|

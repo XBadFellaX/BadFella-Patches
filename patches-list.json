@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "3.2.0",
+  "version": "3.2.1-dev.1",
   "patches": [
     {
       "name": "Accent color",
@@ -3300,18 +3300,6 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": "2.229",
-              "versionCodes": {
-                "ARM64_V8A": 2026111701,
-                "ARMEABI_V7A": 2026111701,
-                "X86_64": 2026111701,
-                "X86": 2026111701
-              },
-              "isExperimental": false,
-              "minSdk": null,
-              "description": "Version 2.229, build 2026111701 (universal)."
-            },
-            {
               "version": "2.230",
               "versionCodes": {
                 "ARM64_V8A": 2026112404,
@@ -3334,6 +3322,18 @@
               "isExperimental": false,
               "minSdk": null,
               "description": "Version 2.232, build 2026121100 (universal)."
+            },
+            {
+              "version": "2.233",
+              "versionCodes": {
+                "ARM64_V8A": 2026122308,
+                "ARMEABI_V7A": 2026122308,
+                "X86_64": 2026122308,
+                "X86": 2026122308
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "Version 2.233, build 2026122308 (universal)."
             }
           ]
         }

@@ -49,7 +49,7 @@ These tables describe the stable release linked above. For the exact compatibili
 | 7 | [**TickTick**](PATCHES.md#ticktick-comtickticktask) | 5 | `8.3.1.1–8.3.3.1` | [`com.ticktick.task`](https://play.google.com/store/apps/details?id=com.ticktick.task) |
 | 8 | [**Torrent Search Revolution V2**](PATCHES.md#torrent-search-revolution-v2-torrentsearchrevolutionv2) | 1 | `Any` | [`torrent.search.revolutionv2`](https://play.google.com/store/apps/details?id=torrent.search.revolutionv2) |
 | 9 | [**Ultimea**](PATCHES.md#ultimea-comdynanicultimea) | 6 | `1.4.5` | [`com.dynanic.ultimea`](https://play.google.com/store/apps/details?id=com.dynanic.ultimea) |
-| 10 | [**Wanderlog**](PATCHES.md#wanderlog-comwanderlogandroid) | 1 | `2.229–2.232` | [`com.wanderlog.android`](https://play.google.com/store/apps/details?id=com.wanderlog.android) |
+| 10 | [**Wanderlog**](PATCHES.md#wanderlog-comwanderlogandroid) | 1 | `2.230–2.233` | [`com.wanderlog.android`](https://play.google.com/store/apps/details?id=com.wanderlog.android) |
 | 11 | [**Wispr Flow**](PATCHES.md#wispr-flow-comwisprflowapp) | 5 | `2.9.0`, `2.9.1` | [`com.wispr.flowapp`](https://play.google.com/store/apps/details?id=com.wispr.flowapp) |
 <!-- PATCHES_END -->
 

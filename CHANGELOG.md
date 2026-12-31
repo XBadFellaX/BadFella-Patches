@@ -1,3 +1,10 @@
+## 3.2.1-dev.1 (2026-12-30)
+
+### 🚀 Updated App Support
+
+- **Wanderlog:** support Wanderlog 2.233 (build 2026122308).
+- **Emby:** verify the existing patches on Emby 3.5.88 (build 300005883).
+
 ## 3.2.0-dev.2 (2026-12-26)
 
 ### 🐛 Bug Fixes
