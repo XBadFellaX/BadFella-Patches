@@ -2,7 +2,7 @@
 
 [← Back to README](README.md)
 
-> **[v3.2.0-dev.1](https://github.com/XBadFellaX/BadFella-Patches/releases/tag/v3.2.0-dev.1)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`dev`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**69 patches** across **11 apps**
+> **[v3.2.0](https://github.com/XBadFellaX/BadFella-Patches/releases/tag/v3.2.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**69 patches** across **11 apps**
 
 These tables describe the stable release linked above. For the exact compatibility of any selected bundle, including development previews, open its tag's source tree from [Releases](https://github.com/XBadFellaX/BadFella-Patches/releases) and use that tag's `patches-list.json`. Check the app version and, where declared, the version code for your ABI.
 
