@@ -1,3 +1,9 @@
+## 3.2.2-dev.4 (2027-01-02)
+
+### Bug Fixes
+
+- **Browser:** fix patching when mobile and TV patches are selected together.
+
 ## 3.2.2-dev.3 (2027-01-02)
 
 ### Bug Fixes
