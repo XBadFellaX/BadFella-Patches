@@ -33,15 +33,21 @@ val mobileBrowserPrivacyPatch = resourcePatch(
         packageName = "com.internet.tvbrowser",
         apkFileType = ApkFileType.XAPK,
         targets = listOf(AppTarget(
-            version = "s1.0.165",
-            versionCodes = mapOf(SupportedAbi.ARM64_V8A to 520),
+            version = browserMobileVersion,
+            versionCodes = mapOf(SupportedAbi.ARM64_V8A to browserMobileBuild),
             minSdk = 24,
             description = "Mobile build 520 for ARM64.",
         )),
     ))
 
     execute {
-        check(packageMetadata.versionName == "s1.0.165" && packageMetadata.versionCode == "520") {
+        val build = packageMetadata.versionCode
+        val version = packageMetadata.versionName
+        if (browserTvBuilds[build.toIntOrNull()] == version) {
+            browserLogger.warning("Skipping Browser mobile ad and tracking limits on TV build $build")
+            return@execute
+        }
+        check(version == browserMobileVersion && build == browserMobileBuild.toString()) {
             "Browser mobile needs the reviewed s1.0.165 build 520"
         }
         val path = "lib/arm64-v8a/libapp.so"

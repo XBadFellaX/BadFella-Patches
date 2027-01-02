@@ -20,13 +20,19 @@ import com.android.tools.smali.dexlib2.immutable.reference.ImmutableFieldReferen
 import com.android.tools.smali.dexlib2.writer.io.MemoryDataStore
 import com.android.tools.smali.dexlib2.writer.pool.DexPool
 import java.security.MessageDigest
+import java.util.logging.Logger
 import org.w3c.dom.Element
+
+internal const val browserMobileVersion = "s1.0.165"
+internal const val browserMobileBuild = 520
+internal val browserTvBuilds = mapOf(523 to "2.18.3", 702 to "3.0.8")
+internal val browserLogger: Logger = Logger.getLogger("BadFella Patches")
 
 private val browser = Compatibility(
     name = "Browser", packageName = "com.internet.tvbrowser",
     description = "Reviewed on Android TV and mobile 2.18.3 build 523 and Android TV 3.0.8 build 702. Preserves ARMv7 and ARM64 native libraries.",
     apkFileType = ApkFileType.APKM,
-    targets = listOf(AppTarget(version = "2.18.3", versionCode = 523), AppTarget(version = "3.0.8", versionCode = 702)),
+    targets = browserTvBuilds.map { (build, version) -> AppTarget(version = version, versionCode = build) },
 )
 
 private fun id(method: Method) = "${method.definingClass}->${method.name}(${method.parameterTypes.joinToString("")})${method.returnType}"
@@ -83,8 +89,12 @@ private fun replacement(method: Method, mode: String): Method {
             if (mode.startsWith("pro-")) original.debugItems else emptyList()))
 }
 
-private fun ResourcePatchContext.editBrowser(group: String) {
+private fun ResourcePatchContext.editBrowser(group: String): Boolean {
     val build = packageMetadata.versionCode
+    if (build == browserMobileBuild.toString() && packageMetadata.versionName == browserMobileVersion) {
+        browserLogger.warning("Skipping Browser TV $group on mobile build $build")
+        return false
+    }
     val resource = when (build) {
         "523" -> "/tvbrowser-methods.txt"
         "702" -> "/tvbrowser-methods-702.txt"
@@ -111,6 +121,7 @@ private fun ResourcePatchContext.editBrowser(group: String) {
             cls.sourceFile, cls.annotations, cls.fields, methods))
     }
     dexes.commitAll()
+    return true
 }
 
 @Suppress("unused")
@@ -138,8 +149,7 @@ val tvBrowserTrackingPatch = resourcePatch(
 ) {
     compatibleWith(browser)
     execute {
-        editBrowser("tracking")
-        disableBrowserFirebaseCollection()
+        if (editBrowser("tracking")) disableBrowserFirebaseCollection()
     }
 }
 
