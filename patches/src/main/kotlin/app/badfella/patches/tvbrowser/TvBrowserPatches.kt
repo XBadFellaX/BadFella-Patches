@@ -4,6 +4,7 @@ import app.badfella.patches.util.commitAll
 import app.badfella.patches.util.loadDexHandles
 import app.badfella.patches.util.resolveUniqueClass
 import app.morphe.patcher.patch.ApkFileType
+import app.morphe.patcher.patch.AppTarget
 import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.ResourcePatchContext
 import app.morphe.patcher.patch.resourcePatch
@@ -25,6 +26,7 @@ private val browser = Compatibility(
     name = "Browser", packageName = "com.internet.tvbrowser",
     description = "Reviewed on Android TV and mobile 2.18.3 build 523 and Android TV 3.0.8 build 702. Preserves ARMv7 and ARM64 native libraries.",
     apkFileType = ApkFileType.APKM,
+    targets = listOf(AppTarget(version = "2.18.3", versionCode = 523), AppTarget(version = "3.0.8", versionCode = 702)),
 )
 
 private fun id(method: Method) = "${method.definingClass}->${method.name}(${method.parameterTypes.joinToString("")})${method.returnType}"
@@ -137,54 +139,58 @@ val tvBrowserTrackingPatch = resourcePatch(
     compatibleWith(browser)
     execute {
         editBrowser("tracking")
-        document("AndroidManifest.xml").use { doc ->
-            val app = doc.getElementsByTagName("application").item(0) as Element
-            val flags = mapOf(
-                "firebase_analytics_collection_deactivated" to "true",
-                "firebase_analytics_collection_enabled" to "false",
-                "google_analytics_adid_collection_enabled" to "false",
-                "firebase_crashlytics_collection_enabled" to "false",
-                "firebase_performance_collection_deactivated" to "true",
-                "firebase_data_collection_default_enabled" to "false",
-            )
-            for ((name, value) in flags) {
-                val nodes = app.getElementsByTagName("meta-data")
-                val matches = (0 until nodes.length).map { nodes.item(it) as Element }
-                    .filter { it.parentNode == app && it.getAttribute("android:name") == name }
-                check(matches.size <= 1) { "Duplicate Browser metadata: $name" }
-                val node = matches.singleOrNull() ?: (doc.createElement("meta-data").also { app.appendChild(it) })
-                node.setAttribute("android:name", name)
-                node.setAttribute("android:value", value)
-            }
-            val components = setOf(
-                "com.google.android.gms.measurement.AppMeasurementReceiver",
-                "com.google.android.gms.measurement.AppMeasurementService",
-                "com.google.android.gms.measurement.AppMeasurementJobService",
-                "com.google.firebase.sessions.SessionLifecycleService",
-                "com.google.android.datatransport.runtime.backends.TransportBackendDiscovery",
-                "com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService",
-                "com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver",
-            )
-            val found = mutableSetOf<String>()
-            for (tag in listOf("service", "receiver")) {
-                val nodes = app.getElementsByTagName(tag)
-                for (index in 0 until nodes.length) {
-                    val node = nodes.item(index) as Element
-                    val name = node.getAttribute("android:name")
-                    if (name in components) {
-                        check(found.add(name)) { "Duplicate Browser component: $name" }
-                        node.setAttribute("android:enabled", "false")
-                    }
+        disableBrowserFirebaseCollection()
+    }
+}
+
+internal fun ResourcePatchContext.disableBrowserFirebaseCollection() {
+    document("AndroidManifest.xml").use { doc ->
+        val app = doc.getElementsByTagName("application").item(0) as Element
+        val flags = mapOf(
+            "firebase_analytics_collection_deactivated" to "true",
+            "firebase_analytics_collection_enabled" to "false",
+            "google_analytics_adid_collection_enabled" to "false",
+            "firebase_crashlytics_collection_enabled" to "false",
+            "firebase_performance_collection_deactivated" to "true",
+            "firebase_data_collection_default_enabled" to "false",
+        )
+        for ((name, value) in flags) {
+            val nodes = app.getElementsByTagName("meta-data")
+            val matches = (0 until nodes.length).map { nodes.item(it) as Element }
+                .filter { it.parentNode == app && it.getAttribute("android:name") == name }
+            check(matches.size <= 1) { "Duplicate Browser metadata: $name" }
+            val node = matches.singleOrNull() ?: (doc.createElement("meta-data").also { app.appendChild(it) })
+            node.setAttribute("android:name", name)
+            node.setAttribute("android:value", value)
+        }
+        val components = setOf(
+            "com.google.android.gms.measurement.AppMeasurementReceiver",
+            "com.google.android.gms.measurement.AppMeasurementService",
+            "com.google.android.gms.measurement.AppMeasurementJobService",
+            "com.google.firebase.sessions.SessionLifecycleService",
+            "com.google.android.datatransport.runtime.backends.TransportBackendDiscovery",
+            "com.google.android.datatransport.runtime.scheduling.jobscheduling.JobInfoSchedulerService",
+            "com.google.android.datatransport.runtime.scheduling.jobscheduling.AlarmManagerSchedulerBroadcastReceiver",
+        )
+        val found = mutableSetOf<String>()
+        for (tag in listOf("service", "receiver")) {
+            val nodes = app.getElementsByTagName(tag)
+            for (index in 0 until nodes.length) {
+                val node = nodes.item(index) as Element
+                val name = node.getAttribute("android:name")
+                if (name in components) {
+                    check(found.add(name)) { "Duplicate Browser component: $name" }
+                    node.setAttribute("android:enabled", "false")
                 }
             }
-            check(found == components) { "Browser telemetry components changed; this APK needs review" }
-            val permissions = doc.getElementsByTagName("uses-permission")
-            for (index in permissions.length - 1 downTo 0) {
-                val node = permissions.item(index) as Element
-                if (node.getAttribute("android:name") in setOf("com.google.android.gms.permission.AD_ID",
-                        "android.permission.ACCESS_ADSERVICES_ATTRIBUTION", "android.permission.ACCESS_ADSERVICES_AD_ID",
-                        "android.permission.AD_SERVICES_CONFIG")) node.parentNode.removeChild(node)
-            }
+        }
+        check(found == components) { "Browser telemetry components changed; this APK needs review" }
+        val permissions = doc.getElementsByTagName("uses-permission")
+        for (index in permissions.length - 1 downTo 0) {
+            val node = permissions.item(index) as Element
+            if (node.getAttribute("android:name") in setOf("com.google.android.gms.permission.AD_ID",
+                    "android.permission.ACCESS_ADSERVICES_ATTRIBUTION", "android.permission.ACCESS_ADSERVICES_AD_ID",
+                    "android.permission.AD_SERVICES_CONFIG")) node.parentNode.removeChild(node)
         }
     }
 }

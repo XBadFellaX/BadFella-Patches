@@ -282,8 +282,25 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": null,
-              "versionCodes": null,
+              "version": "2.18.3",
+              "versionCodes": {
+                "ARM64_V8A": 523,
+                "ARMEABI_V7A": 523,
+                "X86_64": 523,
+                "X86": 523
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.0.8",
+              "versionCodes": {
+                "ARM64_V8A": 702,
+                "ARMEABI_V7A": 702,
+                "X86_64": 702,
+                "X86": 702
+              },
               "isExperimental": false,
               "minSdk": null,
               "description": null
@@ -309,8 +326,25 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": null,
-              "versionCodes": null,
+              "version": "2.18.3",
+              "versionCodes": {
+                "ARM64_V8A": 523,
+                "ARMEABI_V7A": 523,
+                "X86_64": 523,
+                "X86": 523
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            },
+            {
+              "version": "3.0.8",
+              "versionCodes": {
+                "ARM64_V8A": 702,
+                "ARMEABI_V7A": 702,
+                "X86_64": 702,
+                "X86": 702
+              },
               "isExperimental": false,
               "minSdk": null,
               "description": null
@@ -336,11 +370,57 @@
           "formFactor": "MOBILE",
           "targets": [
             {
-              "version": null,
-              "versionCodes": null,
+              "version": "2.18.3",
+              "versionCodes": {
+                "ARM64_V8A": 523,
+                "ARMEABI_V7A": 523,
+                "X86_64": 523,
+                "X86": 523
+              },
               "isExperimental": false,
               "minSdk": null,
               "description": null
+            },
+            {
+              "version": "3.0.8",
+              "versionCodes": {
+                "ARM64_V8A": 702,
+                "ARMEABI_V7A": 702,
+                "X86_64": 702,
+                "X86": 702
+              },
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Browser mobile ad and tracking limits",
+      "description": "Removes home-screen ads, stops usage-event batches, and turns off automatic Firebase collection. For the ARM64 mobile app.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.internet.tvbrowser",
+          "name": "Browser",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": null,
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "s1.0.165",
+              "versionCodes": {
+                "ARM64_V8A": 520
+              },
+              "isExperimental": false,
+              "minSdk": 24,
+              "description": "Mobile build 520 for ARM64."
             }
           ]
         }

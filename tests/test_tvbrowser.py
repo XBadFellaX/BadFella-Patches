@@ -12,10 +12,18 @@ class TvBrowserTests(unittest.TestCase):
         catalog = json.loads((root / 'patches-list.json').read_text())
         patches = [p for p in catalog['patches'] if any(
             c['packageName'] == 'com.internet.tvbrowser' for c in p['compatiblePackages'])]
-        self.assertEqual(len(patches), 3)
+        tv_patches = [p for p in patches if p['name'].startswith('Browser TV')]
+        self.assertEqual(len(tv_patches), 3)
+        mobile, = [p for p in patches if p['name'].startswith('Browser mobile')]
+        mobile_target, = mobile['compatiblePackages'][0]['targets']
+        self.assertEqual(mobile_target['version'], 's1.0.165')
+        self.assertEqual(mobile_target['versionCodes'], {'ARM64_V8A': 520})
         for patch in patches:
             self.assertTrue(patch['default'])
             self.assertEqual(patch['compatiblePackages'][0]['formFactor'], 'MOBILE')
+        for patch in tv_patches:
+            targets = patch['compatiblePackages'][0]['targets']
+            self.assertEqual({t['version'] for t in targets}, {'2.18.3', '3.0.8'})
 
     def test_browser_identity_reads_version_and_build_from_badging(self):
         badging = (
