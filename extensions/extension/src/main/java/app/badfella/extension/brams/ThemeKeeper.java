@@ -8,8 +8,11 @@ import android.util.Log;
 import org.json.JSONArray;
 import org.json.JSONObject;
 
+import java.io.ByteArrayOutputStream;
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.util.HashSet;
 import java.util.Iterator;
@@ -20,13 +23,16 @@ import java.util.Set;
  * Remembers every theme the server has ever listed on this phone, keeps them in the catalogue after the
  * server drops them, and marks them as owned.
  *
- * Themes are only kept from the first start of the patched app. Their colours are inline in the catalogue;
+ * Themes are only kept from the first start of the patched app, plus any in the optional {@code SEED} asset,
+ * which another patch may add so they survive a reinstall. Their colours are inline in the catalogue;
  * a future theme that needs downloaded files and was never applied would still lose those files.
  */
 @SuppressWarnings("unused")
 public final class ThemeKeeper {
     private static final String TAG = "BadFellaThemes";
     private static final String FILE = "badfella_themes.json";
+    /** Same shape as the history file. */
+    private static final String SEED = "badfella_themes_seed.json";
     private static final String TYPE = "tema";
 
     private static JSONObject history;
@@ -119,6 +125,18 @@ public final class ThemeKeeper {
         return root.toString().getBytes(StandardCharsets.UTF_8);
     }
 
+    /** Adds what the phone has not recorded itself. What it has recorded wins. */
+    static void seed(JSONObject history, JSONObject seed) throws Exception {
+        for (String section : new String[]{"themes", "collections"}) {
+            JSONObject from = seed.getJSONObject(section);
+            JSONObject to = history.getJSONObject(section);
+            for (Iterator<String> it = from.keys(); it.hasNext(); ) {
+                String id = it.next();
+                if (!to.has(id)) to.put(id, from.getJSONObject(id));
+            }
+        }
+    }
+
     private static synchronized JSONObject history() throws Exception {
         if (history != null) return history;
         AtomicFile file = file();
@@ -126,6 +144,16 @@ public final class ThemeKeeper {
         history = file.getBaseFile().exists()
                 ? new JSONObject(new String(file.readFully(), StandardCharsets.UTF_8))
                 : new JSONObject().put("themes", new JSONObject()).put("collections", new JSONObject());
+        try (InputStream in = context().getAssets().open(SEED)) {
+            ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+            byte[] buffer = new byte[8192];
+            for (int read; (read = in.read(buffer)) != -1; ) bytes.write(buffer, 0, read);
+            seed(history, new JSONObject(new String(bytes.toByteArray(), StandardCharsets.UTF_8)));
+        } catch (FileNotFoundException e) {
+            // Built without a seed.
+        } catch (Exception e) {
+            Log.w(TAG, "Could not read the theme seed", e);
+        }
         return history;
     }
 
@@ -142,8 +170,11 @@ public final class ThemeKeeper {
     }
 
     private static AtomicFile file() throws Exception {
-        Context context = (Application) Class.forName("android.app.ActivityThread")
+        return new AtomicFile(new File(context().getFilesDir(), FILE));
+    }
+
+    private static Context context() throws Exception {
+        return (Application) Class.forName("android.app.ActivityThread")
                 .getMethod("currentApplication").invoke(null);
-        return new AtomicFile(new File(context.getFilesDir(), FILE));
     }
 }

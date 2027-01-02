@@ -1,3 +1,9 @@
+## 3.3.0-dev.2 (2027-01-02)
+
+### Features
+
+- **Brams Keyboard:** "Claim and keep all themes" can start from a saved theme list bundled into the app, so those themes come back after a reinstall.
+
 ## 3.3.0-dev.1 (2027-01-02)
 
 ### Features

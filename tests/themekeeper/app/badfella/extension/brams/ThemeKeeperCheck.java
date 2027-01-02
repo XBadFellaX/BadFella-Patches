@@ -34,6 +34,11 @@ public class ThemeKeeperCheck {
 
         String owned = ThemeKeeper.claim("x,a", history.getJSONObject("themes"));
         require(owned.startsWith("x,a,") && owned.split(",").length == 4, "claim keeps old ids, no repeats: " + owned);
+        JSONObject restored = new JSONObject("{\"themes\":{\"a\":{\"id\":\"a\",\"tipo\":\"tema\",\"nome\":\"mine\"}},\"collections\":{}}");
+        ThemeKeeper.seed(restored, history);
+        require(restored.getJSONObject("themes").length() == 3, "seed adds missing themes");
+        require("mine".equals(restored.getJSONObject("themes").getJSONObject("a").getString("nome")), "phone record wins");
+        require(restored.getJSONObject("collections").has("ny"), "seed adds collections");
         System.out.println("PASS: ThemeKeeper");
     }
 }
