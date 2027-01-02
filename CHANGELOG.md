@@ -1,3 +1,9 @@
+## 3.2.2-dev.3 (2027-01-02)
+
+### Bug Fixes
+
+- **Browser:** add mobile support for s1.0.165 (build 520, ARM64), with home-screen ad removal and limits on usage tracking.
+
 ## 3.2.2-dev.2 (2027-01-02)
 
 ### Bug Fixes
