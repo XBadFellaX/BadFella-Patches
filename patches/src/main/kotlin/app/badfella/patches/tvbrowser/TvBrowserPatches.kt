@@ -23,7 +23,7 @@ import org.w3c.dom.Element
 
 private val browser = Compatibility(
     name = "Browser", packageName = "com.internet.tvbrowser",
-    description = "Android TV and mobile; reviewed on 2.18.3 build 523. Preserves ARMv7 and ARM64 native libraries.",
+    description = "Reviewed on Android TV and mobile 2.18.3 build 523 and Android TV 3.0.8 build 702. Preserves ARMv7 and ARM64 native libraries.",
     apkFileType = ApkFileType.APKM,
 )
 
@@ -45,7 +45,7 @@ private fun fingerprint(method: Method): String {
 
 private fun replacement(method: Method, mode: String): Method {
     val original = checkNotNull(method.implementation)
-    val instructions: List<Instruction> = when (mode) {
+    val instructions: List<Instruction> = when (mode.substringBefore(':')) {
         "pro-read" -> original.instructions.toMutableList().also { code ->
             val calls = code.indices.filter { index ->
                 (code[index] as? ReferenceInstruction)?.reference.toString() ==
@@ -58,17 +58,19 @@ private fun replacement(method: Method, mode: String): Method {
                 (code[index] as OneRegisterInstruction).registerA, 1)
         }
         "pro-write" -> original.instructions.toMutableList().also { code ->
-            check(code.first().opcode == Opcode.SGET_OBJECT && original.registerCount == 7)
-            // Replace the unused two-unit context read with an equal-size write to the Boolean argument.
-            code[0] = ImmutableInstruction21s(Opcode.CONST_16, 6, 1)
+            check(code.first().opcode == Opcode.SGET_OBJECT && method.parameterTypes.single() == "Z")
+            // The Boolean parameter occupies the final register. Keep instruction offsets unchanged.
+            code[0] = ImmutableInstruction21s(Opcode.CONST_16, original.registerCount - 1, 1)
         }
         "void" -> listOf(ImmutableInstruction10x(Opcode.RETURN_VOID))
         "false", "null" -> listOf(ImmutableInstruction11n(Opcode.CONST_4, 0, 0),
             ImmutableInstruction11x(if (mode == "false") Opcode.RETURN else Opcode.RETURN_OBJECT, 0))
         "unit", "boxed-false" -> listOf(
             ImmutableInstruction21c(Opcode.SGET_OBJECT, 0,
-                if (mode == "unit") ImmutableFieldReference("Lcf8;", "a", "Lcf8;")
-                else ImmutableFieldReference("Ljava/lang/Boolean;", "FALSE", "Ljava/lang/Boolean;")),
+                if (mode.startsWith("unit:")) {
+                    val unitType = mode.substringAfter(':')
+                    ImmutableFieldReference(unitType, "a", unitType)
+                } else ImmutableFieldReference("Ljava/lang/Boolean;", "FALSE", "Ljava/lang/Boolean;")),
             ImmutableInstruction11x(Opcode.RETURN_OBJECT, 0))
         else -> error("Unknown Browser method contract: $mode")
     }
@@ -80,7 +82,13 @@ private fun replacement(method: Method, mode: String): Method {
 }
 
 private fun ResourcePatchContext.editBrowser(group: String) {
-    val contracts = checkNotNull(object {}.javaClass.getResourceAsStream("/tvbrowser-methods.txt"))
+    val build = packageMetadata.versionCode
+    val resource = when (build) {
+        "523" -> "/tvbrowser-methods.txt"
+        "702" -> "/tvbrowser-methods-702.txt"
+        else -> error("Browser build $build needs review (supported builds: 523 and 702)")
+    }
+    val contracts = checkNotNull(object {}.javaClass.getResourceAsStream(resource))
         .bufferedReader().use { it.readLines() }.filter { it.startsWith("$group\t") }
         .map { it.split('\t') }
     check(contracts.isNotEmpty())
@@ -92,7 +100,7 @@ private fun ResourcePatchContext.editBrowser(group: String) {
         val methods = cls.methods.map { method ->
             val contract = expected[id(method)] ?: return@map method
             check(seen.add(id(method)) && fingerprint(method) == contract[3]) {
-                "Browser method changed: ${id(method)}; this APK needs review (reviewed on 2.18.3 build 523)"
+                "Browser method changed: ${id(method)}; this APK needs review (build $build)"
             }
             replacement(method, contract[2])
         }
@@ -115,7 +123,7 @@ val tvBrowserPremiumPatch = resourcePatch(
 @Suppress("unused")
 val tvBrowserAdsPatch = resourcePatch(
     name = "Browser TV remove ads",
-    description = "Disables custom-ad requests, home-banner loading and Whale video-ad eligibility. Reviewed on 2.18.3 build 523. Website ads are controlled by the browser's own ad blocker.",
+    description = "Disables custom-ad requests, home-banner loading and Whale video-ad eligibility. Website ads are controlled by the browser's own ad blocker.",
 ) {
     compatibleWith(browser)
     execute { editBrowser("ads") }

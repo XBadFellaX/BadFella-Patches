@@ -275,7 +275,7 @@
         {
           "packageName": "com.internet.tvbrowser",
           "name": "Browser",
-          "description": "Android TV and mobile; reviewed on 2.18.3 build 523. Preserves ARMv7 and ARM64 native libraries.",
+          "description": "Reviewed on Android TV and mobile 2.18.3 build 523 and Android TV 3.0.8 build 702. Preserves ARMv7 and ARM64 native libraries.",
           "apkFileType": "APKM",
           "appIconColor": null,
           "signatures": null,
@@ -302,7 +302,7 @@
         {
           "packageName": "com.internet.tvbrowser",
           "name": "Browser",
-          "description": "Android TV and mobile; reviewed on 2.18.3 build 523. Preserves ARMv7 and ARM64 native libraries.",
+          "description": "Reviewed on Android TV and mobile 2.18.3 build 523 and Android TV 3.0.8 build 702. Preserves ARMv7 and ARM64 native libraries.",
           "apkFileType": "APKM",
           "appIconColor": null,
           "signatures": null,
@@ -322,14 +322,14 @@
     },
     {
       "name": "Browser TV remove ads",
-      "description": "Disables custom-ad requests, home-banner loading and Whale video-ad eligibility. Reviewed on 2.18.3 build 523. Website ads are controlled by the browser's own ad blocker.",
+      "description": "Disables custom-ad requests, home-banner loading and Whale video-ad eligibility. Website ads are controlled by the browser's own ad blocker.",
       "default": true,
       "category": null,
       "compatiblePackages": [
         {
           "packageName": "com.internet.tvbrowser",
           "name": "Browser",
-          "description": "Android TV and mobile; reviewed on 2.18.3 build 523. Preserves ARMv7 and ARM64 native libraries.",
+          "description": "Reviewed on Android TV and mobile 2.18.3 build 523 and Android TV 3.0.8 build 702. Preserves ARMv7 and ARM64 native libraries.",
           "apkFileType": "APKM",
           "appIconColor": null,
           "signatures": null,

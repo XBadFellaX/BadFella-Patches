@@ -31,6 +31,16 @@ def manifest_nodes(tree):
     return nodes
 
 
+def browser_identity(badging):
+    package = re.search(
+        r"^package: name='([^']+)' versionCode='([^']+)' versionName='([^']+)'",
+        badging, re.MULTILINE,
+    )
+    assert package and package[1] == 'com.internet.tvbrowser', 'Expected Browser package'
+    assert 'leanback' in badging, 'Expected an Android TV build'
+    return package[2], package[3]
+
+
 def verify(args):
     root = Path(__file__).resolve().parents[1]
     groups = set(args.groups.split(','))
@@ -58,18 +68,21 @@ def verify(args):
             # The selected base is the only split with DEX.
             stock.write_bytes(next(bundle.read(n) for n in bundle.namelist()
                                   if n.endswith('.apk') and 'classes.dex' in zipfile.ZipFile(io.BytesIO(bundle.read(n))).namelist()))
+            stock_identity = browser_identity(run(args.aapt2, 'dump', 'badging', stock))
+            contract_files = {'523': 'tvbrowser-methods.txt', '702': 'tvbrowser-methods-702.txt'}
+            contract_file = contract_files.get(stock_identity[0])
+            assert contract_file is not None, 'No reviewed Browser contract for stock build'
             javac = args.java.with_name('javac.exe' if args.java.suffix == '.exe' else 'javac')
             sources = [root / 'tools/DexInventory.java'] + [root / 'tests' / name for name in
                        ('RemoteAtvDexCheck.java', 'RevolutionDexCheck.java', 'TvBrowserDexCheck.java')]
             run(javac, '-cp', args.dexlib_jar, '-d', work, *sources)
             print(run(args.java, '-Xmx2g', '-cp', str(work) + os.pathsep + str(args.dexlib_jar),
                       'TvBrowserDexCheck', stock, args.output,
-                      root / 'patches/src/main/resources/tvbrowser-methods.txt', args.groups).strip())
+                      root / 'patches/src/main/resources' / contract_file, args.groups).strip())
         for apk in apks:
             apk.close()
-    badging = run(args.aapt2, 'dump', 'badging', args.output)
-    assert "package: name='com.internet.tvbrowser'" in badging and "versionName='2.18.3'" in badging
-    assert "versionCode='523'" in badging and 'leanback' in badging
+    output_identity = browser_identity(run(args.aapt2, 'dump', 'badging', args.output))
+    assert output_identity == stock_identity, 'Browser version or build changed'
     nodes = manifest_nodes(run(args.aapt2, 'dump', 'xmltree', args.output, '--file', 'AndroidManifest.xml'))
     by_name = {n['name']: n for n in nodes if 'name' in n}
     for name in ('com.common.services.RemoteServerService', 'com.common.components.downloads.DownloaderService',

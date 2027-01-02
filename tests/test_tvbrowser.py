@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import unittest
 
-from verify_tvbrowser_output import manifest_nodes
+from verify_tvbrowser_output import browser_identity, manifest_nodes
 
 
 class TvBrowserTests(unittest.TestCase):
@@ -16,6 +16,15 @@ class TvBrowserTests(unittest.TestCase):
         for patch in patches:
             self.assertTrue(patch['default'])
             self.assertEqual(patch['compatiblePackages'][0]['formFactor'], 'MOBILE')
+
+    def test_browser_identity_reads_version_and_build_from_badging(self):
+        badging = (
+            "package: name='com.internet.tvbrowser' versionCode='702' versionName='3.0.8'\n"
+            "uses-feature: name='android.software.leanback'\n"
+        )
+        self.assertEqual(browser_identity(badging), ('702', '3.0.8'))
+        with self.assertRaisesRegex(AssertionError, 'Expected Browser package'):
+            browser_identity(badging.replace('com.internet.tvbrowser', 'com.example.app'))
 
     def test_manifest_parser_keeps_sibling_values_separate(self):
         tree = '''  E: application (line=1)

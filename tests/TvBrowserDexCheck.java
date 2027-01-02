@@ -61,8 +61,22 @@ class TvBrowserDexCheck {
                     var code = instructions(patched); var original = instructions(old); var mode = contract[2];
                     check(patched.getImplementation().getRegisterCount() == old.getImplementation().getRegisterCount(), "Registers changed: " + id);
                     if (mode.startsWith("pro-")) {
-                        int index = mode.equals("pro-read") ? 15 : 0;
-                        int register = mode.equals("pro-read") ? 2 : 6;
+                        int index = 0;
+                        int register = old.getImplementation().getRegisterCount() - 1;
+                        if (mode.equals("pro-read")) {
+                            var preferenceReads = new ArrayList<Integer>();
+                            for (int i = 0; i < original.size(); i++) {
+                                if (original.get(i) instanceof ReferenceInstruction reference &&
+                                    reference.getReference().toString().equals(
+                                        "Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z")) {
+                                    preferenceReads.add(i);
+                                }
+                            }
+                            check(preferenceReads.size() == 1, "Unexpected premium preference reads: " + id);
+                            index = preferenceReads.get(0) + 1;
+                            check(original.get(index).getOpcode() == Opcode.MOVE_RESULT, "Missing preference result: " + id);
+                            register = ((OneRegisterInstruction)original.get(index)).getRegisterA();
+                        }
                         var edit = code.get(index);
                         check(edit.getOpcode() == (mode.equals("pro-read") ? Opcode.CONST_4 : Opcode.CONST_16) &&
                             ((OneRegisterInstruction)edit).getRegisterA() == register &&
@@ -84,7 +98,11 @@ class TvBrowserDexCheck {
                                 check(code.get(0).getOpcode() == Opcode.CONST_4 &&
                                     ((NarrowLiteralInstruction)code.get(0)).getNarrowLiteral() == 0, "Return is not false/null: " + id);
                             } else {
-                                String ref = mode.equals("unit") ? "Lcf8;->a:Lcf8;" : "Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;";
+                                String ref = "Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;";
+                                if (mode.startsWith("unit:")) {
+                                    var unitType = mode.substring("unit:".length());
+                                    ref = unitType + "->a:" + unitType;
+                                }
                                 check(code.get(0).getOpcode() == Opcode.SGET_OBJECT &&
                                     ((ReferenceInstruction)code.get(0)).getReference().toString().equals(ref), "Wrong coroutine result: " + id);
                             }
