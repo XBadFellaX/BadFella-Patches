@@ -1,3 +1,9 @@
+## 3.2.2-dev.2 (2027-01-02)
+
+### Bug Fixes
+
+- **Brams Keyboard:** fix patching on 2.0.12, and unlock Pro on screens that read the Brams Pass flag directly.
+
 ## 3.2.2-dev.1 (2027-01-01)
 
 ### Bug Fixes

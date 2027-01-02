@@ -1,13 +1,17 @@
 package app.badfella.patches.brams
 
 import app.morphe.patcher.extensions.InstructionExtensions.addInstructions
+import app.morphe.patcher.extensions.InstructionExtensions.replaceInstruction
 import app.morphe.patcher.patch.ApkFileType
 import app.morphe.patcher.patch.BytecodePatchContext
 import app.morphe.patcher.patch.Compatibility
 import app.morphe.patcher.patch.PatchException
 import app.morphe.patcher.patch.bytecodePatch
 import com.android.tools.smali.dexlib2.Opcode
+import com.android.tools.smali.dexlib2.iface.ClassDef
+import com.android.tools.smali.dexlib2.iface.instruction.Instruction
 import com.android.tools.smali.dexlib2.iface.instruction.NarrowLiteralInstruction
+import com.android.tools.smali.dexlib2.iface.instruction.OneRegisterInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.ReferenceInstruction
 import com.android.tools.smali.dexlib2.iface.instruction.WideLiteralInstruction
 import com.android.tools.smali.dexlib2.iface.reference.FieldReference
@@ -92,6 +96,8 @@ private fun BytecodePatchContext.unlockBramsPass() {
         .takeWhile { ((it as? ReferenceInstruction)?.reference as? StringReference)?.string != "pass_seen" }
         .filter { it.opcode == Opcode.SPUT_BOOLEAN }
         .mapNotNull { (it as? ReferenceInstruction)?.reference as? FieldReference }
+        // 2.0.12 also writes the same flag on its reset branch.
+        .distinct()
         .singleOrNull()
         ?: throw PatchException("Brams Pass boolean field not found")
 
@@ -115,6 +121,32 @@ private fun BytecodePatchContext.unlockBramsPass() {
             return v0
         """
     )
+
+    forcePassFieldReads(passField)
+}
+
+// Most Pro screens read the flag directly instead of calling the getter.
+// const/16 is the same size as sget-boolean, so branch offsets stay valid.
+private fun BytecodePatchContext.forcePassFieldReads(passField: FieldReference) {
+    fun Instruction.readsPass() = opcode == Opcode.SGET_BOOLEAN &&
+        (this as ReferenceInstruction).reference.toString() == passField.toString()
+
+    val readers = mutableListOf<ClassDef>()
+    classDefForEach { classDef ->
+        if (classDef.methods.any { it.implementation?.instructions?.any { i -> i.readsPass() } == true }) {
+            readers += classDef
+        }
+    }
+    readers.forEach { classDef ->
+        mutableClassDefBy(classDef).methods.forEach { method ->
+            method.implementation?.instructions?.toList()?.forEachIndexed { index, instruction ->
+                if (instruction.readsPass()) {
+                    val register = (instruction as OneRegisterInstruction).registerA
+                    method.replaceInstruction(index, "const/16 v$register, 0x1")
+                }
+            }
+        }
+    }
 }
 
 private fun BytecodePatchContext.unlockBramsPassOne() {
