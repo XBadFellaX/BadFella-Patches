@@ -1,3 +1,9 @@
+## 3.2.2-dev.1 (2027-01-01)
+
+### Bug Fixes
+
+- **Browser:** fix patching on Android TV 3.0.8 (build 702).
+
 ## 3.2.1-dev.1 (2026-12-30)
 
 ### 🚀 Updated App Support
