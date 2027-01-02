@@ -27,6 +27,13 @@ class BramsPatchTests(unittest.TestCase):
         self.assertIn("LQ1/j3;->e(Landroid/content/Context;)Z", dex_check)
         self.assertIn('"1.5.49"', verifier)
 
+    def test_brams_2012_repeated_pass_writes_and_direct_reads(self):
+        src = (ROOT / "patches/src/main/kotlin/app/badfella/patches/brams/BramsPatch.kt").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn(".distinct()", src)
+        self.assertIn("forcePassFieldReads(passField)", src)
+
     def test_catalog_mentions_brams_pass_one(self):
         catalog = json.loads((ROOT / "patches-list.json").read_text(encoding="utf-8"))
         brams = [

@@ -9,32 +9,63 @@ class BramsDexCheck {
         if (!condition) throw new AssertionError(message);
     }
 
+    static String line(Instruction i) {
+        return i.getOpcode() + (i instanceof OneRegisterInstruction r ? " v" + r.getRegisterA() : "")
+            + (i instanceof ReferenceInstruction r ? " " + r.getReference() : "")
+            + (i instanceof WideLiteralInstruction l ? " " + l.getWideLiteral() : "")
+            + (i instanceof OffsetInstruction o ? " " + o.getCodeOffset() : "");
+    }
+
+    static List<Instruction> instructions(Method m) {
+        var list = new ArrayList<Instruction>();
+        if (m.getImplementation() != null) m.getImplementation().getInstructions().forEach(list::add);
+        return list;
+    }
+
+    static boolean reads(Instruction i, String field) {
+        return i.getOpcode() == Opcode.SGET_BOOLEAN &&
+            ((ReferenceInstruction)i).getReference().toString().equals(field);
+    }
+
+    static boolean containsRead(Method m, String field) {
+        return instructions(m).stream().anyMatch(i -> reads(i, field));
+    }
+
     public static void main(String[] args) throws Exception {
         var before = RemoteAtvDexCheck.classes(args[0]);
         var after = RemoteAtvDexCheck.classes(args[1]);
         require(before.keySet().equals(after.keySet()), "Class inventory changed");
         var targets = new TreeMap<String, Long>();
         String pass, wallet, passOne = null;
+        String status = "LM1/d;->a()Z", points = "LL1/u;->b(LL1/u;II)I";
         switch (args[2]) {
             case "1.5.29" -> { pass = "LD2/j;->H()Z"; wallet = "LQ1/V5;"; }
             case "1.5.30" -> { pass = "LD2/j;->H()Z"; wallet = "LQ1/j6;"; }
             case "1.5.44" -> { pass = "LD2/k;->B()Z"; wallet = "LQ1/Q6;"; passOne = "LQ1/i3;->e(Landroid/content/Context;)Z"; }
             case "1.5.49" -> { pass = "LD2/k;->B()Z"; wallet = "LQ1/Z6;"; passOne = "LQ1/j3;->e(Landroid/content/Context;)Z"; }
+            case "2.0.12" -> { pass = "LW1/y0;->B()Z"; wallet = "Lb2/Va;"; passOne = "Lb2/V6;->f(Landroid/content/Context;)Z";
+                status = "LX1/f;->a()Z"; points = "LW1/v;->b(LW1/v;II)I"; }
             default -> throw new AssertionError("Unreviewed stock version: " + args[2]);
         }
         targets.put(pass, 1L);
         if (passOne != null) targets.put(passOne, 1L);
-        targets.put("LM1/d;->a()Z", 1L);
-        targets.put("LL1/u;->b(LL1/u;II)I", (long)Integer.MAX_VALUE);
-        var walletMethods = (args[2].equals("1.5.44") || args[2].equals("1.5.49"))
+        targets.put(status, 1L);
+        targets.put(points, (long)Integer.MAX_VALUE);
+        var walletMethods = (args[2].equals("1.5.44") || args[2].equals("1.5.49") || args[2].equals("2.0.12"))
             ? List.of("f", "g") : List.of("d", "e");
         for (var name : walletMethods)
             targets.put(wallet + "->" + name + "(Landroid/content/Context;I)J", (long)Integer.MAX_VALUE);
         for (var signature : List.of("checkLicense(Landroid/content/Context;)V",
                 "initializeLicenseCheck()V", "scheduleAppShutdown()V"))
             targets.put("Lcom/pairip/licensecheck/LicenseClient;->" + signature, null);
+        // The pass flag is whatever the stock getter reads; every read of it must be forced on.
+        String passField = null;
+        for (var c : before.values()) for (var m : c.getMethods())
+            if (DexInventory.id(m).equals(pass)) for (var i : instructions(m))
+                if (i.getOpcode() == Opcode.SGET_BOOLEAN) passField = ((ReferenceInstruction)i).getReference().toString();
+        require(passField != null, "Pass flag read not found in " + pass);
         var seen = new HashSet<String>();
-        int unchanged = 0;
+        int unchanged = 0, forced = 0;
         for (var name : before.keySet()) {
             var a = before.get(name); var b = after.get(name);
             require(a.getAccessFlags() == b.getAccessFlags() &&
@@ -69,6 +100,19 @@ class BramsDexCheck {
                             ((OneRegisterInstruction)ins.get(1)).getRegisterA() == 0,
                             "Wrong return value: " + id);
                     }
+                } else if (old.getImplementation() != null && containsRead(old, passField)) {
+                    var x = instructions(old); var y = instructions(m);
+                    require(x.size() == y.size() && old.getImplementation().getRegisterCount() ==
+                        m.getImplementation().getRegisterCount(), "Flag reader resized: " + id);
+                    for (int i = 0; i < x.size(); i++) {
+                        if (reads(x.get(i), passField)) {
+                            require(y.get(i).getOpcode() == Opcode.CONST_16 &&
+                                ((WideLiteralInstruction)y.get(i)).getWideLiteral() == 1 &&
+                                ((OneRegisterInstruction)y.get(i)).getRegisterA() ==
+                                ((OneRegisterInstruction)x.get(i)).getRegisterA(), "Flag read not forced: " + id);
+                            forced++;
+                        } else require(line(x.get(i)).equals(line(y.get(i))), "Flag reader changed: " + id);
+                    }
                 } else {
                     var x = DexInventory.describe(old, Set.of());
                     var y = DexInventory.describe(m, Set.of());
@@ -81,6 +125,6 @@ class BramsDexCheck {
             require(count == methods.size(), "Method removed: " + name);
         }
         require(seen.equals(targets.keySet()), "Missing premium edits: " + seen);
-        System.out.println("PASS: " + targets.size() + " exact premium edits and " + unchanged + " unrelated methods retained");
+        System.out.println("PASS: " + targets.size() + " exact premium edits, " + forced + " forced pass reads and " + unchanged + " unrelated methods retained");
     }
 }
