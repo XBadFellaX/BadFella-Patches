@@ -1,3 +1,9 @@
+## 3.2.2-dev.4 (2027-01-02)
+
+### Features
+
+- **Brams Keyboard:** new patch "Claim and keep all themes" claims every theme as it launches and keeps it after the server removes it (builds with server themes, such as 2.0.12).
+
 ## 3.2.2-dev.3 (2027-01-02)
 
 ### Bug Fixes

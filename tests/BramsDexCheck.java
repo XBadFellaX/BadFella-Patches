@@ -34,7 +34,16 @@ class BramsDexCheck {
     public static void main(String[] args) throws Exception {
         var before = RemoteAtvDexCheck.classes(args[0]);
         var after = RemoteAtvDexCheck.classes(args[1]);
-        require(before.keySet().equals(after.keySet()), "Class inventory changed");
+        // "Claim and keep all themes" adds the extension and hooks three methods on builds with server themes.
+        var hooks = args[2].equals("2.0.12") ? Map.of(
+            "LV1/A;->a([BI)Ly3/a;", "keep",
+            "LW1/G;->A(Landroid/content/SharedPreferences;LW1/v;)LW1/v;", "claim",
+            "LW1/y0;->p(LW1/y0;LV1/t;ZLjava/util/Set;)Z", "isTheme") : Map.<String, String>of();
+        var hooked = new HashSet<String>();
+        require(after.keySet().containsAll(before.keySet()), "Class removed");
+        for (var name : after.keySet())
+            require(before.containsKey(name) || !hooks.isEmpty() && (name.startsWith("Lapp/badfella/") ||
+                name.startsWith("Lorg/lsposed/")), "Unexpected class added: " + name);
         var targets = new TreeMap<String, Long>();
         String pass, wallet, passOne = null;
         String status = "LM1/d;->a()Z", points = "LL1/u;->b(LL1/u;II)I";
@@ -100,6 +109,27 @@ class BramsDexCheck {
                             ((OneRegisterInstruction)ins.get(1)).getRegisterA() == 0,
                             "Wrong return value: " + id);
                     }
+                } else if (hooks.containsKey(id)) {
+                    require(hooked.add(id), "Duplicate hook: " + id);
+                    var x = instructions(old); var y = instructions(m);
+                    int call = -1;
+                    for (int i = 0; i < y.size(); i++)
+                        if (line(y.get(i)).contains("Lapp/badfella/extension/brams/ThemeKeeper;->" + hooks.get(id) + "("))
+                            call = i;
+                    require(call >= 0, "Hook missing: " + id);
+                    // isTheme is iget, invoke, move-result, if-eqz, return; the others are invoke, move-result.
+                    boolean check = hooks.get(id).equals("isTheme");
+                    y.subList(check ? call - 1 : call, check ? call + 4 : call + 2).clear();
+                    require(x.size() == y.size() && old.getImplementation().getRegisterCount() ==
+                        m.getImplementation().getRegisterCount(), "Hooked method resized: " + id);
+                    for (int i = 0; i < x.size(); i++) {
+                        // Branch offsets move around the inserted call.
+                        if (x.get(i) instanceof OffsetInstruction) require(x.get(i).getOpcode() == y.get(i).getOpcode(), id);
+                        else if (reads(x.get(i), passField)) {
+                            require(y.get(i).getOpcode() == Opcode.CONST_16, "Flag read not forced: " + id);
+                            forced++;
+                        } else require(line(x.get(i)).equals(line(y.get(i))), "Hooked method changed: " + id);
+                    }
                 } else if (old.getImplementation() != null && containsRead(old, passField)) {
                     var x = instructions(old); var y = instructions(m);
                     require(x.size() == y.size() && old.getImplementation().getRegisterCount() ==
@@ -125,6 +155,7 @@ class BramsDexCheck {
             require(count == methods.size(), "Method removed: " + name);
         }
         require(seen.equals(targets.keySet()), "Missing premium edits: " + seen);
+        require(hooked.equals(hooks.keySet()), "Missing theme hooks: " + hooked);
         System.out.println("PASS: " + targets.size() + " exact premium edits, " + forced + " forced pass reads and " + unchanged + " unrelated methods retained");
     }
 }

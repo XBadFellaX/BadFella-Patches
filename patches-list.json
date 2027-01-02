@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "3.2.2-dev.3",
+  "version": "3.2.2-dev.4",
   "patches": [
     {
       "name": "Accent color",
@@ -238,6 +238,33 @@
           }
         }
       ]
+    },
+    {
+      "name": "Claim and keep all themes",
+      "description": "Claims every server theme as it launches and keeps it after the server removes it. Themes removed before this patch was first run cannot be brought back.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.adrienmaciel.bramskeyboard",
+          "name": "Brams Keyboard",
+          "description": null,
+          "apkFileType": "APKS",
+          "appIconColor": "#1A1A1A",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": null,
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
     },
     {
       "name": "Brams Keyboard Pro and points",
